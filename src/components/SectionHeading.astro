@@ -1,0 +1,41 @@
+---
+/**
+ * Gold overline + Playfair headline, the pattern that opens every section in
+ * the design. Centralised so the overline colour, tracking and spacing match
+ * everywhere.
+ */
+interface Props {
+  overline?: string;
+  title: string;
+  lead?: string;
+  align?: "start" | "center";
+  tone?: "light" | "dark";
+  as?: "h1" | "h2" | "h3";
+  class?: string;
+}
+
+const {
+  overline,
+  title,
+  lead,
+  align = "start",
+  tone = "light",
+  as: Tag = "h2",
+  class: className = "",
+}: Props = Astro.props;
+
+const titleTone = tone === "dark" ? "text-white" : "text-primary";
+const leadTone = tone === "dark" ? "text-white/75" : "text-on-surface-variant";
+---
+
+<div
+  class:list={[
+    align === "center" && "mx-auto max-w-2xl text-center",
+    "max-w-2xl",
+    className,
+  ]}
+>
+  {overline && <span class="type-overline mb-3 block text-ancient-gold">{overline}</span>}
+  <Tag class:list={["type-headline-lg", titleTone]}>{title}</Tag>
+  {lead && <p class:list={["type-body-md mt-5", leadTone]}>{lead}</p>}
+</div>

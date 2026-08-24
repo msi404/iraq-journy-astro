@@ -1,0 +1,41 @@
+---
+/**
+ * Standalone booking panel, for pages whose closing block is prose rather than
+ * a CTA cluster — the home page's planning grid and the `/plan/*` rail. Pages
+ * that already end in a button row take `BookNowButton` on its own instead.
+ */
+import BookNowButton from "./BookNowButton.astro";
+import Icon from "./Icon.astro";
+import { getContent } from "../i18n";
+import type { Locale } from "../i18n/config";
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+
+const { locale, class: className = "" } = Astro.props;
+const t = getContent(locale).common.whatsapp.book.prompt;
+---
+
+<div
+  class:list={[
+    "flex flex-col items-start gap-8 rounded-panel bg-primary p-10 text-white sm:flex-row sm:items-center sm:justify-between",
+    className,
+  ]}
+  data-reveal
+>
+  <div class="flex items-start gap-5">
+    <span
+      class="hidden h-14 w-14 shrink-0 items-center justify-center rounded-card bg-white/10 text-ancient-gold sm:flex"
+    >
+      <Icon name="whatsapp" size={28} />
+    </span>
+    <div class="max-w-xl">
+      <h2 class="type-headline-md mb-2">{t.title}</h2>
+      <p class="type-body-md text-white/80">{t.lead}</p>
+    </div>
+  </div>
+
+  <BookNowButton class="shrink-0" locale={locale} size="lg" variant="gold" />
+</div>

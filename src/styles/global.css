@@ -1,0 +1,426 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Mesopotamian Horizon — design tokens
+   Ported from the Stitch project "Visit Iraq: Cradle Reborn" (design.md).
+   ========================================================================== */
+
+@theme {
+  /* --- Brand accents ---------------------------------------------------- */
+  --color-ancient-gold: #d4af37;
+  --color-palm-green: #38761d;
+  --color-copper-accent: #b87333;
+  --color-date-brown: #4e3629;
+  --color-charcoal: #1a1a1a;
+  --color-stone-gray: #8e8e8e;
+
+  /* WhatsApp's own green. Recognition is the point of the floating chat CTA, so
+     this one control keeps the brand colour instead of taking a palette role. */
+  --color-whatsapp: #25d366;
+  --color-whatsapp-hover: #1da851;
+  /* Tripadvisor's rating-bubble green, for the review widget's bubbles. */
+  --color-tripadvisor: #00aa6c;
+
+  /* --- Core roles ------------------------------------------------------- */
+  --color-primary: #001e40;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #003366;
+  --color-on-primary-container: #799dd6;
+  --color-primary-fixed: #d5e3ff;
+  --color-primary-fixed-dim: #a7c8ff;
+
+  --color-secondary: #745944;
+  --color-secondary-container: #fed9be;
+  --color-secondary-fixed: #ffdcc3;
+  --color-on-secondary-fixed-variant: #5a422e;
+
+  --color-tertiary: #002323;
+  --color-tertiary-container: #003a3a;
+  --color-on-tertiary-container: #47aaaa;
+
+  /* --- Surfaces --------------------------------------------------------- */
+  --color-background: #f9f9f7;
+  --color-surface: #f9f9f7;
+  --color-surface-dim: #dadad8;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f4f4f2;
+  --color-surface-container: #eeeeec;
+  --color-surface-container-high: #e8e8e6;
+  --color-surface-container-highest: #e2e3e1;
+
+  --color-on-surface: #1a1c1b;
+  --color-on-surface-variant: #43474f;
+  --color-outline: #737780;
+  --color-outline-variant: #c3c6d1;
+
+  --color-error: #ba1a1a;
+
+  /* --- Typography ------------------------------------------------------- */
+  --font-display: "Playfair Display Variable", ui-serif, Georgia, serif;
+  --font-body: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Arabic counterparts. Tajawal carries the display voice (geometric, high
+     presence at large sizes) the way Playfair does for Latin; IBM Plex Sans
+     Arabic is the reading face, matching Manrope's neutral geometry. */
+  --font-display-ar: "Tajawal", "Noto Naskh Arabic", ui-sans-serif, sans-serif;
+  --font-body-ar: "IBM Plex Sans Arabic", "Noto Naskh Arabic", ui-sans-serif, sans-serif;
+
+  /* --- Layout ----------------------------------------------------------- */
+  --container-page: 1280px;
+
+  --spacing-gutter: 24px;
+  --spacing-section: 120px;
+  --spacing-margin-desktop: 64px;
+  --spacing-margin-mobile: 20px;
+
+  /* Shape language: controls 8px, cards 12px, panels 16px, features 24px.
+     design.md is authoritative here — the Tailwind config Stitch exported
+     alongside it had every radius shifted one step down. */
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-panel: 1rem;
+  --radius-feature: 1.5rem;
+
+  /* --- Elevation -------------------------------------------------------- */
+  --shadow-ambient: 0 4px 24px rgb(26 26 26 / 0.06);
+  --shadow-ambient-lg: 0 12px 40px rgb(26 26 26 / 0.12);
+
+  /* --- Motion ----------------------------------------------------------- */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Keep anchor targets clear of the fixed header. */
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Brand-coloured selection — the default blue reads as another site. */
+  ::selection {
+    background-color: var(--color-ancient-gold);
+    color: var(--color-primary);
+  }
+
+  /* Keep multi-line headlines from ending on a single hanging word. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-tertiary-container);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Type scale
+
+   One class per step, family and metrics bundled together. The Stitch export
+   split these into `font-display-lg` (family) + `text-display-lg` (size),
+   which made it easy to apply one without the other.
+   ========================================================================== */
+
+@layer components {
+  .type-display-lg {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 6vw, 4.5rem);
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  .type-display-md {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+    line-height: 1.14;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+  }
+
+  .type-headline-lg {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.2vw, 2.5rem);
+    line-height: 1.2;
+    font-weight: 600;
+  }
+
+  .type-headline-md {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.2vw, 1.75rem);
+    line-height: 1.29;
+    font-weight: 600;
+  }
+
+  .type-headline-sm {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+
+  .type-body-lg {
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    line-height: 1.78;
+    font-weight: 400;
+  }
+
+  .type-body-md {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.75;
+    font-weight: 400;
+  }
+
+  .type-label-lg {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    line-height: 1.43;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+  }
+
+  .type-label-md {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    line-height: 1.33;
+    font-weight: 600;
+  }
+
+  /* Gold eyebrow that sits above nearly every headline in the design. */
+  .type-overline {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    line-height: 1.43;
+    letter-spacing: 0.16em;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+}
+
+/* ==========================================================================
+   Arabic type scale
+
+   Not a font swap. Arabic is unicase, cursive-joined, and carries more ink per
+   line than Latin, so the whole scale is retuned:
+
+   - letter-spacing is forced to `normal`. The Latin scale tracks display at
+     -0.02em and labels at +0.05/+0.16em; positive tracking severs the cursive
+     joins between Arabic letters, negative tracking crowds them.
+   - text-transform is disabled. Arabic has no capitals, so `uppercase` is inert
+     at best — the overline keeps its role through colour and weight instead.
+   - Weights remap: Tajawal has no 600, so display goes 700 -> 800 and headline
+     600 -> 700, preserving the felt weight difference between the two steps.
+   - Line-height increases across the board. Arabic descenders (ج ح خ ع غ ي) and
+     the low-hanging tails of final forms collide at Latin leading.
+   - Display sizes come down slightly; Tajawal's glyphs read larger than
+     Playfair's at the same font-size.
+   ========================================================================== */
+
+@layer components {
+  [lang="ar"] {
+    font-family: var(--font-body-ar);
+  }
+
+  [lang="ar"] .type-display-lg,
+  [lang="ar"] .type-display-md,
+  [lang="ar"] .type-headline-lg,
+  [lang="ar"] .type-headline-md,
+  [lang="ar"] .type-headline-sm {
+    font-family: var(--font-display-ar);
+    letter-spacing: normal;
+    text-wrap: balance;
+  }
+
+  [lang="ar"] .type-body-lg,
+  [lang="ar"] .type-body-md,
+  [lang="ar"] .type-label-lg,
+  [lang="ar"] .type-label-md,
+  [lang="ar"] .type-overline {
+    font-family: var(--font-body-ar);
+    letter-spacing: normal;
+  }
+
+  [lang="ar"] .type-display-lg {
+    font-size: clamp(2.5rem, 5.4vw, 4.25rem);
+    line-height: 1.35;
+    font-weight: 800;
+  }
+
+  [lang="ar"] .type-display-md {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.35;
+    font-weight: 800;
+  }
+
+  [lang="ar"] .type-headline-lg {
+    font-size: clamp(1.875rem, 3vw, 2.375rem);
+    line-height: 1.45;
+    font-weight: 700;
+  }
+
+  [lang="ar"] .type-headline-md {
+    font-size: clamp(1.375rem, 2vw, 1.625rem);
+    line-height: 1.5;
+    font-weight: 700;
+  }
+
+  [lang="ar"] .type-headline-sm {
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    font-weight: 700;
+  }
+
+  [lang="ar"] .type-body-lg {
+    font-size: 1.125rem;
+    line-height: 2;
+  }
+
+  [lang="ar"] .type-body-md {
+    font-size: 1rem;
+    line-height: 1.95;
+  }
+
+  [lang="ar"] .type-label-lg {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  [lang="ar"] .type-label-md {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  /* The gold eyebrow: no uppercase, no tracking, slightly heavier so it still
+     separates from the headline it introduces. */
+  [lang="ar"] .type-overline {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    font-weight: 700;
+    text-transform: none;
+  }
+
+  /* Kill the tracking utilities the Latin layout sprinkles on labels, and the
+     uppercase that does nothing but confuse copy-paste in Arabic. */
+  [lang="ar"] [class*="tracking-"],
+  [lang="ar"] .uppercase {
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  /* Latin fragments inside Arabic pages (brand marks, "UNESCO") keep the Latin
+     text face so they don't fall back to a mismatched glyph set. */
+  [lang="ar"] [lang="en"] {
+    font-family: var(--font-body);
+  }
+}
+
+/* ==========================================================================
+   Surfaces & effects
+   ========================================================================== */
+
+@layer components {
+  .glass-card {
+    background: rgb(255 255 255 / 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .hero-scrim {
+    background: linear-gradient(
+      to bottom,
+      rgb(0 30 64 / 0.55) 0%,
+      rgb(0 30 64 / 0.25) 45%,
+      rgb(0 30 64 / 0.65) 100%
+    );
+  }
+
+  /* The detail hero anchors its copy to the floor of the frame, where the
+     standard scrim is at its weakest. This one is weighted to the bottom so the
+     gold overline holds up over a sunlit image. */
+  .hero-scrim-detail {
+    background: linear-gradient(
+      to bottom,
+      rgb(0 30 64 / 0.5) 0%,
+      rgb(0 30 64 / 0.2) 30%,
+      rgb(0 30 64 / 0.6) 65%,
+      rgb(0 30 64 / 0.85) 100%
+    );
+  }
+
+  .card-scrim {
+    background: linear-gradient(
+      to top,
+      rgb(0 30 64 / 0.92) 0%,
+      rgb(0 30 64 / 0.35) 45%,
+      transparent 75%
+    );
+  }
+
+  /* Numeric ranges ("15–30°C") flip end-for-end inside RTL text, because the
+     dash between the numbers is direction-neutral. Isolating the run keeps the
+     figures in order without disturbing the alignment of the block. */
+  .bidi-ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  .text-shadow-sm {
+    text-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+  }
+}
+
+/* ==========================================================================
+   Scroll reveal — opt in with [data-reveal]
+   ========================================================================== */
+
+@layer components {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.7s var(--ease-editorial),
+      transform 0.7s var(--ease-editorial);
+  }
+
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

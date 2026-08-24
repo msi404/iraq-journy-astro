@@ -1,0 +1,46 @@
+---
+/**
+ * The not-found page.
+ *
+ * Static hosts serve a single /404.html for every miss, so this page cannot
+ * know which locale the visitor wanted — it speaks both, English first, and
+ * routes each language block to its own home and destinations pages. Strings
+ * live inline rather than in the i18n contract because no locale owns them.
+ */
+import Button from "../components/Button.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout description="Page not found." locale="en" title="Page Not Found">
+  <section class="flex min-h-[70vh] items-center bg-primary pt-24 text-white">
+    <div class="mx-auto w-full max-w-page px-margin-mobile py-24 md:px-margin-desktop">
+      <div class="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
+        <div>
+          <span class="type-overline mb-4 block text-ancient-gold">404</span>
+          <h1 class="type-display-md">This page has wandered off the map</h1>
+          <p class="type-body-lg mt-6 max-w-lg text-white/80">
+            The address may have changed, or it never existed. The whole of Iraq is still where it
+            was — start again from either door below.
+          </p>
+          <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+            <Button href="/" variant="gold">Back to the home page</Button>
+            <Button href="/destinations" variant="ghost">Browse destinations</Button>
+          </div>
+        </div>
+
+        <div dir="rtl" lang="ar">
+          <span class="type-overline mb-4 block text-ancient-gold">404</span>
+          <h1 class="type-display-md">هذه الصفحة خرجت عن الخريطة</h1>
+          <p class="type-body-lg mt-6 max-w-lg text-white/80">
+            ربما تغيّر العنوان، أو لم يكن موجوداً أصلاً. العراق كلّه ما يزال في مكانه — ابدأ من جديد
+            من أيّ بابٍ أدناه.
+          </p>
+          <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+            <Button href="/ar/" variant="gold">إلى الصفحة الرئيسية</Button>
+            <Button href="/ar/destinations" variant="ghost">تصفّح الوجهات</Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

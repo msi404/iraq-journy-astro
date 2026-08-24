@@ -1,0 +1,132 @@
+---
+/**
+ * Immersive hero. `full` is the home-page treatment (full viewport, dual CTA,
+ * gold scroll indicator); `inner` is the shorter variant the destinations and
+ * heritage screens used; `detail` is the destination page treatment, where the
+ * copy sits on the floor of the frame under a region chip. Every screen in the
+ * design styled its own scrim and scroll indicator, so they are unified here.
+ *
+ * `image` is optional. Ashur has no photograph in the library and no honest
+ * stand-in — a hero of somewhere else would be a lie told at full width — so
+ * without one the section becomes a deep band carrying the same copy.
+ */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  variant?: "full" | "inner" | "detail";
+  image?: ImageMetadata;
+  alt?: string;
+  /** Region pill above the overline. `detail` only. */
+  chip?: string;
+  overline: string;
+  title: string;
+  lead: string;
+  scrollLabel: string;
+}
+
+const { variant = "inner", image, alt, chip, overline, title, lead, scrollLabel } = Astro.props;
+
+const heights = {
+  full: "h-[100svh] min-h-[640px]",
+  inner: "h-[76svh] min-h-[520px] max-h-[760px]",
+  detail: "h-[88svh] min-h-[560px] max-h-[880px]",
+} as const;
+
+// The detail hero anchors its copy to the bottom of the frame; the others centre
+// it. Both need clearance from the fixed header, hence the padding on each side.
+const alignment =
+  variant === "detail" ? "items-end pt-28 pb-24 md:pb-32" : "items-center pt-24 pb-10";
+
+// The band sizes itself to its copy rather than to the viewport: there is no
+// photograph to fill, and empty colour gains nothing from being 88vh tall.
+const frame = image
+  ? [heights[variant], alignment]
+  : "items-end bg-primary pt-36 pb-20 md:pt-40 md:pb-24";
+---
+
+<section class:list={["relative flex overflow-hidden", frame]}>
+  {
+    image && (
+      <Fragment>
+        <Image
+          alt={alt ?? ""}
+          class="absolute inset-0 h-full w-full object-cover"
+          fetchpriority="high"
+          loading="eager"
+          src={image}
+          widths={[640, 1024, 1600, 1920]}
+          sizes="100vw"
+        />
+        <div
+          class:list={[variant === "detail" ? "hero-scrim-detail" : "hero-scrim", "absolute inset-0"]}
+        />
+      </Fragment>
+    )
+  }
+
+  {
+    Astro.slots.has("breadcrumb") && (
+      <div class:list={["absolute inset-x-0 z-10", image ? "top-24" : "top-28"]}>
+        <div class="mx-auto w-full max-w-page px-margin-mobile md:px-margin-desktop">
+          <slot name="breadcrumb" />
+        </div>
+      </div>
+    )
+  }
+
+  <div class="relative z-10 mx-auto w-full max-w-page px-margin-mobile text-white md:px-margin-desktop">
+    <div class="max-w-2xl">
+      {
+        chip && (
+          <span class="type-label-md mb-5 inline-block rounded-full border border-white/25 bg-white/15 px-4 py-1.5 text-white backdrop-blur-md">
+            {chip}
+          </span>
+        )
+      }
+      <span class="type-overline mb-4 block text-ancient-gold text-shadow-sm">{overline}</span>
+      <h1 class="type-display-lg text-shadow-sm">{title}</h1>
+      <p class="type-body-lg mt-6 text-white/90 text-shadow-sm">{lead}</p>
+
+      {
+        Astro.slots.has("actions") && (
+          <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+            <slot name="actions" />
+          </div>
+        )
+      }
+    </div>
+  </div>
+
+  <!-- Hidden on small screens: at 390px the hero copy and CTAs reach the bottom
+       of the viewport and the indicator lands on top of them. The detail hero
+       fills that floor with copy, so it drops the indicator to the end corner. -->
+  <div
+    class:list={[
+      "absolute bottom-10 z-10 flex-col items-center gap-4",
+      image ? "hidden md:flex" : "hidden",
+      variant === "detail"
+        ? "end-margin-desktop"
+        : "left-1/2 -translate-x-1/2",
+    ]}
+    aria-hidden="true"
+  >
+    <span class="type-label-md tracking-[0.2em] text-white/70 uppercase">{scrollLabel}</span>
+    <span class="relative block h-14 w-px overflow-hidden bg-white/25">
+      <span
+        class="absolute inset-x-0 top-0 block h-6 bg-ancient-gold motion-safe:animate-[hero-scroll_2.2s_var(--ease-editorial)_infinite]"
+      ></span>
+    </span>
+  </div>
+</section>
+
+<style>
+  @keyframes hero-scroll {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(400%);
+    }
+  }
+</style>

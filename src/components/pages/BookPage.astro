@@ -1,0 +1,214 @@
+---
+/**
+ * The booking page — the end of every "Book Now" on the site.
+ *
+ * There is no payment gateway or reservation backend; bookings are settled
+ * person-to-person on WhatsApp, which is how tour operators in Iraq actually
+ * work. So the form's job is not to submit anywhere: it composes a structured
+ * trip request and opens the visitor's own WhatsApp with the message written
+ * out and unsent. They read it, they press send, the travel desk answers.
+ * Without JavaScript the direct-message link in the aside does the same job
+ * with a plainer message.
+ *
+ * Redesigned: the three "how it works" steps run as a numbered strip under
+ * the hero (the same stepper language as /plan), the form sits in its own
+ * panel, and the direct-contact card rides sticky beside it.
+ */
+import { Image } from "astro:assets";
+
+import Button from "../Button.astro";
+import Hero from "../Hero.astro";
+import Icon from "../Icon.astro";
+import Section from "../Section.astro";
+import Testimonials from "../Testimonials.astro";
+import Layout from "../../layouts/Layout.astro";
+
+import { whatsapp, whatsappLink } from "../../data/contact";
+import { galleryImages } from "../../data/gallery";
+import { getContent } from "../../i18n";
+import type { Locale } from "../../i18n/config";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getContent(locale);
+const page = t.book;
+
+const field =
+  "type-body-md w-full rounded-control border border-outline-variant bg-surface-container-lowest px-4 py-3 text-on-surface placeholder:text-stone-gray focus:border-tertiary-container focus:outline-none";
+
+const selects = [
+  { id: "destination", group: page.form.destination },
+  { id: "month", group: page.form.month },
+  { id: "nights", group: page.form.nights },
+  { id: "party", group: page.form.party },
+] as const;
+---
+
+<Layout description={page.meta.description} locale={locale} title={page.meta.title}>
+  <Hero
+    lead={page.hero.lead}
+    overline={page.hero.overline}
+    scrollLabel={t.home.hero.scrollLabel}
+    title={page.hero.title}
+    variant="detail"
+  />
+
+  <!-- How it works, as the same numbered-step language /plan speaks. -->
+  <div class="relative z-20 -mt-10 px-margin-mobile md:px-margin-desktop">
+    <h2 class="sr-only">{page.steps.title}</h2>
+    <ol class="mx-auto grid w-full max-w-page grid-cols-1 gap-4 md:grid-cols-3">
+      {
+        page.steps.items.map((step, index) => (
+          <li
+            class="flex items-start gap-5 rounded-panel border border-outline-variant/50 bg-surface-container-lowest p-6 shadow-ambient"
+            data-reveal
+          >
+            <span class="type-headline-md shrink-0 text-ancient-gold tabular-nums">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span>
+              <span class="type-label-lg block text-primary">{step.title}</span>
+              <span class="type-body-md mt-1 block text-on-surface-variant">{step.blurb}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+
+  <Section spacing="tight">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-gutter">
+      <!-- The request form, in its own panel: this is the desk. -->
+      <div class="rounded-feature border border-outline-variant/40 bg-surface-container-lowest p-8 md:p-12 lg:col-span-7">
+        <h2 class="type-headline-lg text-primary">{page.form.title}</h2>
+        <span aria-hidden="true" class="mt-6 mb-8 block h-1 w-12 bg-ancient-gold"></span>
+        <p class="type-body-lg mb-10 text-on-surface-variant">{page.form.lead}</p>
+
+        <form
+          class="flex flex-col gap-6"
+          data-book-form
+          data-wa-digits={whatsapp.digits}
+          data-message-intro={page.form.messageIntro}
+        >
+          <div>
+            <label class="type-label-lg mb-2 block text-primary" for="book-name">
+              {page.form.nameLabel}
+            </label>
+            <input
+              autocomplete="name"
+              class={field}
+              data-message-label={page.form.nameLabel}
+              id="book-name"
+              name="name"
+              required
+              type="text"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            {
+              selects.map((entry) => (
+                <div>
+                  <label class="type-label-lg mb-2 block text-primary" for={`book-${entry.id}`}>
+                    {entry.group.label}
+                  </label>
+                  <select
+                    class:list={[field, "cursor-pointer"]}
+                    data-message-label={entry.group.label}
+                    id={`book-${entry.id}`}
+                    name={entry.id}
+                  >
+                    {entry.group.options.map((option) => (
+                      <option value={option.value}>{option.label}</option>
+                    ))}
+                  </select>
+                </div>
+              ))
+            }
+          </div>
+
+          <div>
+            <label class="type-label-lg mb-2 block text-primary" for="book-notes">
+              {page.form.notesLabel}
+            </label>
+            <textarea
+              class={field}
+              data-message-label={page.form.notesLabel}
+              id="book-notes"
+              name="notes"
+              placeholder={page.form.notesPlaceholder}
+              rows="5"></textarea>
+          </div>
+
+          <div>
+            <Button icon="whatsapp" type="submit">{page.form.submit}</Button>
+            <p class="type-body-md mt-4 flex items-start gap-2 text-on-surface-variant">
+              <Icon class="mt-0.5 shrink-0 text-ancient-gold" name="lightbulb" size={20} />
+              {page.form.note}
+            </p>
+          </div>
+        </form>
+      </div>
+
+      <!-- The direct channel, riding alongside the form. -->
+      <aside class="lg:col-span-5">
+        <div class="overflow-hidden rounded-panel bg-primary text-white lg:sticky lg:top-28">
+          <Image
+            alt={page.aside.alt}
+            class="aspect-16/9 w-full object-cover"
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            src={galleryImages.teaHousePortraitWall}
+            widths={[480, 768, 1024]}
+          />
+          <div class="p-8">
+            <h2 class="type-headline-md mb-3">{page.aside.title}</h2>
+            <p class="type-body-md mb-6 text-white/80">{page.aside.blurb}</p>
+            <a
+              class="type-label-lg inline-flex items-center gap-3 text-ancient-gold underline-offset-4 hover:underline"
+              dir="ltr"
+              href={whatsappLink(t.common.whatsapp.book.message)}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <Icon name="whatsapp" size={22} />
+              {whatsapp.display}
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </Section>
+
+  <Section class="border-t border-outline-variant/30" spacing="tight" tone="muted">
+    <Testimonials locale={locale} />
+  </Section>
+</Layout>
+
+<script>
+  // Compose the WhatsApp message from the form, in the page's language, and
+  // open the chat with it prefilled. WhatsApp never auto-sends: the visitor
+  // reviews the text in their own composer before anything leaves their phone.
+  const form = document.querySelector<HTMLFormElement>("[data-book-form]");
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const lines = [form.dataset.messageIntro ?? ""];
+
+    for (const element of form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+      "[data-message-label]",
+    )) {
+      const value =
+        element instanceof HTMLSelectElement
+          ? element.selectedOptions[0]?.textContent?.trim()
+          : element.value.trim();
+      if (value) lines.push(`${element.dataset.messageLabel}: ${value}`);
+    }
+
+    const url = `https://wa.me/${form.dataset.waDigits}?text=${encodeURIComponent(lines.join("\n"))}`;
+    window.open(url, "_blank", "noopener");
+  });
+</script>

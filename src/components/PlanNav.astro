@@ -1,0 +1,76 @@
+---
+/**
+ * The planning journey, as a numbered stepper.
+ *
+ * The first design ran this as a sidebar rail — a list of destinations, as if
+ * the four pages were siblings to pick from. They are not: visa → safety →
+ * when → getting around is the order people actually plan a trip in, so the
+ * redesign draws it as steps on one line, numbered, with the current step
+ * filled in. On phones the same row scrolls; the numbers keep the sense of
+ * sequence that the old chips lost.
+ */
+import { getContent } from "../i18n";
+import { localizePath, type Locale } from "../i18n/config";
+
+interface Props {
+  locale: Locale;
+  /** Locale-neutral path of the page being rendered, e.g. `/plan/visa`. */
+  current: string;
+}
+
+const { locale, current } = Astro.props;
+const nav = getContent(locale).plan.nav;
+---
+
+<nav aria-label={nav.heading}>
+  <ol
+    class="scrollbar-none -mx-margin-mobile flex gap-3 overflow-x-auto px-margin-mobile md:mx-0 md:grid md:grid-cols-4 md:gap-4 md:px-0"
+  >
+    {
+      nav.items.map((item, index) => {
+        const active = item.path === current;
+        return (
+          <li class="shrink-0 md:shrink">
+            <a
+              aria-current={active ? "page" : undefined}
+              class:list={[
+                "group flex items-center gap-4 rounded-panel border px-5 py-4 transition-all md:px-6 md:py-5",
+                active
+                  ? "border-primary bg-primary text-white shadow-ambient"
+                  : "border-outline-variant/50 bg-surface-container-lowest text-on-surface-variant hover:border-ancient-gold hover:shadow-ambient",
+              ]}
+              href={localizePath(locale, item.path)}
+            >
+              <span
+                class:list={[
+                  "type-headline-md tabular-nums transition-colors",
+                  active ? "text-ancient-gold" : "text-outline-variant group-hover:text-ancient-gold",
+                ]}
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span
+                class:list={[
+                  "type-label-lg whitespace-nowrap",
+                  active ? "text-white" : "text-primary",
+                ]}
+              >
+                {item.label}
+              </span>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>
+
+<style>
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+</style>

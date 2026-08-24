@@ -1,0 +1,78 @@
+---
+/**
+ * The one button in the system.
+ *
+ * Across the four Stitch screens the same "Start Exploring" CTA appeared as
+ * px-8/py-3, px-6/py-2.5 and px-10/py-4, with `text-white` in some places and
+ * `text-on-primary` in others — and the UNESCO screen used `hover:scale-95`,
+ * which made the button shrink when you pointed at it. Everything routes here.
+ */
+import Icon from "./Icon.astro";
+import { directionalIcons, type IconName } from "./icon-names";
+
+interface Props {
+  variant?: "primary" | "gold" | "outline" | "ghost" | "light";
+  size?: "md" | "lg";
+  href?: string;
+  type?: "button" | "submit";
+  icon?: IconName;
+  class?: string;
+  fullWidth?: boolean;
+  /** Link targets — set together with `rel` for outbound links (WhatsApp). */
+  target?: string;
+  rel?: string;
+  /**
+   * Accessible name, when it must say more than the visible text — e.g. that
+   * the link leaves the site. Must start with the visible label: it replaces it.
+   */
+  label?: string;
+}
+
+const {
+  variant = "primary",
+  size = "md",
+  href,
+  type = "button",
+  icon,
+  class: className = "",
+  fullWidth = false,
+  target,
+  rel,
+  label,
+} = Astro.props;
+
+const base =
+  "type-label-lg inline-flex items-center justify-center gap-2 rounded-full transition-all duration-300 active:scale-95";
+
+const variants = {
+  primary: "bg-primary text-on-primary hover:bg-primary-container shadow-ambient",
+  gold: "bg-ancient-gold text-primary hover:bg-white",
+  outline:
+    "border border-outline text-primary hover:bg-primary hover:text-on-primary hover:border-primary",
+  ghost: "border border-white/30 bg-white/10 text-white backdrop-blur-md hover:bg-white/20",
+  light: "bg-white text-primary hover:bg-ancient-gold",
+} as const;
+
+const sizes = {
+  md: "px-8 py-3",
+  lg: "px-10 py-4",
+} as const;
+
+const Tag = href ? "a" : "button";
+
+// Arrows point at the reading direction, so they mirror in RTL. The `play` icon
+// deliberately does not — media transport controls stay LTR by convention.
+const iconClass = icon && directionalIcons.has(icon) ? "rtl:-scale-x-100" : undefined;
+---
+
+<Tag
+  aria-label={label}
+  class:list={[base, variants[variant], sizes[size], fullWidth && "w-full", className]}
+  href={href}
+  rel={rel}
+  target={target}
+  type={href ? undefined : type}
+>
+  <slot />
+  {icon && <Icon class={iconClass} name={icon} size={20} />}
+</Tag>

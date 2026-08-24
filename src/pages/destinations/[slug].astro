@@ -1,0 +1,15 @@
+---
+import DestinationDetailPage from "../../components/pages/DestinationDetailPage.astro";
+import { getContent } from "../../i18n";
+
+/** Slugs are locale-neutral, so either dictionary yields the same set. */
+export function getStaticPaths() {
+  return getContent("en").destinationDetails.entries.map((entry) => ({
+    params: { slug: entry.slug },
+  }));
+}
+
+const slug = Astro.params.slug as string;
+---
+
+<DestinationDetailPage locale="en" slug={slug} />

@@ -1,0 +1,107 @@
+---
+/**
+ * Shared chrome for `/plan/*`, redesigned around the planning sequence.
+ *
+ * The sidebar-rail layout is gone: the four pages are steps in one journey, so
+ * a numbered stepper runs full-width under the hero, the page body reads as a
+ * centred editorial column (wide elements — tables, card grids — still use its
+ * full measure), and the foot of every page hands the visitor to the next step
+ * in the sequence. The last step hands to `/book`, which is where the sequence
+ * was always going.
+ *
+ * The hero still runs without a photograph: there is no honest picture of
+ * "visa requirements", and the plain band already exists for Ashur.
+ */
+import BookNowPrompt from "../../BookNowPrompt.astro";
+import Hero from "../../Hero.astro";
+import Icon from "../../Icon.astro";
+import PlanNav from "../../PlanNav.astro";
+import Section from "../../Section.astro";
+import Layout from "../../../layouts/Layout.astro";
+
+import { getContent } from "../../../i18n";
+import { localizePath, type Locale } from "../../../i18n/config";
+import type { Meta, PlanHero } from "../../../i18n/types";
+
+interface Props {
+  locale: Locale;
+  /** Locale-neutral path, matched against the stepper to mark the active step. */
+  current: string;
+  meta: Meta;
+  hero: PlanHero;
+}
+
+const { locale, current, meta, hero } = Astro.props;
+const t = getContent(locale);
+const page = t.plan;
+
+// The hand-off at the foot of the page: the next planning step, or — after the
+// last one — the booking page the whole sequence leads to.
+const index = page.nav.items.findIndex((item) => item.path === current);
+const next =
+  index >= 0 && index < page.nav.items.length - 1
+    ? { label: page.nav.items[index + 1].label, path: page.nav.items[index + 1].path }
+    : { label: t.book.meta.title, path: "/book" };
+---
+
+<Layout description={meta.description} locale={locale} title={meta.title}>
+  <Hero
+    lead={hero.lead}
+    overline={hero.overline}
+    scrollLabel={t.home.hero.scrollLabel}
+    title={hero.title}
+    variant="detail"
+  >
+    <nav aria-label={t.home.plan.title} class="type-label-md text-white/75" slot="breadcrumb">
+      <a
+        class="underline-offset-4 transition-colors hover:text-ancient-gold hover:underline"
+        href={localizePath(locale, "/#plan")}
+      >
+        {t.home.plan.title}
+      </a>
+      <span aria-hidden="true" class="mx-2">/</span>
+      <span aria-current="page" class="text-white">{meta.title}</span>
+    </nav>
+  </Hero>
+
+  <!-- The journey stepper, overlapping the hero's lower edge. -->
+  <div class="relative z-20 -mt-10 px-margin-mobile md:px-margin-desktop">
+    <div class="mx-auto w-full max-w-page">
+      <PlanNav current={current} locale={locale} />
+    </div>
+  </div>
+
+  <Section spacing="tight">
+    <div class="mx-auto w-full max-w-4xl">
+      <slot />
+
+      <!-- Every page carries it: this is travel advice with an expiry date. -->
+      <p
+        class="type-body-md mt-16 flex items-start gap-3 rounded-panel border border-outline-variant/40 bg-surface-container-low p-6 text-on-surface-variant"
+      >
+        <Icon class="mt-0.5 shrink-0 text-ancient-gold" name="lightbulb" size={22} />
+        {page.disclaimer}
+      </p>
+
+      <!-- Hand-off to the next step of the sequence. -->
+      <a
+        class="group mt-8 flex items-center justify-between gap-6 rounded-panel border border-outline-variant/40 bg-surface-container-lowest p-8 transition-all hover:border-ancient-gold hover:shadow-ambient-lg"
+        href={localizePath(locale, next.path)}
+      >
+        <span>
+          <span class="type-overline mb-2 block text-ancient-gold">{page.nav.nextLabel}</span>
+          <span class="type-headline-md block text-primary transition-colors group-hover:text-ancient-gold">
+            {next.label}
+          </span>
+        </span>
+        <span
+          class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-outline-variant text-primary transition-all group-hover:border-ancient-gold group-hover:bg-ancient-gold"
+        >
+          <Icon class="rtl:-scale-x-100" name="arrow-forward" size={24} />
+        </span>
+      </a>
+
+      <BookNowPrompt class="mt-8" locale={locale} />
+    </div>
+  </Section>
+</Layout>

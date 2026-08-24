@@ -1,0 +1,110 @@
+---
+/**
+ * `/plan/visa` — visa on arrival, e-visa, embassy applications, FAQ.
+ *
+ * The FAQ is `<details>` rather than a scripted accordion: it opens without
+ * JavaScript, it is searchable in-page, and screen readers already know it.
+ */
+import Button from "../../Button.astro";
+import Icon from "../../Icon.astro";
+import PlanShell from "./PlanShell.astro";
+
+import { getContent } from "../../../i18n";
+import { resolveHref, type Locale } from "../../../i18n/config";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const page = getContent(locale).plan.visa;
+const { intro, routes, embassy, faq } = page;
+---
+
+<PlanShell current="/plan/visa" hero={page.hero} locale={locale} meta={page.meta}>
+  <h2 class="type-headline-lg text-primary">{intro.title}</h2>
+  <span aria-hidden="true" class="mt-6 mb-8 block h-1 w-12 bg-ancient-gold"></span>
+  {intro.body.map((paragraph) => <p class="type-body-lg mb-6 text-on-surface-variant last:mb-0">{paragraph}</p>)}
+
+  <!-- The two routes most visitors take, side by side. -->
+  <div class="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
+    <article
+      class="rounded-panel border-2 border-ancient-gold/60 bg-surface-container-lowest p-8 shadow-ambient"
+      data-reveal
+    >
+      <span class="mb-6 flex h-14 w-14 items-center justify-center rounded-card bg-ancient-gold text-primary">
+        <Icon name={routes.voa.icon} size={26} />
+      </span>
+      <span class="type-overline mb-2 block text-ancient-gold">{routes.voa.chip}</span>
+      <h3 class="type-headline-md mb-4 text-primary">{routes.voa.title}</h3>
+      <p class="type-body-md mb-6 text-on-surface-variant">{routes.voa.blurb}</p>
+
+      <ul class="flex flex-col gap-3">
+        {
+          routes.voa.requirements.map((requirement) => (
+            <li class="type-body-md flex items-start gap-3 text-on-surface-variant">
+              <Icon class="mt-1 shrink-0 text-ancient-gold" name="check" size={18} />
+              {requirement}
+            </li>
+          ))
+        }
+      </ul>
+    </article>
+
+    <article class="flex flex-col rounded-panel border border-outline-variant/40 bg-surface-container-lowest p-8" data-reveal>
+      <span class="mb-6 flex h-14 w-14 items-center justify-center rounded-card bg-primary-fixed text-primary">
+        <Icon name={routes.evisa.icon} size={26} />
+      </span>
+      <span class="type-overline mb-2 block text-ancient-gold">{routes.evisa.chip}</span>
+      <h3 class="type-headline-md mb-4 text-primary">{routes.evisa.title}</h3>
+      <p class="type-body-md mb-8 text-on-surface-variant">{routes.evisa.blurb}</p>
+
+      <Button
+        class="mt-auto"
+        href={resolveHref(locale, routes.evisa.cta.path)}
+        icon="arrow-forward"
+        variant="outline"
+      >
+        {routes.evisa.cta.label}
+      </Button>
+    </article>
+  </div>
+
+  <!-- Everyone else. -->
+  <article class="mt-8 rounded-panel bg-primary p-10 text-white md:p-12" data-reveal>
+    <span class="mb-6 flex h-14 w-14 items-center justify-center rounded-card bg-white/10 text-ancient-gold">
+      <Icon name={embassy.icon} size={26} />
+    </span>
+    <h3 class="type-headline-md mb-4">{embassy.title}</h3>
+    <p class="type-body-lg mb-8 max-w-2xl text-white/80">{embassy.blurb}</p>
+    <Button href={resolveHref(locale, embassy.cta.path)} icon="arrow-forward" variant="gold">
+      {embassy.cta.label}
+    </Button>
+  </article>
+
+  <h2 class="type-headline-lg mt-20 text-primary">{faq.title}</h2>
+  <div class="mt-8 flex flex-col gap-3">
+    {
+      faq.items.map((item) => (
+        <details class="group rounded-panel border border-outline-variant/40 bg-surface-container-lowest px-6 py-5 open:shadow-ambient">
+          <summary class="type-label-lg flex cursor-pointer list-none items-center justify-between gap-4 text-primary marker:hidden">
+            {item.question}
+            <Icon
+              class="shrink-0 text-ancient-gold transition-transform group-open:rotate-90 rtl:-scale-x-100"
+              name="arrow-forward"
+              size={20}
+            />
+          </summary>
+          <p class="type-body-md mt-4 text-on-surface-variant">{item.answer}</p>
+        </details>
+      ))
+    }
+  </div>
+</PlanShell>
+
+<style>
+  /* Safari still paints the disclosure triangle without this. */
+  summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

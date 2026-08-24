@@ -1,0 +1,112 @@
+---
+/**
+ * `/plan/getting-around` — the four ways to move, and how long each takes.
+ *
+ * The journey-time comparison is a real `<table>`: it is tabular data, it needs
+ * headers a screen reader can announce, and it scrolls inside its own box
+ * rather than pushing the page sideways on a phone.
+ */
+import Button from "../../Button.astro";
+import Icon from "../../Icon.astro";
+import PlanShell from "./PlanShell.astro";
+
+import { getContent } from "../../../i18n";
+import { resolveHref, type Locale } from "../../../i18n/config";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const page = getContent(locale).plan.transport;
+const { intro, modes, times } = page;
+---
+
+<PlanShell current="/plan/getting-around" hero={page.hero} locale={locale} meta={page.meta}>
+  <h2 class="type-headline-lg text-primary">{intro.title}</h2>
+  <span aria-hidden="true" class="mt-6 mb-8 block h-1 w-12 bg-ancient-gold"></span>
+  {intro.body.map((paragraph) => <p class="type-body-lg mb-6 text-on-surface-variant last:mb-0">{paragraph}</p>)}
+
+  <div class="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
+    {
+      modes.map((mode, index) => (
+        <article
+          class:list={[
+            "flex flex-col rounded-panel border border-outline-variant/40 bg-surface-container-lowest p-8",
+            // The first mode carries most itineraries, so it gets the full width.
+            index === 0 && "md:col-span-2",
+          ]}
+          data-reveal
+        >
+          <span class="mb-6 flex h-14 w-14 items-center justify-center rounded-card bg-primary-fixed text-primary">
+            <Icon name={mode.icon} size={26} />
+          </span>
+          {mode.chip && <span class="type-overline mb-2 block text-ancient-gold">{mode.chip}</span>}
+          <h3 class="type-headline-md mb-4 text-primary">{mode.title}</h3>
+          <p class="type-body-md text-on-surface-variant">{mode.blurb}</p>
+
+          {mode.apps && (
+            <ul class="mt-6 flex flex-wrap gap-2">
+              {mode.apps.map((app) => (
+                <li class="type-label-md rounded-full border border-outline-variant/60 px-4 py-1.5 text-on-surface-variant">
+                  {app}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {mode.cta && (
+            <Button
+              class="mt-8 self-start"
+              href={resolveHref(locale, mode.cta.path)}
+              icon="arrow-forward"
+              variant="outline"
+            >
+              {mode.cta.label}
+            </Button>
+          )}
+        </article>
+      ))
+    }
+  </div>
+
+  <h2 class="type-headline-lg mt-20 text-primary">{times.title}</h2>
+  <p class="type-body-lg mt-4 text-on-surface-variant">{times.lead}</p>
+
+  <div class="mt-8 overflow-x-auto rounded-panel border border-outline-variant/40">
+    <table class="w-full min-w-[560px] border-collapse text-start">
+      <thead>
+        <tr class="bg-surface-container-low">
+          <th class="type-label-md px-6 py-4 text-start text-primary" scope="col">
+            {times.columns.route}
+          </th>
+          <th class="type-label-md px-6 py-4 text-start text-primary" scope="col">
+            {times.columns.flight}
+          </th>
+          <th class="type-label-md px-6 py-4 text-start text-primary" scope="col">
+            {times.columns.car}
+          </th>
+          <th class="type-label-md px-6 py-4 text-start text-primary" scope="col">
+            {times.columns.train}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          times.rows.map((row) => (
+            <tr class="border-t border-outline-variant/40">
+              <th class="type-label-lg px-6 py-4 text-start font-normal text-primary" scope="row">
+                {row.route}
+              </th>
+              {[row.flight, row.car, row.train].map((cell) => (
+                <td class="type-body-md px-6 py-4 text-on-surface-variant">
+                  {cell ?? <span aria-label="—">—</span>}
+                </td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</PlanShell>

@@ -1,0 +1,83 @@
+---
+/**
+ * `/privacy` — a legal page, so it says only what the code actually does.
+ *
+ * As built, this site loads no third-party resource (the fonts ship with it),
+ * runs no analytics, sets no cookie and writes nothing to browser storage; the
+ * search and filters travel in the URL and the contact form hands off to the
+ * visitor's own mail client. Every one of those claims is checkable in this
+ * repository, and every one of them has to be rechecked if the copy here is
+ * ever edited — a privacy policy that no longer matches the build is worse than
+ * no page at all.
+ *
+ * Two bracketed placeholders remain in the content (hosting, and the body
+ * responsible). They are the parts that cannot be read off the code, and this
+ * page needs a qualified review before it is published either way.
+ *
+ * One readable column, no cards: a policy is read in order or not at all.
+ */
+import Button from "../Button.astro";
+import Hero from "../Hero.astro";
+import Section from "../Section.astro";
+import Layout from "../../layouts/Layout.astro";
+
+import { getContent } from "../../i18n";
+import { localizePath, type Locale } from "../../i18n/config";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getContent(locale);
+const page = t.privacy;
+---
+
+<Layout description={page.meta.description} locale={locale} title={page.meta.title}>
+  <Hero
+    lead={page.hero.lead}
+    overline={page.hero.overline}
+    scrollLabel={t.home.hero.scrollLabel}
+    title={page.hero.title}
+    variant="detail"
+  />
+
+  <Section>
+    <div class="max-w-3xl">
+      <p class="type-label-md text-on-surface-variant">
+        {page.updatedLabel}: <time class="bidi-ltr">{page.updated}</time>
+      </p>
+      <span aria-hidden="true" class="mt-6 mb-12 block h-1 w-12 bg-ancient-gold"></span>
+
+      {
+        page.sections.map((section) => (
+          <section class="mb-12 last:mb-0">
+            <h2 class="type-headline-md mb-4 text-primary">{section.title}</h2>
+
+            {section.body.map((paragraph) => (
+              <p class="type-body-lg mb-4 text-on-surface-variant last:mb-0">{paragraph}</p>
+            ))}
+
+            {section.items && (
+              <ul class="mt-4 flex flex-col gap-2">
+                {section.items.map((item) => (
+                  <li class="type-body-lg text-on-surface-variant before:me-3 before:text-ancient-gold before:content-['—']">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))
+      }
+
+      <div class="mt-16 rounded-panel border border-outline-variant/40 bg-surface-container-low p-8">
+        <h2 class="type-headline-sm mb-2 text-primary">{page.closing.title}</h2>
+        <p class="type-body-md mb-6 text-on-surface-variant">{page.closing.lead}</p>
+        <Button href={localizePath(locale, page.closing.cta.path)} icon="arrow-forward" variant="outline">
+          {page.closing.cta.label}
+        </Button>
+      </div>
+    </div>
+  </Section>
+</Layout>

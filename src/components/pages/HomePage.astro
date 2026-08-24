@@ -1,0 +1,331 @@
+---
+import { Image } from "astro:assets";
+
+import BookNowPrompt from "../BookNowPrompt.astro";
+import Button from "../Button.astro";
+import Carousel from "../Carousel.astro";
+import DestinationCard from "../DestinationCard.astro";
+import Hero from "../Hero.astro";
+import Icon from "../Icon.astro";
+import Section from "../Section.astro";
+import SectionHeading from "../SectionHeading.astro";
+import Testimonials from "../Testimonials.astro";
+import Layout from "../../layouts/Layout.astro";
+
+import { galleryImages, galleryOrder } from "../../data/gallery";
+import { images } from "../../data/images";
+import { getContent } from "../../i18n";
+import { localizePath, type Locale } from "../../i18n/config";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getContent(locale);
+const home = t.home;
+
+/** The album, in the order `data/gallery.ts` sets, with this locale's words. */
+const galleryItems = galleryOrder.map((key) => ({
+  image: galleryImages[key],
+  ...t.gallery.photos[key],
+}));
+
+const searchGroups = [
+  { id: "region", group: home.search.region, icon: "location" as const },
+  { id: "interest", group: home.search.interest, icon: "history" as const },
+  { id: "climate", group: home.search.climate, icon: "sun" as const },
+];
+---
+
+<Layout description={home.meta.description} locale={locale} title={home.meta.title}>
+  <Hero
+    alt={home.hero.alt}
+    image={images.homeHero}
+    lead={home.hero.lead}
+    overline={home.hero.overline}
+    scrollLabel={home.hero.scrollLabel}
+    title={home.hero.title}
+    variant="full"
+  >
+    <Fragment slot="actions">
+      <Button href={localizePath(locale, "/destinations")} icon="arrow-forward" size="lg" variant="gold">
+        {home.hero.primaryCta}
+      </Button>
+      <Button href={localizePath(locale, "/#plan")} size="lg" variant="ghost">
+        {home.hero.secondaryCta}
+      </Button>
+    </Fragment>
+  </Hero>
+
+  <!-- Floating search hub -->
+  <div class="relative z-20 -mt-16 px-margin-mobile md:px-margin-desktop">
+    <form
+      action={localizePath(locale, "/destinations")}
+      class="glass-card mx-auto grid max-w-5xl grid-cols-1 gap-6 rounded-panel border border-white/40 p-8 shadow-ambient-lg md:grid-cols-4"
+      method="get"
+    >
+      {
+        searchGroups.map((entry, index) => (
+          <div class:list={[index < 2 && "md:border-e md:border-outline-variant/40 md:pe-6"]}>
+            <label class="type-label-md mb-1 block text-stone-gray uppercase" for={`search-${entry.id}`}>
+              {entry.group.label}
+            </label>
+            <div class="flex items-center gap-2">
+              <Icon class="shrink-0 text-primary" name={entry.icon} size={20} />
+              <select
+                class="type-body-md w-full cursor-pointer border-none bg-transparent p-0 text-on-surface focus:outline-none"
+                id={`search-${entry.id}`}
+                name={entry.id}
+              >
+                {entry.group.options.map((option) => (
+                  <option value={option.value}>{option.label}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+        ))
+      }
+
+      <Button class="h-14 self-end" fullWidth icon="search" type="submit">
+        {home.search.submit}
+      </Button>
+    </form>
+  </div>
+
+  <!-- Featured destinations -->
+  <Section id="destinations">
+    <div class="mb-16 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+      <SectionHeading overline={home.featured.overline} title={home.featured.title} />
+      <a
+        class="type-label-lg group flex items-center gap-2 text-primary transition-colors hover:text-ancient-gold"
+        href={localizePath(locale, "/destinations")}
+      >
+        {home.featured.viewAll}
+        <Icon
+          class="transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
+          name="arrow-right"
+          size={20}
+        />
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+      {
+        home.featured.cards.map((destination) => (
+          <DestinationCard destination={destination} locale={locale} />
+        ))
+      }
+    </div>
+  </Section>
+
+  <!-- Immersive experiences -->
+  <Section id="experiences" tone="muted">
+    <SectionHeading
+      align="center"
+      class="mb-16"
+      overline={home.experiences.overline}
+      title={home.experiences.title}
+    />
+
+    <div class="grid grid-cols-1 gap-8 lg:h-[620px] lg:grid-cols-12 lg:grid-rows-2">
+      <a
+        class="group relative overflow-hidden rounded-feature lg:col-span-7 lg:row-span-2"
+        data-reveal
+        href={localizePath(locale, "/heritage")}
+      >
+        <Image
+          alt={home.experiences.lead.alt}
+          class="h-72 w-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 lg:h-full"
+          src={images.iraqMuseum}
+          widths={[640, 1024, 1400]}
+          sizes="(min-width: 1024px) 60vw, 100vw"
+        />
+        <div class="card-scrim absolute inset-0"></div>
+        <div class="absolute inset-x-8 bottom-8 text-white lg:inset-x-12 lg:bottom-12">
+          <span class="type-label-md mb-3 block tracking-[0.16em] text-ancient-gold uppercase">
+            {home.experiences.lead.category}
+          </span>
+          <h3 class="type-headline-lg">{home.experiences.lead.title}</h3>
+          <p class="type-body-md mt-4 max-w-lg text-white/80">{home.experiences.lead.blurb}</p>
+          <span
+            class="type-label-lg mt-6 inline-flex items-center gap-3 transition-colors group-hover:text-ancient-gold"
+          >
+            {home.experiences.lead.cta}
+            <Icon class="rtl:-scale-x-100" name="arrow-forward" size={20} />
+          </span>
+        </div>
+      </a>
+
+      <a
+        class="group relative overflow-hidden rounded-feature lg:col-span-5"
+        data-reveal
+        href={localizePath(locale, "/#plan")}
+      >
+        <Image
+          alt={home.experiences.cuisine.alt}
+          class="h-64 w-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 lg:h-full"
+          src={images.masgoufCuisine}
+          widths={[480, 768, 1024]}
+          sizes="(min-width: 1024px) 40vw, 100vw"
+        />
+        <div class="card-scrim absolute inset-0"></div>
+        <div class="absolute inset-x-8 bottom-8 text-white">
+          <span class="type-label-md mb-2 block tracking-[0.16em] text-ancient-gold uppercase">
+            {home.experiences.cuisine.category}
+          </span>
+          <h3 class="type-headline-md">{home.experiences.cuisine.title}</h3>
+        </div>
+      </a>
+
+      <a
+        class="group relative overflow-hidden rounded-feature lg:col-span-5"
+        data-reveal
+        href={localizePath(locale, "/destinations#erbil")}
+      >
+        <Image
+          alt={home.experiences.adventure.alt}
+          class="h-64 w-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 lg:h-full"
+          src={images.kurdistanShrine}
+          widths={[480, 768, 1024]}
+          sizes="(min-width: 1024px) 40vw, 100vw"
+        />
+        <div class="card-scrim absolute inset-0"></div>
+        <div class="absolute inset-x-8 bottom-8 text-white">
+          <span class="type-label-md mb-2 block tracking-[0.16em] text-ancient-gold uppercase">
+            {home.experiences.adventure.category}
+          </span>
+          <h3 class="type-headline-md">{home.experiences.adventure.title}</h3>
+        </div>
+      </a>
+    </div>
+  </Section>
+
+  <!-- UNESCO heritage -->
+  <Section spacing="tight" tone="primary">
+    <div class="flex flex-col items-center gap-16 lg:flex-row lg:gap-20">
+      <div class="lg:w-1/2">
+        <SectionHeading
+          overline={home.unesco.overline}
+          title={home.unesco.title}
+          tone="dark"
+        />
+        <p class="type-body-lg mt-8 text-white/80">{home.unesco.body}</p>
+
+        <div class="my-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          {
+            home.unesco.cards.map((card) => (
+              <div class="rounded-panel border border-white/20 bg-white/5 p-6 backdrop-blur-sm">
+                <h3 class="type-headline-md mb-2 text-ancient-gold">{card.title}</h3>
+                <p class="type-label-md text-white/60">{card.blurb}</p>
+              </div>
+            ))
+          }
+        </div>
+
+        <Button href={localizePath(locale, "/heritage")} size="lg" variant="light">
+          {home.unesco.cta}
+        </Button>
+      </div>
+
+      <div class="relative lg:w-1/2">
+        <div class="overflow-hidden rounded-feature border-4 border-white/10 shadow-ambient-lg">
+          <Image
+            alt={home.unesco.alt}
+            class="aspect-4/5 w-full object-cover"
+            src={images.samarraMalwiyaArch}
+            widths={[480, 768, 1024]}
+            sizes="(min-width: 1024px) 45vw, 100vw"
+          />
+        </div>
+        <figure
+          class="glass-card absolute -bottom-8 -start-4 max-w-xs rounded-panel border border-white/20 p-8 shadow-ambient-lg sm:-start-8"
+        >
+          <blockquote class="type-headline-sm text-primary italic">{home.unesco.quote}</blockquote>
+          <figcaption class="type-label-md mt-4 text-stone-gray uppercase">
+            {home.unesco.quoteSource}
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Stats -->
+  <Section id="about" spacing="tight">
+    <div
+      class="grid grid-cols-2 gap-10 border-y border-outline-variant/40 py-14 text-center md:grid-cols-4"
+    >
+      {
+        home.stats.map((stat) => (
+          <div class="md:border-s md:border-outline-variant/40 md:first:border-s-0" data-reveal>
+            <span class="type-display-md block text-ancient-gold tabular-nums">{stat.value}</span>
+            <span class="type-label-md mt-3 block tracking-[0.16em] text-primary uppercase">
+              {stat.label}
+            </span>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <!-- Photographs from the operator's own tours -->
+  <Section class="border-t border-outline-variant/30" id="gallery" tone="muted">
+    <SectionHeading
+      class="mb-14"
+      lead={t.gallery.lead}
+      overline={t.gallery.overline}
+      title={t.gallery.title}
+    />
+
+    <Carousel
+      items={galleryItems}
+      label={t.gallery.label}
+      nextLabel={t.gallery.next}
+      previousLabel={t.gallery.previous}
+      slideLabel={t.gallery.slideLabel}
+    />
+  </Section>
+
+  <!-- Guest reviews -->
+  <Section tone="primary">
+    <Testimonials locale={locale} tone="dark" />
+  </Section>
+
+  <!-- Plan your journey -->
+  <Section class="border-t border-outline-variant/30" id="plan">
+    <SectionHeading
+      align="center"
+      class="mb-16"
+      lead={home.plan.lead}
+      overline={home.plan.overline}
+      title={home.plan.title}
+    />
+
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        home.plan.cards.map((card, index) => (
+          <a
+            class="group relative rounded-panel border border-outline-variant/40 bg-surface-container-lowest p-10 transition-all hover:border-ancient-gold hover:shadow-ambient-lg"
+            data-reveal
+            href={localizePath(locale, card.path)}
+            id={card.id}
+          >
+            <span
+              aria-hidden="true"
+              class="type-headline-lg absolute top-8 end-8 text-outline-variant tabular-nums transition-colors group-hover:text-ancient-gold"
+            >
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span class="mb-8 flex h-16 w-16 items-center justify-center rounded-card bg-primary-fixed text-primary transition-colors group-hover:bg-ancient-gold">
+              <Icon name={card.icon} size={28} />
+            </span>
+            <h3 class="type-headline-md mb-4 text-primary">{card.title}</h3>
+            <p class="type-body-md text-on-surface-variant">{card.blurb}</p>
+          </a>
+        ))
+      }
+    </div>
+
+    <BookNowPrompt class="mt-16" locale={locale} />
+  </Section>
+</Layout>

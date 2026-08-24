@@ -1,0 +1,68 @@
+---
+/**
+ * The three-up card from the "Highlights of Hawler" band: image with a category
+ * chip on the scrim, then title and blurb. Lighter than `DestinationCard` — no
+ * stat, no CTA, and it does not link anywhere, because these are things to do at
+ * a destination rather than destinations of their own.
+ *
+ * The design lifted the whole card 8px on hover *and* scaled the image; keeping
+ * both made the frame jump, so the lift is the card's and the scale is the
+ * image's, matching how `DestinationCard` already behaves.
+ */
+import { Image } from "astro:assets";
+
+import { images } from "../data/images";
+import type { ImageKey } from "../data/images";
+
+interface Props {
+  category: string;
+  title: string;
+  blurb: string;
+  image: ImageKey;
+  alt: string;
+  /**
+   * Where to anchor the crop. The well is a landscape band and much of the photo
+   * library is portrait, so a centred crop sometimes lands on a bystander
+   * instead of the subject — the masgouf is at the bottom of its frame, the
+   * diner at the top.
+   */
+  focus?: "top" | "center" | "bottom";
+}
+
+const { category, title, blurb, image, alt, focus = "center" } = Astro.props;
+
+const focusClass = {
+  top: "object-top",
+  center: "object-center",
+  bottom: "object-bottom",
+} as const;
+---
+
+<article
+  class="group flex flex-col overflow-hidden rounded-card bg-surface-container-lowest shadow-ambient transition-shadow duration-500 hover:shadow-ambient-lg"
+  data-reveal
+>
+  <div class="relative h-64 overflow-hidden">
+    <Image
+      alt={alt}
+      class:list={[
+        "h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105",
+        focusClass[focus],
+      ]}
+      src={images[image]}
+      widths={[480, 768, 1024]}
+      sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+    />
+    <div class="card-scrim absolute inset-0"></div>
+    <span
+      class="type-label-md absolute bottom-5 start-5 rounded-full bg-white/90 px-4 py-1.5 text-primary backdrop-blur"
+    >
+      {category}
+    </span>
+  </div>
+
+  <div class="flex flex-1 flex-col p-8">
+    <h3 class="type-headline-sm mb-3 text-primary">{title}</h3>
+    <p class="type-body-md text-on-surface-variant">{blurb}</p>
+  </div>
+</article>

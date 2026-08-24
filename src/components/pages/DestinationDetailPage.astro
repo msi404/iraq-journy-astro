@@ -1,0 +1,229 @@
+---
+/**
+ * `/destinations/{slug}` — the page a destination card opens.
+ *
+ * One template for all three designed screens (Baghdad, Erbil, The Marshes).
+ * Where the Stitch screens diverged they diverged in content, not structure: the
+ * narrative image is portrait for the cities and landscape for the marshes, the
+ * UNESCO plaque is present on two of the three, and only the marshes screen had
+ * hero CTAs — which every detail page now gets, because a page with no next step
+ * above the fold is a dead end regardless of what the mock showed.
+ */
+import { Image } from "astro:assets";
+
+import BookNowButton from "../BookNowButton.astro";
+import Button from "../Button.astro";
+import HighlightCard from "../HighlightCard.astro";
+import Hero from "../Hero.astro";
+import Icon from "../Icon.astro";
+import PhotoBand from "../PhotoBand.astro";
+import Section from "../Section.astro";
+import SectionHeading from "../SectionHeading.astro";
+import Layout from "../../layouts/Layout.astro";
+
+import { images } from "../../data/images";
+import { getContent } from "../../i18n";
+import { localizePath, type Locale } from "../../i18n/config";
+import type { DestinationDetail } from "../../i18n/types";
+
+interface Props {
+  locale: Locale;
+  slug: string;
+}
+
+const { locale, slug } = Astro.props;
+const t = getContent(locale);
+const page = t.destinationDetails;
+
+const detail = page.entries.find((entry) => entry.slug === slug) as DestinationDetail | undefined;
+if (!detail) {
+  throw new Error(`No destination detail content for "${slug}" in locale "${locale}".`);
+}
+
+const { hero, narrative, highlights, facts } = detail;
+
+// A landscape narrative image earns a wider column; the portrait ones leave a
+// gutter column between the copy and the frame, as the Erbil screen does. With
+// no image at all the copy takes the middle of the page instead of half of it.
+const wide = narrative.aspect === "4/3" || narrative.aspect === "16/9";
+const imageColumn = wide ? "lg:col-span-7 lg:col-start-6" : "lg:col-span-6 lg:col-start-7";
+const copyColumn = narrative.image ? "lg:col-span-5" : "lg:col-span-8 lg:col-start-3";
+const aspects = {
+  "3/4": "aspect-3/4",
+  "4/5": "aspect-4/5",
+  "4/3": "aspect-4/3",
+  "16/9": "aspect-video",
+} as const;
+---
+
+<Layout description={detail.meta.description} locale={locale} title={detail.meta.title}>
+  <Hero
+    alt={hero.alt}
+    chip={hero.chip}
+    image={hero.image ? images[hero.image] : undefined}
+    lead={hero.lead}
+    overline={hero.overline}
+    scrollLabel={t.home.hero.scrollLabel}
+    title={hero.title}
+    variant="detail"
+  >
+    <nav aria-label={page.backToAll} class="type-label-md text-white/75" slot="breadcrumb">
+      <a
+        class="underline-offset-4 transition-colors hover:text-ancient-gold hover:underline"
+        href={localizePath(locale, "/destinations")}
+      >
+        {page.backToAll}
+      </a>
+      <!-- The slash is not a mirrored character: flipping it for RTL just renders
+           a backslash, which reads as a typo. It stays as drawn. -->
+      <span aria-hidden="true" class="mx-2">/</span>
+      <span aria-current="page" class="text-white">{detail.meta.title}</span>
+    </nav>
+
+    <Fragment slot="actions">
+      <Button href={localizePath(locale, page.heroPrimaryCta.path)} icon="arrow-forward" variant="gold">
+        {page.heroPrimaryCta.label}
+      </Button>
+      <Button href={localizePath(locale, page.heroSecondaryCta.path)} variant="ghost">
+        {page.heroSecondaryCta.label}
+      </Button>
+    </Fragment>
+  </Hero>
+
+  <!-- Narrative -->
+  <Section>
+    <div class="grid grid-cols-1 items-center gap-16 lg:grid-cols-12 lg:gap-gutter">
+      <div class:list={copyColumn}>
+        <span class="type-overline mb-3 block text-ancient-gold">{narrative.overline}</span>
+        <h2 class="type-headline-lg text-primary">{narrative.title}</h2>
+        <span aria-hidden="true" class="mt-6 mb-8 block h-1 w-12 bg-ancient-gold"></span>
+
+        {
+          narrative.body.map((paragraph) => (
+            <p class="type-body-lg mb-6 text-on-surface-variant last:mb-0">{paragraph}</p>
+          ))
+        }
+
+        <a
+          class="type-label-lg group mt-10 inline-flex items-center gap-2 border-b border-primary pb-1 text-primary transition-colors hover:border-ancient-gold hover:text-ancient-gold"
+          href={localizePath(locale, narrative.link.path)}
+        >
+          {narrative.link.label}
+          <Icon
+            class="transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
+            name="arrow-forward"
+            size={20}
+          />
+        </a>
+
+        <!-- With no frame to overlap, the plaque sits under the copy instead. -->
+        {
+          !narrative.image && narrative.badge && (
+            <div class="mt-12 flex max-w-md items-center gap-5 rounded-panel border border-outline-variant/40 bg-surface-container-lowest p-6 shadow-ambient">
+              <Icon class="shrink-0 text-ancient-gold" name={narrative.badge.icon} size={30} />
+              <p class="type-label-md text-on-surface-variant">
+                <span class="type-headline-md block text-ancient-gold">{narrative.badge.value}</span>
+                {narrative.badge.label}
+              </p>
+            </div>
+          )
+        }
+      </div>
+
+      {
+        narrative.image && narrative.aspect && (
+          <div class:list={["relative", imageColumn]} data-reveal>
+            <div
+              class:list={[
+                "overflow-hidden rounded-feature shadow-ambient-lg",
+                aspects[narrative.aspect],
+              ]}
+            >
+              <Image
+                alt={narrative.alt ?? ""}
+                class="h-full w-full object-cover"
+                src={images[narrative.image]}
+                widths={[480, 768, 1024, 1440]}
+                sizes="(min-width: 1024px) 55vw, 100vw"
+              />
+            </div>
+
+            {/* The plaque breaks the bottom edge of the frame but stays inset from
+                its start edge: the wide layouts leave no gutter between copy and
+                image, so hanging it outside would drop it on the last words of
+                each line. Hidden on the stacked layout, where it has nothing to
+                overlap. */}
+            {narrative.badge && (
+              <div class="absolute -bottom-8 start-6 hidden max-w-[220px] rounded-panel border border-outline-variant/40 bg-surface-container-lowest p-6 shadow-ambient md:block">
+                <Icon class="mb-3 text-ancient-gold" name={narrative.badge.icon} size={30} />
+                <p class="type-headline-md mb-1 text-ancient-gold">{narrative.badge.value}</p>
+                <p class="type-label-md text-on-surface-variant">{narrative.badge.label}</p>
+              </div>
+            )}
+          </div>
+        )
+      }
+    </div>
+  </Section>
+
+  <!-- Highlights, or the icon cards that stand in for them -->
+  {
+    highlights && (
+      <Section tone="muted">
+        <SectionHeading class="max-w-2xl" lead={highlights.lead} title={highlights.title} />
+
+        <div class="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {highlights.cards.map((card) => (
+            <HighlightCard {...card} />
+          ))}
+        </div>
+      </Section>
+    )
+  }
+
+  {
+    facts && (
+      <Section tone="muted">
+        <SectionHeading class="max-w-2xl" lead={facts.lead} title={facts.title} />
+
+        <div class="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {facts.items.map((item) => (
+            <div
+              class="rounded-panel border border-outline-variant/40 bg-surface-container-lowest p-8"
+              data-reveal
+            >
+              <span class="mb-6 flex h-14 w-14 items-center justify-center rounded-card bg-secondary-fixed text-date-brown">
+                <Icon name={item.icon} size={26} />
+              </span>
+              <h3 class="type-headline-sm mb-3 text-primary">{item.title}</h3>
+              <p class="type-body-md text-on-surface-variant">{item.blurb}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+    )
+  }
+
+  <!-- Keep going: the hero photograph returns as a bookend behind the exits. -->
+  <PhotoBand image={hero.image ? images[hero.image] : undefined}>
+    <div class="flex flex-col items-center gap-10 text-center">
+      <SectionHeading
+        align="center"
+        lead={page.closing.lead}
+        overline={page.closing.overline}
+        title={page.closing.title}
+        tone="dark"
+      />
+
+      <div class="flex flex-col gap-4 sm:flex-row">
+        <Button href={localizePath(locale, page.closing.primaryCta.path)} size="lg" variant="gold">
+          {page.closing.primaryCta.label}
+        </Button>
+        <Button href={localizePath(locale, page.closing.secondaryCta.path)} size="lg" variant="ghost">
+          {page.closing.secondaryCta.label}
+        </Button>
+        <BookNowButton locale={locale} size="lg" variant="light" />
+      </div>
+    </div>
+  </PhotoBand>
+</Layout>

@@ -1,0 +1,45 @@
+---
+/**
+ * The booking CTA.
+ *
+ * Every "Book Now" on the site lands on /book, where a short form composes a
+ * WhatsApp trip request — the page explains the process instead of dropping
+ * visitors into a bare chat. One component so the destination and label stay
+ * identical everywhere it appears: header, closing blocks, plan rail.
+ */
+import Button from "./Button.astro";
+import type { IconName } from "./icon-names";
+import { getContent } from "../i18n";
+import { localizePath, type Locale } from "../i18n/config";
+
+interface Props {
+  locale: Locale;
+  variant?: "primary" | "gold" | "outline" | "ghost" | "light";
+  size?: "md" | "lg";
+  icon?: IconName;
+  fullWidth?: boolean;
+  class?: string;
+}
+
+const {
+  locale,
+  variant = "gold",
+  size = "md",
+  icon,
+  fullWidth = false,
+  class: className = "",
+} = Astro.props;
+
+const t = getContent(locale).common.whatsapp.book;
+---
+
+<Button
+  class={className}
+  fullWidth={fullWidth}
+  href={localizePath(locale, "/book")}
+  icon={icon}
+  size={size}
+  variant={variant}
+>
+  {t.label}
+</Button>

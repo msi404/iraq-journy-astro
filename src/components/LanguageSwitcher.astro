@@ -1,0 +1,47 @@
+---
+/**
+ * Links to the current page in the other language, preserving the query string
+ * so an active destination filter survives the switch.
+ *
+ * The label is always written in its own language ("العربية", "English") — a
+ * language switch labelled in the language you can't read is useless — and is
+ * marked with `lang`/`hreflang` so screen readers change voice for it.
+ */
+import Icon from "./Icon.astro";
+import { getContent } from "../i18n";
+import { localeMeta, localizePath, otherLocale, unlocalizePath, type Locale } from "../i18n/config";
+
+interface Props {
+  locale: Locale;
+  tone?: "default" | "muted";
+  class?: string;
+}
+
+const { locale, tone = "default", class: className = "" } = Astro.props;
+
+const target = otherLocale(locale);
+const href = localizePath(target, unlocalizePath(Astro.url.pathname)) + Astro.url.search;
+const t = getContent(locale);
+
+const tones = {
+  default:
+    "border border-outline-variant text-on-surface hover:border-ancient-gold hover:text-ancient-gold",
+  muted: "text-on-surface-variant hover:text-ancient-gold",
+} as const;
+---
+
+<a
+  aria-label={t.common.switchLanguage}
+  class:list={[
+    "type-label-lg inline-flex items-center gap-2 rounded-full px-4 py-2 transition-colors",
+    tones[tone],
+    className,
+  ]}
+  dir={localeMeta[target].dir}
+  href={href}
+  hreflang={target}
+  lang={target}
+>
+  <Icon class="shrink-0 text-ancient-gold" name="language" size={18} />
+  <span>{localeMeta[target].label}</span>
+</a>

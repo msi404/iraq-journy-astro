@@ -1,0 +1,44 @@
+---
+/**
+ * Full-bleed photographic band — the closing move of the redesigned pages.
+ *
+ * The old closers were flat navy rectangles; this one puts a real photograph
+ * behind the same content, scrimmed to the primary hue so white copy and the
+ * gold CTA row keep their contrast. The image is presentation, not content:
+ * empty alt, `aria-hidden`, and everything readable lives in the slot.
+ *
+ * With no image it degrades to exactly the old navy band, which is what the
+ * Ashur detail page (no photograph of its own) still renders.
+ */
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  image?: ImageMetadata;
+  class?: string;
+}
+
+const { image, class: className = "" } = Astro.props;
+---
+
+<section class:list={["relative overflow-hidden bg-primary", className]}>
+  {
+    image && (
+      <div aria-hidden="true" class="absolute inset-0">
+        <Image
+          alt=""
+          class="h-full w-full object-cover"
+          sizes="100vw"
+          src={image}
+          widths={[768, 1280, 1920]}
+        />
+        <div class="absolute inset-0 bg-primary/80"></div>
+        <div class="absolute inset-0 bg-linear-to-t from-primary via-transparent to-primary/40"></div>
+      </div>
+    )
+  }
+
+  <div class="relative mx-auto w-full max-w-page px-margin-mobile py-24 md:px-margin-desktop md:py-32">
+    <slot />
+  </div>
+</section>

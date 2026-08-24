@@ -1,0 +1,127 @@
+---
+/**
+ * `/about` — the country, for someone who knows the name and little else.
+ *
+ * No Stitch screen exists for this page. It is built from the patterns the rest
+ * of the site already uses: the alternating copy-and-image chapters of the
+ * destination narrative, the icon grid of the planning pages, and the closing
+ * band every long page ends on.
+ */
+import { Image } from "astro:assets";
+
+import BookNowButton from "../BookNowButton.astro";
+import Button from "../Button.astro";
+import Hero from "../Hero.astro";
+import Icon from "../Icon.astro";
+import Section from "../Section.astro";
+import SectionHeading from "../SectionHeading.astro";
+import Layout from "../../layouts/Layout.astro";
+
+import { images } from "../../data/images";
+import { getContent } from "../../i18n";
+import { localizePath, type Locale } from "../../i18n/config";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getContent(locale);
+const page = t.about;
+---
+
+<Layout description={page.meta.description} locale={locale} title={page.meta.title}>
+  <Hero
+    alt={page.hero.alt}
+    image={images[page.hero.image]}
+    lead={page.hero.lead}
+    overline={page.hero.overline}
+    scrollLabel={t.home.hero.scrollLabel}
+    title={page.hero.title}
+    variant="inner"
+  />
+
+  <Section>
+    {
+      page.chapters.map((chapter, index) => (
+        <div
+          class:list={[
+            "grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-gutter",
+            index > 0 && "mt-24",
+          ]}
+        >
+          {/* Chapters alternate sides. `order` rather than source order, so the
+              copy still comes first when the layout stacks. */}
+          <div class:list={["lg:col-span-6", index % 2 === 1 && "lg:order-2 lg:col-start-7"]}>
+            <span class="type-overline mb-3 block text-ancient-gold">{chapter.overline}</span>
+            <h2 class="type-headline-lg text-primary">{chapter.title}</h2>
+            <span aria-hidden="true" class="mt-6 mb-8 block h-1 w-12 bg-ancient-gold" />
+
+            {chapter.body.map((paragraph) => (
+              <p class="type-body-lg mb-6 text-on-surface-variant last:mb-0">{paragraph}</p>
+            ))}
+          </div>
+
+          <div class:list={["lg:col-span-5", index % 2 === 1 ? "lg:order-1" : "lg:col-start-8"]} data-reveal>
+            <div class="overflow-hidden rounded-feature shadow-ambient-lg">
+              <Image
+                alt={chapter.alt}
+                class="aspect-4/3 w-full object-cover"
+                src={images[chapter.image]}
+                widths={[480, 768, 1024]}
+                sizes="(min-width: 1024px) 40vw, 100vw"
+              />
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </Section>
+
+  <Section tone="muted">
+    <SectionHeading
+      align="center"
+      lead={page.facts.lead}
+      overline={page.facts.overline}
+      title={page.facts.title}
+    />
+
+    <dl class="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        page.facts.items.map((item) => (
+          <div
+            class="rounded-panel border border-outline-variant/40 bg-surface-container-lowest p-8"
+            data-reveal
+          >
+            <Icon class="mb-5 text-ancient-gold" name={item.icon} size={26} />
+            <dt class="type-label-md mb-2 text-on-surface-variant">{item.label}</dt>
+            <dd class="type-headline-sm text-primary">{item.value}</dd>
+            {item.note && <p class="type-body-md mt-2 text-on-surface-variant">{item.note}</p>}
+          </div>
+        ))
+      }
+    </dl>
+  </Section>
+
+  <Section tone="primary">
+    <div class="flex flex-col items-center gap-10 text-center">
+      <SectionHeading
+        align="center"
+        lead={page.closing.lead}
+        overline={page.closing.overline}
+        title={page.closing.title}
+        tone="dark"
+      />
+
+      <div class="flex flex-col gap-4 sm:flex-row">
+        <Button href={localizePath(locale, page.closing.primaryCta.path)} size="lg" variant="gold">
+          {page.closing.primaryCta.label}
+        </Button>
+        <Button href={localizePath(locale, page.closing.secondaryCta.path)} size="lg" variant="ghost">
+          {page.closing.secondaryCta.label}
+        </Button>
+        <BookNowButton locale={locale} size="lg" variant="light" />
+      </div>
+    </div>
+  </Section>
+</Layout>

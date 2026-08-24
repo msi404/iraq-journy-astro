@@ -1,0 +1,47 @@
+---
+/**
+ * Section shell — enforces the container width and vertical rhythm from
+ * design.md (1280px max, 64px desktop / 20px mobile margins, 120px section gap)
+ * so no page can invent its own. The Stitch screens mixed `max-w-[1440px]`
+ * with `max-w-container-max` and `px-6 md:px-16` with `px-margin-desktop`.
+ */
+interface Props {
+  id?: string;
+  tone?: "default" | "muted" | "primary";
+  /** `tight` halves the vertical rhythm for supporting bands like stats. */
+  spacing?: "default" | "tight" | "none";
+  class?: string;
+  containerClass?: string;
+}
+
+const {
+  id,
+  tone = "default",
+  spacing = "default",
+  class: className = "",
+  containerClass = "",
+} = Astro.props;
+
+const tones = {
+  default: "",
+  muted: "bg-surface-container-low",
+  primary: "bg-primary text-white",
+} as const;
+
+const spacings = {
+  default: "py-20 md:py-section",
+  tight: "py-16 md:py-24",
+  none: "",
+} as const;
+---
+
+<section class:list={[tones[tone], spacings[spacing], className]} id={id}>
+  <div
+    class:list={[
+      "mx-auto w-full max-w-page px-margin-mobile md:px-margin-desktop",
+      containerClass,
+    ]}
+  >
+    <slot />
+  </div>
+</section>

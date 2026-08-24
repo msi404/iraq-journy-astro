@@ -1,0 +1,14 @@
+---
+import DestinationDetailPage from "../../../components/pages/DestinationDetailPage.astro";
+import { getContent } from "../../../i18n";
+
+export function getStaticPaths() {
+  return getContent("ar").destinationDetails.entries.map((entry) => ({
+    params: { slug: entry.slug },
+  }));
+}
+
+const slug = Astro.params.slug as string;
+---
+
+<DestinationDetailPage locale="ar" slug={slug} />

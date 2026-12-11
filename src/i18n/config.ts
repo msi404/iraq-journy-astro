@@ -16,9 +16,9 @@ export const dirFor = (locale: Locale) => localeMeta[locale].dir;
  * `getRelativeLocaleUrl` from `astro:i18n` drops fragments, and most of our nav
  * points at sections ("/#plan"), so the hash is split off and reattached here.
  *
- *   localizePath("ar", "/")             -> "/ar/"
+ *   localizePath("ar", "/")             -> "/ar"
  *   localizePath("ar", "/destinations") -> "/ar/destinations"
- *   localizePath("ar", "/#plan")        -> "/ar/#plan"
+ *   localizePath("ar", "/#plan")        -> "/ar#plan"
  *   localizePath("en", "/#plan")        -> "/#plan"
  */
 export function localizePath(locale: Locale, path: string): string {

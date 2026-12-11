@@ -178,8 +178,9 @@ export const en = {
   book: {
     meta: {
       title: "Book Your Trip",
+      seoTitle: "Book a Private Tour of Iraq",
       description:
-        "Tell us where you want to go and when. Our travel desk replies on WhatsApp with a draft itinerary — guides, permits and transport included.",
+        "Plan and book a private tour of Iraq. Send your dates and interests on WhatsApp and get a draft itinerary with guide, permits and transport included.",
     },
     hero: {
       overline: "Plan it with us",
@@ -327,8 +328,9 @@ export const en = {
   home: {
     meta: {
       title: "Guided Journeys Through Iraq",
+      seoTitle: "Private Iraq Tours with a Local Tour Guide",
       description:
-        "Journey through 7,000 years of human history, from the ziggurats of Sumer to the streets of modern Baghdad. Private guided trips across Iraq, planned with you.",
+        "Private guided tours of Iraq with a local guide: Baghdad, Babylon, Ur, Samarra, Erbil and the Marshes. Itineraries, permits and drivers arranged on WhatsApp.",
     },
     hero: {
       overline: "The Cradle of Civilization",
@@ -503,8 +505,9 @@ export const en = {
   destinations: {
     meta: {
       title: "Destinations",
+      seoTitle: "Iraq Destinations: Baghdad, Babylon, Erbil & More",
       description:
-        "From the bustling arteries of Baghdad to the serene mountains of Erbil, explore a land where history breathes.",
+        "Where to go in Iraq: Baghdad, Erbil, Basra, Mosul, Najaf, Samarra, Babylon, Ur, Hatra, Ashur and the Mesopotamian Marshes, with private guided trips to each.",
     },
     hero: {
       overline: "Discover the cradle",
@@ -764,8 +767,9 @@ export const en = {
         slug: "baghdad",
         meta: {
           title: "Baghdad",
+          seoTitle: "Baghdad Travel Guide & Private City Tours",
           description:
-            "The City of Peace: the House of Wisdom, the book market on Al-Mutanabbi Street, and the Tigris running through the middle of it all.",
+            "Visit Baghdad with a local guide: Al-Mutanabbi Street's book market, the Iraq Museum, masgouf on the Tigris and the city of the House of Wisdom.",
         },
         hero: {
           chip: "Central Iraq",
@@ -823,8 +827,9 @@ export const en = {
         slug: "erbil",
         meta: {
           title: "Erbil",
+          seoTitle: "Erbil Citadel & Kurdistan Travel Guide",
           description:
-            "Hawler: eight thousand years of unbroken settlement stacked into one mound, and the modern Kurdish city that grew around its foot.",
+            "Visit Erbil (Hawler) in Iraqi Kurdistan: the UNESCO-listed citadel with 8,000 years of settlement, tea below its walls, mountain trails and hilltop shrines.",
         },
         hero: {
           chip: "Kurdistan Region",
@@ -882,8 +887,9 @@ export const en = {
         slug: "the-marshes",
         meta: {
           title: "The Mesopotamian Marshes",
+          seoTitle: "Mesopotamian Marshes Tours: Visit the Ahwar",
           description:
-            "The Ahwar: reed islands, mashoof canoes and mudhif halls in the wetlands where Iraq's two rivers finally meet.",
+            "Tour the Mesopotamian Marshes of southern Iraq: mashoof canoe trips, water buffalo, reed mudhif guest halls and the Ma'dan way of life in a UNESCO site.",
         },
         hero: {
           chip: "South Iraq",
@@ -941,8 +947,9 @@ export const en = {
         slug: "basra",
         meta: {
           title: "Basra",
+          seoTitle: "Basra Travel Guide: Shatt al-Arab & Date Groves",
           description:
-            "The gate to the Gulf: date groves, the Shatt al-Arab, and the port where the Tigris and the Euphrates finish their journey.",
+            "Visit Basra, Iraq's gate to the Gulf: the Shatt al-Arab, date groves and canals, what to eat, when to come and how to get there, with a local guide.",
         },
         hero: {
           chip: "South Iraq",
@@ -998,8 +1005,9 @@ export const en = {
         slug: "mosul",
         meta: {
           title: "Mosul",
+          seoTitle: "Mosul Travel Guide: Old City, Hatra & Nineveh",
           description:
-            "A city rebuilding its old town stone by stone on the Tigris' western bank, at the centre of the Assyrian heartland.",
+            "Visit Mosul as its old city is rebuilt stone by stone on the Tigris, with day trips to Hatra and the Assyrian capitals. Plan a guided trip to northern Iraq.",
         },
         hero: {
           chip: "North Iraq",
@@ -1056,8 +1064,9 @@ export const en = {
         slug: "najaf",
         meta: {
           title: "Najaf",
+          seoTitle: "Najaf: Imam Ali Shrine & Wadi al-Salam Guide",
           description:
-            "The shrine of Imam Ali, a seminary that has taught for a thousand years, and Wadi al-Salam — the largest cemetery on Earth.",
+            "Visiting Najaf: the Imam Ali Shrine, the thousand-year-old hawza and Wadi al-Salam, the world's largest cemetery. Dress code, photography and timing tips.",
         },
         hero: {
           chip: "Central Iraq",
@@ -1118,8 +1127,9 @@ export const en = {
         slug: "samarra",
         meta: {
           title: "Samarra",
+          seoTitle: "Samarra: Malwiya Minaret & Great Mosque Guide",
           description:
-            "The Abbasid capital of 836–892: the Great Mosque, the spiral Malwiya minaret, and a city plan the desert never built over.",
+            "Visit Samarra, the UNESCO-listed Abbasid capital: the spiral Malwiya minaret, the Great Mosque and the Askari shrine, plus access and how to get there.",
         },
         hero: {
           chip: "Central Iraq",
@@ -1181,8 +1191,9 @@ export const en = {
         slug: "babylon",
         meta: {
           title: "Babylon",
+          seoTitle: "Visit Babylon: Ishtar Gate & Ancient Ruins Tour",
           description:
-            "Hammurabi's capital and Nebuchadnezzar's processional way — and a site that is also a record of how each age has handled the one before it.",
+            "Visit Babylon, Hammurabi's capital and a UNESCO World Heritage site: the processional way, the Ishtar Gate replica, what is original and how to get there.",
         },
         hero: {
           chip: "Central Iraq",
@@ -1243,8 +1254,9 @@ export const en = {
         slug: "ur",
         meta: {
           title: "Ur",
+          seoTitle: "Ziggurat of Ur: Visiting Ancient Ur in Iraq",
           description:
-            "A Sumerian capital fifteen kilometres from Nasiriyah, with a ziggurat still standing four thousand years after Ur-Nammu raised it.",
+            "Visit Ur near Nasiriyah: the 4,000-year-old Ziggurat of Ur-Nammu, the royal tombs and the house of Abraham. Getting there, the best season and what to see.",
         },
         hero: {
           chip: "South Iraq",
@@ -1306,8 +1318,9 @@ export const en = {
         slug: "hatra",
         meta: {
           title: "Hatra",
+          seoTitle: "Hatra Ruins: Visiting Iraq's Parthian City",
           description:
-            "The Parthian caravan city that beat two Roman sieges, where the temple iwans still stand to their full height.",
+            "Visit Hatra, the UNESCO-listed Parthian caravan city that held off two Roman sieges: its temple iwans, what to look for, permits and getting there.",
         },
         hero: {
           chip: "North Iraq",
@@ -1369,8 +1382,9 @@ export const en = {
         slug: "ashur",
         meta: {
           title: "Ashur",
+          seoTitle: "Ashur (Qal'at Sharqat): First Assyrian Capital",
           description:
-            "Qal'at Sharqat: the first capital of Assyria, the city that gave the empire its name, and a World Heritage site in danger since 2003.",
+            "Ashur at Qal'at Sharqat, the first capital of Assyria and a UNESCO site in danger: where it is, what remains, its current status and how to plan a visit.",
         },
         hero: {
           chip: "North Iraq",
@@ -1431,8 +1445,9 @@ export const en = {
   privacy: {
     meta: {
       title: "Privacy",
+      seoTitle: "Privacy Policy",
       description:
-        "What this site collects, what it does not, and what happens to anything you send us.",
+        "What the Iraq Journey website collects, what it does not, and what happens to the trip details you send us on WhatsApp.",
     },
     hero: {
       overline: "Privacy",
@@ -1518,8 +1533,9 @@ export const en = {
   contact: {
     meta: {
       title: "Contact",
+      seoTitle: "Contact an Iraq Tour Guide on WhatsApp",
       description:
-        "Ask about a trip, a route, entry requirements or working together — all of it reaches the same guide on WhatsApp.",
+        "Ask a local Iraq tour guide about a trip, a route, visas or working together. Every question reaches the same guide directly on WhatsApp.",
     },
     hero: {
       overline: "Get in touch",
@@ -1587,8 +1603,9 @@ export const en = {
   about: {
     meta: {
       title: "About Iraq",
+      seoTitle: "About Iraq: Mesopotamia's History & Culture",
       description:
-        "The land between two rivers: where writing, cities and law began, and what the country is today.",
+        "Iraq, the land between two rivers, where writing, cities and law began: a short history of Mesopotamia and what travellers find in the country today.",
     },
     hero: {
       overline: "The country",
@@ -1654,8 +1671,9 @@ export const en = {
   experiences: {
     meta: {
       title: "Experiences",
+      seoTitle: "Things to Do in Iraq: Tours & Experiences",
       description:
-        "Ruins, river fish, mountain trails, shrines, marsh boats and book markets — the ways to spend the days in Iraq.",
+        "Things to do in Iraq: ancient ruins, masgouf by the Tigris, Kurdistan mountain trails, shrines, marsh boat trips and Baghdad's book market.",
     },
     hero: {
       overline: "Ways to travel",
@@ -1748,8 +1766,9 @@ export const en = {
     visa: {
       meta: {
         title: "Visa assistance",
+        seoTitle: "Iraq Visa on Arrival & e-Visa Guide",
         description:
-          "Visa on arrival, the e-visa portal and embassy applications — the three ways into Iraq, and what each one asks of you.",
+          "How to get an Iraq visa: visa on arrival, the official e-visa portal and embassy applications, with requirements for each and answers to common questions.",
       },
       hero: {
         overline: "Entry guide",
@@ -1822,8 +1841,9 @@ export const en = {
     safety: {
       meta: {
         title: "Safety & travel",
+        seoTitle: "Is Iraq Safe to Visit? Travel Safety Tips",
         description:
-          "Where things stand, what to expect at checkpoints, how to behave at religious sites, and the numbers to have in your phone.",
+          "Is Iraq safe for tourists? Where things stand, what to expect at checkpoints, how to behave at religious sites and the emergency numbers to keep.",
       },
       hero: {
         overline: "Travel advisory",
@@ -1908,8 +1928,9 @@ export const en = {
     when: {
       meta: {
         title: "When to visit",
+        seoTitle: "Best Time to Visit Iraq: Weather by Season",
         description:
-          "Spring and autumn are the seasons for Iraq. What each one is like, what the summer costs you, and why winter has its own case.",
+          "The best time to visit Iraq is spring or autumn. What each season is like in Baghdad, Erbil and Basra, what summer heat means, and the case for winter.",
       },
       hero: {
         overline: "Seasonal guide",
@@ -2018,8 +2039,9 @@ export const en = {
     transport: {
       meta: {
         title: "Getting around",
+        seoTitle: "Getting Around Iraq: Flights, Drivers & Trains",
         description:
-          "Domestic flights, private drivers, the Baghdad–Basra sleeper and city ride-hailing — how to move between Iraq's cities and sites.",
+          "How to travel around Iraq: domestic flights, private drivers, the Baghdad–Basra sleeper train and ride-hailing apps between cities and sites.",
       },
       hero: {
         overline: "Transport guide",
@@ -2083,8 +2105,9 @@ export const en = {
   heritage: {
     meta: {
       title: "UNESCO Heritage",
+      seoTitle: "UNESCO World Heritage Sites in Iraq",
       description:
-        "Journey through the six UNESCO-recognised jewels of Mesopotamia, where the dawn of human history is etched into every stone.",
+        "Iraq's UNESCO World Heritage sites: Babylon, Samarra, Hatra, Ashur, Erbil Citadel and the Ahwar marshes with Ur. History and guided visits to each.",
     },
     hero: {
       overline: "World Heritage series",

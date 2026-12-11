@@ -9,7 +9,7 @@
  * hero CTAs — which every detail page now gets, because a page with no next step
  * above the fold is a dead end regardless of what the mock showed.
  */
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 
 import BookNowButton from "../BookNowButton.astro";
 import Button from "../Button.astro";
@@ -22,6 +22,7 @@ import SectionHeading from "../SectionHeading.astro";
 import Layout from "../../layouts/Layout.astro";
 
 import { images } from "../../data/images";
+import { touristDestination } from "../../data/seo";
 import { getContent } from "../../i18n";
 import { localizePath, type Locale } from "../../i18n/config";
 import type { DestinationDetail } from "../../i18n/types";
@@ -42,6 +43,32 @@ if (!detail) {
 
 const { hero, narrative, highlights, facts } = detail;
 
+// Structured data: the page is about one place in Iraq. Its image is resolved
+// by the layout; the destination node points at the same canonical URL.
+const site = Astro.site ?? new URL(Astro.url.origin);
+const pageUrl = new URL(localizePath(locale, `/destinations/${slug}`), site).href;
+const leadImage = hero.image ?? narrative.image;
+const leadImageUrl = leadImage
+  ? new URL((await getImage({ src: images[leadImage], width: 1200, height: 630, fit: "cover", format: "jpg" })).src, site).href
+  : new URL("/og.jpg", site).href;
+const schema = {
+  type: "WebPage",
+  breadcrumb: [
+    { name: t.destinations.meta.title, path: "/destinations" },
+    { name: detail.meta.title, path: `/destinations/${slug}` },
+  ],
+  pageProps: { mainEntity: { "@id": `${pageUrl}#destination` } },
+  extra: [
+    touristDestination({
+      url: pageUrl,
+      name: detail.meta.title,
+      description: detail.meta.description,
+      image: leadImageUrl,
+      locale,
+    }),
+  ],
+};
+
 // A landscape narrative image earns a wider column; the portrait ones leave a
 // gutter column between the copy and the frame, as the Erbil screen does. With
 // no image at all the copy takes the middle of the page instead of half of it.
@@ -56,7 +83,15 @@ const aspects = {
 } as const;
 ---
 
-<Layout description={detail.meta.description} locale={locale} title={detail.meta.title}>
+<Layout
+  description={detail.meta.description}
+  image={leadImage ? images[leadImage] : undefined}
+  imageAlt={hero.alt ?? narrative.alt}
+  locale={locale}
+  schema={schema}
+  seoTitle={detail.meta.seoTitle}
+  title={detail.meta.title}
+>
   <Hero
     alt={hero.alt}
     chip={hero.chip}

@@ -36,7 +36,15 @@ const spans = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7
 const focusClass = { top: "object-top", center: "object-center", bottom: "object-bottom" } as const;
 ---
 
-<Layout description={page.meta.description} locale={locale} title={page.meta.title}>
+<Layout
+  description={page.meta.description}
+  image={images[page.hero.image]}
+  imageAlt={page.hero.alt}
+  locale={locale}
+  schema={{ type: "CollectionPage", breadcrumb: [{ name: page.meta.title, path: "/experiences" }] }}
+  seoTitle={page.meta.seoTitle}
+  title={page.meta.title}
+>
   <Hero
     alt={page.hero.alt}
     image={images[page.hero.image]}

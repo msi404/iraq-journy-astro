@@ -11,7 +11,7 @@ import Button from "../components/Button.astro";
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout description="Page not found." locale="en" title="Page Not Found">
+<Layout description="Page not found." locale="en" noindex title="Page Not Found">
   <section class="flex min-h-[70vh] items-center bg-primary pt-24 text-white">
     <div class="mx-auto w-full max-w-page px-margin-mobile py-24 md:px-margin-desktop">
       <div class="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
@@ -36,7 +36,7 @@ import Layout from "../layouts/Layout.astro";
             من أيّ بابٍ أدناه.
           </p>
           <div class="mt-10 flex flex-col gap-4 sm:flex-row">
-            <Button href="/ar/" variant="gold">إلى الصفحة الرئيسية</Button>
+            <Button href="/ar" variant="gold">إلى الصفحة الرئيسية</Button>
             <Button href="/ar/destinations" variant="ghost">تصفّح الوجهات</Button>
           </div>
         </div>

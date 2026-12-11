@@ -33,7 +33,13 @@ const t = getContent(locale);
 const page = t.privacy;
 ---
 
-<Layout description={page.meta.description} locale={locale} title={page.meta.title}>
+<Layout
+  description={page.meta.description}
+  locale={locale}
+  schema={{ type: "WebPage", breadcrumb: [{ name: page.meta.title, path: "/privacy" }] }}
+  seoTitle={page.meta.seoTitle}
+  title={page.meta.title}
+>
   <Hero
     lead={page.hero.lead}
     overline={page.hero.overline}

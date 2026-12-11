@@ -23,7 +23,15 @@ export interface NavLink {
 }
 
 export interface Meta {
+  /** The page's short name — also shown on screen in breadcrumbs and hand-offs. */
   title: string;
+  /**
+   * The search-result headline (`<title>`, og:title), before the " | brand"
+   * suffix. Written around what people actually search for; keep the whole
+   * thing, suffix included, near 60 characters so Google does not truncate it.
+   */
+  seoTitle: string;
+  /** Meta description: the search-result snippet, ~140–160 characters. */
   description: string;
 }
 

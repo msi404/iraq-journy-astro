@@ -38,7 +38,12 @@ const searchGroups = [
 ];
 ---
 
-<Layout description={home.meta.description} locale={locale} title={home.meta.title}>
+<Layout
+  description={home.meta.description}
+  locale={locale}
+  seoTitle={home.meta.seoTitle}
+  title={home.meta.title}
+>
   <Hero
     alt={home.hero.alt}
     image={images.homeHero}

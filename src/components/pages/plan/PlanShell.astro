@@ -29,9 +29,11 @@ interface Props {
   current: string;
   meta: Meta;
   hero: PlanHero;
+  /** Page-specific structured data, e.g. the visa page's FAQ. */
+  schema?: { type?: string; pageProps?: Record<string, unknown> };
 }
 
-const { locale, current, meta, hero } = Astro.props;
+const { locale, current, meta, hero, schema } = Astro.props;
 const t = getContent(locale);
 const page = t.plan;
 
@@ -44,7 +46,13 @@ const next =
     : { label: t.book.meta.title, path: "/book" };
 ---
 
-<Layout description={meta.description} locale={locale} title={meta.title}>
+<Layout
+  description={meta.description}
+  locale={locale}
+  schema={{ ...schema, breadcrumb: [{ name: meta.title, path: current }] }}
+  seoTitle={meta.seoTitle}
+  title={meta.title}
+>
   <Hero
     lead={hero.lead}
     overline={hero.overline}

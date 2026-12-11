@@ -38,7 +38,13 @@ const field =
   "type-body-md w-full rounded-control border border-outline-variant bg-surface-container-lowest px-4 py-3 text-on-surface placeholder:text-stone-gray focus:border-tertiary-container focus:outline-none";
 ---
 
-<Layout description={page.meta.description} locale={locale} title={page.meta.title}>
+<Layout
+  description={page.meta.description}
+  locale={locale}
+  schema={{ type: "ContactPage", breadcrumb: [{ name: page.meta.title, path: "/contact" }] }}
+  seoTitle={page.meta.seoTitle}
+  title={page.meta.title}
+>
   <Hero
     lead={page.hero.lead}
     overline={page.hero.overline}

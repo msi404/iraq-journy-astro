@@ -30,7 +30,15 @@ const filterGroups = [
 ];
 ---
 
-<Layout description={page.meta.description} locale={locale} title={page.meta.title}>
+<Layout
+  description={page.meta.description}
+  image={images.destinationsHero}
+  imageAlt={page.hero.alt}
+  locale={locale}
+  schema={{ type: "CollectionPage", breadcrumb: [{ name: page.meta.title, path: "/destinations" }] }}
+  seoTitle={page.meta.seoTitle}
+  title={page.meta.title}
+>
   <Hero
     alt={page.hero.alt}
     image={images.destinationsHero}

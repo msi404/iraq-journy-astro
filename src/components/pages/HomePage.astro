@@ -1,19 +1,26 @@
 ---
+/**
+ * The home page, rebuilt around one idea: a real local guide, proven by real
+ * travellers. Proof comes first — the rating, the trip photos, the guide — and
+ * the generic "cradle of civilization" pitch, the destination search and the
+ * country-facts strip are gone.
+ */
 import { Image } from "astro:assets";
 
-import BookNowPrompt from "../BookNowPrompt.astro";
 import Button from "../Button.astro";
-import Carousel from "../Carousel.astro";
-import DestinationCard from "../DestinationCard.astro";
-import Hero from "../Hero.astro";
+import CtaBand from "../CtaBand.astro";
 import Icon from "../Icon.astro";
-import Section from "../Section.astro";
 import SectionHeading from "../SectionHeading.astro";
-import Testimonials from "../Testimonials.astro";
+import TripCard from "../TripCard.astro";
 import Layout from "../../layouts/Layout.astro";
 
+import { whatsappLink } from "../../data/contact";
 import { galleryImages, galleryOrder } from "../../data/gallery";
 import { images } from "../../data/images";
+import { picture } from "../../data/pictures";
+import { tripadvisor } from "../../data/business";
+import { ids } from "../../data/seo";
+import { testimonials, tripadvisorProfile } from "../../data/testimonials";
 import { getContent } from "../../i18n";
 import { localizePath, type Locale } from "../../i18n/config";
 
@@ -25,312 +32,369 @@ const { locale } = Astro.props;
 const t = getContent(locale);
 const home = t.home;
 
-/** The album, in the order `data/gallery.ts` sets, with this locale's words. */
-const galleryItems = galleryOrder.map((key) => ({
-  image: galleryImages[key],
-  ...t.gallery.photos[key],
-}));
+const bookHref = whatsappLink(t.common.whatsapp.book.message);
+const chatHref = whatsappLink(t.common.whatsapp.chat.message);
+const external = { rel: "noopener noreferrer", target: "_blank" } as const;
 
-const searchGroups = [
-  { id: "region", group: home.search.region, icon: "location" as const },
-  { id: "interest", group: home.search.interest, icon: "history" as const },
-  { id: "climate", group: home.search.climate, icon: "sun" as const },
-];
+const [leadTrip, ...sideTrips] = home.trips.featured
+  .map((id) => t.trips.items.find((trip) => trip.id === id))
+  .filter((trip) => trip !== undefined);
+
+/** The hero uses the first album photo; the wall shows the next four. */
+const wall = galleryOrder.slice(1, 5).map((key) => ({ image: galleryImages[key], ...t.gallery.photos[key] }));
+
+const byAuthor = (name: string) => testimonials.find((review) => review.author === name);
+const guideQuote = byAuthor("Ben S");
+const leadReview = byAuthor("Sol Kolibrí");
+const cardReview = byAuthor("LLLondon Nomad");
 ---
 
 <Layout
   description={home.meta.description}
+  image={galleryImages.ishtarGateGroup}
+  imageAlt={home.hero.alt}
   locale={locale}
+  schema={{ pageProps: { about: { "@id": ids.organization } } }}
   seoTitle={home.meta.seoTitle}
   title={home.meta.title}
 >
-  <Hero
-    alt={home.hero.alt}
-    image={images.homeHero}
-    lead={home.hero.lead}
-    overline={home.hero.overline}
-    scrollLabel={home.hero.scrollLabel}
-    title={home.hero.title}
-    variant="full"
-  >
-    <Fragment slot="actions">
-      <Button href={localizePath(locale, "/destinations")} icon="arrow-forward" size="lg" variant="gold">
-        {home.hero.primaryCta}
-      </Button>
-      <Button href={localizePath(locale, "/#plan")} size="lg" variant="ghost">
-        {home.hero.secondaryCta}
-      </Button>
-    </Fragment>
-  </Hero>
+  <!-- Hero: what we sell, the proof, and a photo with travellers in it. -->
+  <section class="tone-ink pt-28 pb-[72px] md:pt-[9.5rem]">
+    <div class="mx-auto flex w-full max-w-page flex-col gap-10 px-margin-mobile md:px-margin-desktop">
+      <!-- The brand leads: the H1 names Iraq Journey, the tagline above it is the
+           line the site has always opened on. -->
+      <div class="flex flex-col gap-6">
+        <p class="type-overline text-accent-on-ink">{home.hero.tagline}</p>
+        <h1 class="type-display-xl">
+          {home.hero.title} <span class="text-on-ink-faint">{home.hero.titleMuted}</span>
+        </h1>
+      </div>
 
-  <!-- Floating search hub -->
-  <div class="relative z-20 -mt-16 px-margin-mobile md:px-margin-desktop">
-    <form
-      action={localizePath(locale, "/destinations")}
-      class="glass-card mx-auto grid max-w-5xl grid-cols-1 gap-6 rounded-panel border border-white/40 p-8 shadow-ambient-lg md:grid-cols-4"
-      method="get"
-    >
-      {
-        searchGroups.map((entry, index) => (
-          <div class:list={[index < 2 && "md:border-e md:border-outline-variant/40 md:pe-6"]}>
-            <label class="type-label-md mb-1 block text-stone-gray uppercase" for={`search-${entry.id}`}>
-              {entry.group.label}
-            </label>
-            <div class="flex items-center gap-2">
-              <Icon class="shrink-0 text-primary" name={entry.icon} size={20} />
-              <select
-                class="type-body-md w-full cursor-pointer border-none bg-transparent p-0 text-on-surface focus:outline-none"
-                id={`search-${entry.id}`}
-                name={entry.id}
-              >
-                {entry.group.options.map((option) => (
-                  <option value={option.value}>{option.label}</option>
-                ))}
-              </select>
+      <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
+        <p class="type-body-lg max-w-[480px] flex-[1_1_380px] text-on-ink-soft">{home.hero.lead}</p>
+        <div class="flex flex-wrap gap-3">
+          <Button href={bookHref} iconStart="whatsapp" size="lg" variant="primary" {...external}>
+            {home.hero.primaryCta}
+          </Button>
+          <Button href="#tours" size="lg" variant="ghost">{home.hero.secondaryCta}</Button>
+        </div>
+      </div>
+
+      <div class="relative aspect-[4/3] min-h-[280px] overflow-hidden rounded-panel sm:aspect-[21/9]">
+        <Image
+          alt={home.hero.alt}
+          class="absolute inset-0 h-full w-full object-cover object-[50%_40%]"
+          fetchpriority="high"
+          loading="eager"
+          sizes="(min-width: 1280px) 1216px, calc(100vw - 32px)"
+          src={galleryImages.ishtarGateGroup}
+          widths={[480, 768, 1024, 1600, 2400]}
+        />
+        <span class="absolute start-5 bottom-5 inline-flex items-center gap-2 rounded-full bg-ink/80 px-4 py-2.5 text-sm leading-5 font-medium text-on-ink">
+          <Icon name="location" size={16} />
+          {home.hero.caption}
+        </span>
+      </div>
+
+      <dl class="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-6">
+        {
+          home.hero.stats.map((stat) => (
+            <div class="flex flex-col-reverse gap-1.5 border-t border-ink-line pt-5">
+              <dt class="text-[0.9375rem] leading-[1.45] text-on-ink-muted">{stat.label}</dt>
+              <dd class="font-display text-[2.5rem] leading-[1.1] font-semibold tracking-[-0.03em]">
+                {stat.source === "tripadvisor" ? (
+                  <a class="underline-offset-8 hover:underline" href={tripadvisor.url} {...external}>
+                    {stat.value}
+                  </a>
+                ) : (
+                  stat.value
+                )}
+              </dd>
             </div>
-          </div>
-        ))
-      }
-
-      <Button class="h-14 self-end" fullWidth icon="search" type="submit">
-        {home.search.submit}
-      </Button>
-    </form>
-  </div>
-
-  <!-- Featured destinations -->
-  <Section id="destinations">
-    <div class="mb-16 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-      <SectionHeading overline={home.featured.overline} title={home.featured.title} />
-      <a
-        class="type-label-lg group flex items-center gap-2 text-primary transition-colors hover:text-ancient-gold"
-        href={localizePath(locale, "/destinations")}
-      >
-        {home.featured.viewAll}
-        <Icon
-          class="transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
-          name="arrow-right"
-          size={20}
-        />
-      </a>
+          ))
+        }
+      </dl>
     </div>
+  </section>
 
-    <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-      {
-        home.featured.cards.map((destination) => (
-          <DestinationCard destination={destination} locale={locale} />
-        ))
-      }
+  <!-- Sample trips -->
+  <section class="pt-20 pb-20 md:pt-28 md:pb-24" id="tours">
+    <div class="mx-auto flex w-full max-w-page flex-col gap-12 px-margin-mobile md:px-margin-desktop">
+      <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+        <SectionHeading class="min-w-0 flex-[1_1_560px]" overline={home.trips.overline} title={home.trips.title} />
+        <p class="max-w-[400px] flex-[1_1_320px] text-[1.0625rem] leading-[1.6] text-muted">{home.trips.lead}</p>
+      </div>
+
+      <div class="flex flex-wrap gap-5">
+        {leadTrip && <TripCard class="flex-[3_1_520px]" locale={locale} trip={leadTrip} variant="feature" />}
+        <div class="flex min-w-0 flex-[2_1_360px] flex-col gap-5">
+          {sideTrips.map((trip) => <TripCard locale={locale} trip={trip} variant="compact" />)}
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 rounded-panel border border-dashed border-line-strong py-5 ps-7 pe-5">
+        <p class="text-[1.0625rem] leading-[1.55]">
+          <strong class="font-semibold">{home.trips.customTitle}</strong>{" "}
+          <span class="text-muted">{home.trips.customLead}</span>
+        </p>
+        <div class="flex flex-wrap gap-2.5">
+          <Button href={localizePath(locale, "/trips")} variant="outline">{home.trips.allCta}</Button>
+          <Button href={localizePath(locale, "/book")} icon="arrow-forward" variant="dark">{home.trips.customCta}</Button>
+        </div>
+      </div>
     </div>
-  </Section>
+  </section>
 
-  <!-- Immersive experiences -->
-  <Section id="experiences" tone="muted">
-    <SectionHeading
-      align="center"
-      class="mb-16"
-      overline={home.experiences.overline}
-      title={home.experiences.title}
-    />
-
-    <div class="grid grid-cols-1 gap-8 lg:h-[620px] lg:grid-cols-12 lg:grid-rows-2">
-      <a
-        class="group relative overflow-hidden rounded-feature lg:col-span-7 lg:row-span-2"
-        data-reveal
-        href={localizePath(locale, "/heritage")}
-      >
-        <Image
-          alt={home.experiences.lead.alt}
-          class="h-72 w-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 lg:h-full"
-          src={images.iraqMuseum}
-          widths={[640, 1024, 1400]}
-          sizes="(min-width: 1024px) 60vw, 100vw"
-        />
-        <div class="card-scrim absolute inset-0"></div>
-        <div class="absolute inset-x-8 bottom-8 text-white lg:inset-x-12 lg:bottom-12">
-          <span class="type-label-md mb-3 block tracking-[0.16em] text-ancient-gold uppercase">
-            {home.experiences.lead.category}
-          </span>
-          <h3 class="type-headline-lg">{home.experiences.lead.title}</h3>
-          <p class="type-body-md mt-4 max-w-lg text-white/80">{home.experiences.lead.blurb}</p>
-          <span
-            class="type-label-lg mt-6 inline-flex items-center gap-3 transition-colors group-hover:text-ancient-gold"
-          >
-            {home.experiences.lead.cta}
-            <Icon class="rtl:-scale-x-100" name="arrow-forward" size={20} />
-          </span>
-        </div>
-      </a>
-
-      <a
-        class="group relative overflow-hidden rounded-feature lg:col-span-5"
-        data-reveal
-        href={localizePath(locale, "/#plan")}
-      >
-        <Image
-          alt={home.experiences.cuisine.alt}
-          class="h-64 w-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 lg:h-full"
-          src={images.masgoufCuisine}
-          widths={[480, 768, 1024]}
-          sizes="(min-width: 1024px) 40vw, 100vw"
-        />
-        <div class="card-scrim absolute inset-0"></div>
-        <div class="absolute inset-x-8 bottom-8 text-white">
-          <span class="type-label-md mb-2 block tracking-[0.16em] text-ancient-gold uppercase">
-            {home.experiences.cuisine.category}
-          </span>
-          <h3 class="type-headline-md">{home.experiences.cuisine.title}</h3>
-        </div>
-      </a>
-
-      <a
-        class="group relative overflow-hidden rounded-feature lg:col-span-5"
-        data-reveal
-        href={localizePath(locale, "/destinations#erbil")}
-      >
-        <Image
-          alt={home.experiences.adventure.alt}
-          class="h-64 w-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 lg:h-full"
-          src={images.kurdistanShrine}
-          widths={[480, 768, 1024]}
-          sizes="(min-width: 1024px) 40vw, 100vw"
-        />
-        <div class="card-scrim absolute inset-0"></div>
-        <div class="absolute inset-x-8 bottom-8 text-white">
-          <span class="type-label-md mb-2 block tracking-[0.16em] text-ancient-gold uppercase">
-            {home.experiences.adventure.category}
-          </span>
-          <h3 class="type-headline-md">{home.experiences.adventure.title}</h3>
-        </div>
-      </a>
+  <!-- Trip photos, several at once -->
+  <section aria-labelledby="photos-h" class="pb-20 md:pb-28">
+    <div class="mx-auto flex w-full max-w-page flex-col gap-10 px-margin-mobile md:px-margin-desktop">
+      <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+        <SectionHeading id="photos-h" overline={home.photos.overline} title={home.photos.title} />
+        <Button href={localizePath(locale, "/reviews#photos")} size="sm" variant="outline">{home.photos.allCta}</Button>
+      </div>
+      <div class="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
+        {
+          wall.map((photo) => (
+            <figure class="relative aspect-[3/4] overflow-hidden rounded-[1.5rem]">
+              <Image
+                alt={photo.alt}
+                class="absolute inset-0 h-full w-full object-cover"
+                sizes="(min-width: 1024px) 300px, 50vw"
+                src={photo.image}
+                widths={[320, 480, 640]}
+              />
+              <figcaption class="absolute start-3 bottom-3 max-w-[calc(100%-1.5rem)] rounded-full bg-ink/80 px-3 py-1.5 text-[0.8125rem] leading-5 font-medium text-on-ink">
+                {photo.caption}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
     </div>
-  </Section>
+  </section>
 
-  <!-- UNESCO heritage -->
-  <Section spacing="tight" tone="primary">
-    <div class="flex flex-col items-center gap-16 lg:flex-row lg:gap-20">
-      <div class="lg:w-1/2">
-        <SectionHeading
-          overline={home.unesco.overline}
-          title={home.unesco.title}
-          tone="dark"
+  <!-- Meet your guide -->
+  <section class="tone-ink py-20 md:py-28" id="guide">
+    <div class="mx-auto flex w-full max-w-page flex-wrap items-stretch gap-12 px-margin-mobile md:px-margin-desktop">
+      <div class="relative min-h-[420px] min-w-0 flex-[1_1_380px] overflow-hidden rounded-panel md:min-h-[480px]">
+        <Image
+          alt={home.guide.alt}
+          class="absolute inset-0 h-full w-full object-cover object-[50%_35%]"
+          sizes="(min-width: 1024px) 520px, 100vw"
+          src={images.guidePortrait}
+          widths={[480, 720, 960]}
         />
-        <p class="type-body-lg mt-8 text-white/80">{home.unesco.body}</p>
-
-        <div class="my-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
+      </div>
+      <div class="flex min-w-0 flex-[1.3_1_480px] flex-col justify-center gap-7">
+        <SectionHeading overline={home.guide.overline} title={home.guide.title} tone="dark" />
+        {home.guide.body && <p class="max-w-[560px] text-lg leading-[1.6] text-on-ink-soft">{home.guide.body}</p>}
+        {
+          guideQuote?.highlight && (
+            <blockquote class="flex max-w-[600px] flex-col gap-3">
+              <p class="font-display text-[1.625rem] leading-[1.3] font-medium tracking-[-0.015em]" lang="en">
+                “{guideQuote.highlight}”
+              </p>
+              <footer class="text-sm leading-5 text-on-ink-muted">
+                <span lang="en">{[guideQuote.author, guideQuote.origin].filter(Boolean).join(" · ")}</span> · Tripadvisor
+              </footer>
+            </blockquote>
+          )
+        }
+        <dl class="grid max-w-[600px] grid-cols-[repeat(auto-fit,minmax(min(150px,100%),1fr))] gap-4">
           {
-            home.unesco.cards.map((card) => (
-              <div class="rounded-panel border border-white/20 bg-white/5 p-6 backdrop-blur-sm">
-                <h3 class="type-headline-md mb-2 text-ancient-gold">{card.title}</h3>
-                <p class="type-label-md text-white/60">{card.blurb}</p>
+            home.guide.facts.map((fact) => (
+              <div class="flex flex-col gap-1 border-t border-ink-line pt-3.5">
+                <dt class="text-[0.8125rem] leading-[1.4] text-on-ink-muted">{fact.label}</dt>
+                <dd class="text-[1.0625rem] leading-6 font-semibold">{fact.value}</dd>
               </div>
             ))
           }
+        </dl>
+        <div class="flex flex-wrap gap-2">
+          <Button href={chatHref} iconStart="whatsapp" variant="light" {...external}>{home.guide.primaryCta}</Button>
+          <a
+            class="inline-flex min-h-[52px] items-center px-5 font-semibold text-on-ink underline underline-offset-4 hover:text-accent-on-ink"
+            href={localizePath(locale, "/guide")}
+          >
+            {home.guide.secondaryCta}
+          </a>
         </div>
+      </div>
+    </div>
+  </section>
 
-        <Button href={localizePath(locale, "/heritage")} size="lg" variant="light">
-          {home.unesco.cta}
+  <!-- Destinations -->
+  <section class="py-20 md:py-28" id="destinations">
+    <div class="mx-auto flex w-full max-w-page flex-col gap-10 px-margin-mobile md:px-margin-desktop">
+      <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+        <SectionHeading overline={home.destinations.overline} title={home.destinations.title} />
+        <p class="max-w-[400px] text-[1.0625rem] leading-[1.6] text-muted">{home.destinations.lead}</p>
+      </div>
+      <ul class="flex flex-col border-b border-line">
+        {
+          home.destinations.items.map((place, index) => (
+            <li>
+              <a
+                class="group flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-line py-5 text-ink"
+                data-track="select_destination"
+                data-track-destination={place.slug}
+                href={localizePath(locale, `/destinations/${place.slug}`)}
+              >
+                <span class="w-8 text-sm leading-5 text-muted tabular-nums">{String(index + 1).padStart(2, "0")}</span>
+                <Image
+                  alt={place.alt}
+                  class="aspect-[3/2] w-[136px] rounded-[0.875rem] object-cover"
+                  sizes="136px"
+                  src={picture(place.image)}
+                  widths={[136, 272]}
+                />
+                <span class="flex-[1_1_240px] font-display text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.1] font-semibold tracking-[-0.03em] transition-colors group-hover:text-accent">
+                  {place.name}
+                </span>
+                <span class="flex-[1_1_300px] text-base leading-[1.56] text-muted">
+                  {place.region} · {place.blurb}
+                </span>
+                <span class="flex h-12 w-12 items-center justify-center rounded-full border border-line transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-white">
+                  <Icon class="rtl:-scale-x-100" name="arrow-up-right" size={18} />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <Button href={chatHref} iconStart="whatsapp" variant="primary" {...external}>{home.destinations.cta}</Button>
+        <span class="text-[0.9375rem] leading-[1.45] text-muted">{home.destinations.ctaNote}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works: the three steps from /book -->
+  <section aria-labelledby="how-h" class="pb-20 md:pb-28">
+    <div class="mx-auto flex w-full max-w-page flex-col gap-10 px-margin-mobile md:px-margin-desktop">
+      <SectionHeading id="how-h" overline={home.how.overline} title={home.how.title} />
+      <ol class="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-5">
+        {
+          t.book.steps.items.map((step, index) => (
+            <li class="flex flex-col gap-4 rounded-panel bg-card p-8">
+              <span class="flex h-12 w-12 items-center justify-center rounded-full bg-accent font-display text-lg font-semibold text-white">
+                {index + 1}
+              </span>
+              <span class="type-headline-md">{step.title}</span>
+              <span class="text-base leading-[1.56] text-muted">{step.blurb}</span>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <Button href={localizePath(locale, "/book")} icon="arrow-forward" size="lg" variant="primary">
+          {home.how.primaryCta}
+        </Button>
+        <a class="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4 hover:text-accent-strong" href={chatHref} {...external}>
+          {home.how.secondaryCta}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews, verbatim -->
+  <section class="tone-ink py-20 md:py-28" id="reviews">
+    <div class="mx-auto flex w-full max-w-page flex-col gap-14 px-margin-mobile md:px-margin-desktop">
+      {
+        leadReview?.highlight && (
+          <figure class="flex flex-col gap-7">
+            <span class="type-overline text-accent-on-ink">{t.testimonials.overline}</span>
+            <blockquote class="max-w-[1040px] font-display text-[clamp(1.875rem,3.8vw,3.25rem)] leading-[1.12] font-medium tracking-[-0.03em] text-balance" lang="en">
+              “{leadReview.highlight}”
+            </blockquote>
+            <figcaption class="text-[0.9375rem] leading-[1.45] text-on-ink-muted">
+              <strong class="font-semibold text-on-ink" lang="en">{leadReview.author}</strong> · <span lang="en">{leadReview.date}</span>
+            </figcaption>
+          </figure>
+        )
+      }
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-5">
+        <div class="flex flex-col justify-between gap-5 rounded-panel bg-ink-raised p-8">
+          <span class="font-display text-7xl leading-none font-semibold tracking-[-0.04em]">{tripadvisor.rating.value}</span>
+          <span class="flex flex-col gap-2.5">
+            <svg aria-label={t.testimonials.ratingLabel} class="h-4 w-24" role="img" viewBox="0 0 96 16">
+              {[8, 28, 48, 68, 88].map((cx) => <circle cx={cx} cy="8" fill="var(--color-tripadvisor)" r="7.5" />)}
+            </svg>
+            <span class="text-[0.9375rem] leading-[1.45] text-on-ink-muted">{home.reviews.ratingNote}</span>
+          </span>
+        </div>
+        {
+          cardReview && (
+            <figure class="flex flex-col gap-4 rounded-panel bg-ink-raised p-8" lang="en">
+              {cardReview.title && <span class="type-headline-sm">{cardReview.title}</span>}
+              <blockquote class="text-base leading-[1.56] text-on-ink-soft">“{cardReview.quote}”</blockquote>
+              <figcaption class="mt-auto text-sm leading-5 text-on-ink-muted">
+                <strong class="font-semibold text-on-ink">{cardReview.author}</strong>
+                {[cardReview.origin, cardReview.date].filter(Boolean).map((part) => ` · ${part}`)}
+              </figcaption>
+            </figure>
+          )
+        }
+        <a
+          class="group flex flex-col justify-between gap-5 rounded-panel bg-accent p-8 text-white transition-colors hover:bg-accent-strong"
+          href={tripadvisorProfile}
+          {...external}
+        >
+          <span class="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-white text-accent">
+            <Icon class="rtl:-scale-x-100" name="arrow-up-right" size={22} />
+          </span>
+          <span class="font-display text-[1.75rem] leading-[1.2] font-semibold tracking-[-0.02em]">{home.reviews.cta}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before you go: real answers, with the long version a click away -->
+  <section class="py-20 md:py-28" id="before">
+    <div class="mx-auto flex w-full max-w-page flex-wrap gap-x-16 gap-y-10 px-margin-mobile md:px-margin-desktop">
+      <div class="flex min-w-0 flex-[1_1_340px] flex-col gap-4">
+        <SectionHeading overline={home.before.overline} title={home.before.title} />
+        <p class="max-w-[380px] text-[1.0625rem] leading-[1.6] text-muted">
+          {home.before.lead}{" "}
+          <a class="font-semibold text-accent underline underline-offset-4 hover:text-accent-strong" href={chatHref} {...external}>
+            {home.before.leadLink}
+          </a>
+        </p>
+        <Button class="self-start" href={localizePath(locale, "/plan")} icon="arrow-forward" size="sm" variant="outline">
+          {home.before.cta}
         </Button>
       </div>
-
-      <div class="relative lg:w-1/2">
-        <div class="overflow-hidden rounded-feature border-4 border-white/10 shadow-ambient-lg">
-          <Image
-            alt={home.unesco.alt}
-            class="aspect-4/5 w-full object-cover"
-            src={images.samarraMalwiyaArch}
-            widths={[480, 768, 1024]}
-            sizes="(min-width: 1024px) 45vw, 100vw"
-          />
-        </div>
-        <figure
-          class="glass-card absolute -bottom-8 -start-4 max-w-xs rounded-panel border border-white/20 p-8 shadow-ambient-lg sm:-start-8"
-        >
-          <blockquote class="type-headline-sm text-primary italic">{home.unesco.quote}</blockquote>
-          <figcaption class="type-label-md mt-4 text-stone-gray uppercase">
-            {home.unesco.quoteSource}
-          </figcaption>
-        </figure>
+      <div class="flex min-w-0 flex-[1.6_1_520px] flex-col border-b border-line">
+        {
+          home.before.items.map((item, index) => (
+            <details class="group border-t border-line py-1" open={index === 0}>
+              <summary class="flex min-h-[72px] cursor-pointer list-none items-center justify-between gap-4 font-display text-2xl leading-[1.25] font-semibold tracking-[-0.02em] [&::-webkit-details-marker]:hidden">
+                {item.question}
+                <Icon class="shrink-0 group-open:hidden" name="plus" size={22} />
+                <Icon class="hidden shrink-0 group-open:block" name="minus" size={22} />
+              </summary>
+              <div class="flex max-w-[620px] flex-col items-start gap-3 pb-6">
+                <p class="text-[1.0625rem] leading-[1.6] text-muted">{item.answer}</p>
+                {item.path && (
+                  <a class="inline-flex min-h-11 items-center gap-2 font-semibold text-accent hover:text-accent-strong" href={localizePath(locale, item.path)}>
+                    {t.plan.hub.readMore}
+                    <Icon class="rtl:-scale-x-100" name="arrow-forward" size={18} />
+                  </a>
+                )}
+              </div>
+            </details>
+          ))
+        }
       </div>
     </div>
-  </Section>
+  </section>
 
-  <!-- Stats -->
-  <Section id="about" spacing="tight">
-    <div
-      class="grid grid-cols-2 gap-10 border-y border-outline-variant/40 py-14 text-center md:grid-cols-4"
-    >
-      {
-        home.stats.map((stat) => (
-          <div class="md:border-s md:border-outline-variant/40 md:first:border-s-0" data-reveal>
-            <span class="type-display-md block text-ancient-gold tabular-nums">{stat.value}</span>
-            <span class="type-label-md mt-3 block tracking-[0.16em] text-primary uppercase">
-              {stat.label}
-            </span>
-          </div>
-        ))
-      }
-    </div>
-  </Section>
-
-  <!-- Photographs from the operator's own tours -->
-  <Section class="border-t border-outline-variant/30" id="gallery" tone="muted">
-    <SectionHeading
-      class="mb-14"
-      lead={t.gallery.lead}
-      overline={t.gallery.overline}
-      title={t.gallery.title}
-    />
-
-    <Carousel
-      items={galleryItems}
-      label={t.gallery.label}
-      nextLabel={t.gallery.next}
-      previousLabel={t.gallery.previous}
-      slideLabel={t.gallery.slideLabel}
-    />
-  </Section>
-
-  <!-- Guest reviews -->
-  <Section tone="primary">
-    <Testimonials locale={locale} tone="dark" />
-  </Section>
-
-  <!-- Plan your journey -->
-  <Section class="border-t border-outline-variant/30" id="plan">
-    <SectionHeading
-      align="center"
-      class="mb-16"
-      lead={home.plan.lead}
-      overline={home.plan.overline}
-      title={home.plan.title}
-    />
-
-    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {
-        home.plan.cards.map((card, index) => (
-          <a
-            class="group relative rounded-panel border border-outline-variant/40 bg-surface-container-lowest p-10 transition-all hover:border-ancient-gold hover:shadow-ambient-lg"
-            data-reveal
-            href={localizePath(locale, card.path)}
-            id={card.id}
-          >
-            <span
-              aria-hidden="true"
-              class="type-headline-lg absolute top-8 end-8 text-outline-variant tabular-nums transition-colors group-hover:text-ancient-gold"
-            >
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <span class="mb-8 flex h-16 w-16 items-center justify-center rounded-card bg-primary-fixed text-primary transition-colors group-hover:bg-ancient-gold">
-              <Icon name={card.icon} size={28} />
-            </span>
-            <h3 class="type-headline-md mb-4 text-primary">{card.title}</h3>
-            <p class="type-body-md text-on-surface-variant">{card.blurb}</p>
-          </a>
-        ))
-      }
-    </div>
-
-    <BookNowPrompt class="mt-16" locale={locale} />
-  </Section>
+  <CtaBand
+    locale={locale}
+    note={home.closing.note}
+    primaryCta={home.closing.primaryCta}
+    secondaryCta={home.closing.secondaryCta}
+    title={home.closing.title}
+    variant="stacked"
+  />
 </Layout>

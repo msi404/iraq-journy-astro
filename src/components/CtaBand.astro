@@ -1,0 +1,73 @@
+---
+/**
+ * The cobalt band every redesigned page closes on: plan on WhatsApp, or use the
+ * trip form. `stacked` is the home page's oversized version; `split` puts a
+ * short heading and lead beside the buttons.
+ */
+import Button from "./Button.astro";
+import { whatsapp, whatsappLink } from "../data/contact";
+import { getContent } from "../i18n";
+import { localizePath, type Locale } from "../i18n/config";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  lead?: string;
+  primaryCta: string;
+  secondaryCta: string;
+  /** Small print under the buttons; the WhatsApp number is appended. */
+  note?: string;
+  variant?: "split" | "stacked";
+  /** WhatsApp prefill; defaults to the booking message. */
+  message?: string;
+}
+
+const { locale, title, lead, primaryCta, secondaryCta, note, variant = "split", message } = Astro.props;
+const t = getContent(locale);
+const waHref = whatsappLink(message ?? t.common.whatsapp.book.message);
+const formHref = localizePath(locale, "/book");
+---
+
+<section aria-labelledby="cta-band-title" class="px-margin-mobile pb-8 md:px-margin-desktop">
+  {
+    variant === "stacked" ? (
+      <div class="mx-auto flex max-w-page flex-col gap-10 rounded-band bg-accent px-[clamp(1.75rem,6vw,5rem)] py-[clamp(2.5rem,7vw,6rem)] text-on-accent">
+        <h2 class="type-display-lg max-w-[960px]" id="cta-band-title">
+          {title}
+        </h2>
+        <div class="flex flex-wrap items-center justify-between gap-6">
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <Button href={waHref} iconStart="whatsapp" rel="noopener noreferrer" size="xl" target="_blank" variant="light">
+              {primaryCta}
+            </Button>
+            <a class="inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-4" href={formHref}>
+              {secondaryCta}
+            </a>
+          </div>
+          {note && (
+            <p class="text-base leading-6 text-on-accent-soft">
+              {note} · <span dir="ltr">WhatsApp {whatsapp.display}</span>
+            </p>
+          )}
+        </div>
+      </div>
+    ) : (
+      <div class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-8 rounded-band bg-accent px-[clamp(1.75rem,5vw,4.5rem)] py-[clamp(2.25rem,5vw,4.5rem)] text-on-accent">
+        <div class="flex min-w-0 flex-[1_1_480px] flex-col gap-3.5">
+          <h2 class="type-headline-lg" id="cta-band-title">
+            {title}
+          </h2>
+          {lead && <p class="max-w-[520px] text-[1.0625rem] leading-[1.6] text-on-accent-soft">{lead}</p>}
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <Button href={waHref} iconStart="whatsapp" rel="noopener noreferrer" size="xl" target="_blank" variant="light">
+            {primaryCta}
+          </Button>
+          <Button href={formHref} size="xl" variant="outline-light">
+            {secondaryCta}
+          </Button>
+        </div>
+      </div>
+    )
+  }
+</section>

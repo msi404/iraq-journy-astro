@@ -8,16 +8,17 @@ export const en = {
     closeMenu: "Close menu",
     homeLabel: "Iraq Journey — home",
     primaryNavLabel: "Primary",
+    scrollLabel: "Scroll",
     switchLanguage: "اقرأ هذه الصفحة بالعربية",
     whatsapp: {
       chat: {
-        label: "Chat on WhatsApp",
-        ariaLabel: "Chat on WhatsApp — opens in a new tab",
+        label: "Chat with us",
+        ariaLabel: "Chat with us on WhatsApp — opens in a new tab",
         message: "Hello! I would like to know more about visiting Iraq.",
       },
       book: {
-        label: "Book Now",
-        ariaLabel: "Book Now on WhatsApp — opens in a new tab",
+        label: "Plan your trip",
+        ariaLabel: "Plan your trip on WhatsApp — opens in a new tab",
         message: "Hello! I would like to book a trip to Iraq. Could you help me plan it?",
         prompt: {
           title: "Ready to book your journey?",
@@ -28,10 +29,12 @@ export const en = {
   },
 
   nav: [
+    { label: "Trips", path: "/trips" },
     { label: "Destinations", path: "/destinations" },
-    { label: "Experiences", path: "/experiences" },
-    { label: "Heritage", path: "/heritage" },
-    { label: "Plan Your Trip", path: "/#plan" },
+    { label: "Your guide", path: "/guide" },
+    { label: "Reviews", path: "/reviews" },
+    { label: "Before you go", path: "/plan" },
+    { label: "Contact", path: "/contact" },
   ],
 
   gallery: {
@@ -166,9 +169,9 @@ export const en = {
     overline: "From Tripadvisor",
     title: "What our guests say",
     lead: "Recent five-bubble reviews from travellers we guided — shown exactly as they wrote them.",
-    ratingLabel: "5.0 on Tripadvisor",
+    ratingLabel: "Ibrahim: {rating} on Tripadvisor",
     sourceNote: "Shown as written by their authors.",
-    profileCta: "See all reviews on Tripadvisor",
+    profileCta: "See all of Ibrahim's reviews on Tripadvisor",
     regionLabel: "Guest reviews from Tripadvisor",
     slideLabel: "Review {n} of {total}",
     previous: "Previous review",
@@ -178,18 +181,18 @@ export const en = {
   book: {
     meta: {
       title: "Book Your Trip",
-      seoTitle: "Book a Private Tour of Iraq",
+      seoTitle: "Book Your Private Iraq Tour",
       description:
         "Plan and book a private tour of Iraq. Send your dates and interests on WhatsApp and get a draft itinerary with guide, permits and transport included.",
     },
     hero: {
-      overline: "Plan it with us",
-      title: "Book Your Trip",
-      lead: "Three minutes of questions, then a conversation. Tell us what you have in mind and the travel desk will come back to you on WhatsApp with a plan.",
+      overline: "Book your trip",
+      title: "Tell us what you have in mind.",
+      lead: "Three minutes of questions, then a conversation. The travel desk comes back to you on WhatsApp with a plan.",
     },
     form: {
       title: "Your trip request",
-      lead: "Answer what you can and leave the rest — dates and destinations can stay open. Everything is adjustable once we are talking.",
+      lead: "Answer what you can and leave the rest. Dates and places can stay open.",
       nameLabel: "Your name",
       destination: {
         label: "Where to?",
@@ -245,10 +248,22 @@ export const en = {
           { value: "6+", label: "6 or more" },
         ],
       },
+      interests: {
+        label: "What are you into?",
+        options: [
+          { value: "history", label: "History & archaeology" },
+          { value: "food", label: "Food" },
+          { value: "marshes", label: "Nature & the marshes" },
+          { value: "mountains", label: "Mountains & Kurdistan" },
+          { value: "photography", label: "Photography" },
+          { value: "religious", label: "Religious sites" },
+        ],
+      },
+      interestsHint: "Pick any",
       notesLabel: "Anything else?",
-      notesPlaceholder: "Interests, must-sees, mobility needs, food — anything that helps us plan.",
-      submit: "Send the request on WhatsApp",
-      note: "Sending opens WhatsApp with your request written out. Nothing goes anywhere until you press send yourself.",
+      notesPlaceholder: "Must-sees, mobility needs, food, dates, anything that helps us plan.",
+      submit: "Send my request on WhatsApp",
+      note: "Opens WhatsApp with your message ready. Nothing is booked until you confirm.",
       messageIntro: "Hello! I would like to book a trip to Iraq. Here is my request:",
     },
     steps: {
@@ -270,55 +285,71 @@ export const en = {
     },
     aside: {
       title: "Rather just talk?",
-      blurb: "Skip the form and message the travel desk directly — same people, same number, any language you saw on this site.",
+      blurb: "Skip the form and message the travel desk directly: same people, same number, English or Arabic.",
       alt: "Two guests raising istikan glasses of tea in a Baghdad tea house, the wall behind them covered in framed photographs.",
+    },
+    preview: {
+      label: "Your message",
+      hint: "Updates as you type",
+      desk: "Iraq Journey travel desk",
+      send: "Send on WhatsApp",
+    },
+    faq: {
+      overline: "Booking questions",
+      title: "Before you send",
+      items: [
+        {
+          question: "Is anything booked when I send this?",
+          answer:
+            "No. Sending opens a WhatsApp chat with your answers. Nothing is booked until you confirm the dates with your guide.",
+        },
+        {
+          question: "Can you help with my visa?",
+          answer:
+            "Most passports get a visa on arrival at the airport, and one federal visa covers the whole country, Kurdistan included. Send us your nationality and we'll tell you which route applies.",
+          path: "/plan/visa",
+        },
+      ],
     },
   },
 
   footer: {
     description:
-      "A guiding company working across Iraq, from Baghdad to Kurdistan and the southern marshes. We invite the world to discover the rich history, diverse culture, and unparalleled hospitality of Mesopotamia.",
+      "A guiding company working across Iraq, from Baghdad to Kurdistan and the southern marshes.",
     columns: [
       {
         heading: "Explore",
         links: [
-          { label: "About Iraq", path: "/about" },
+          { label: "Trips", path: "/trips" },
           { label: "Destinations", path: "/destinations" },
           { label: "Experiences", path: "/experiences" },
-          { label: "Heritage Sites", path: "/heritage" },
+          { label: "Heritage sites", path: "/heritage" },
+          { label: "About Iraq", path: "/about" },
+        ],
+      },
+      {
+        heading: "Iraq Journey",
+        links: [
+          { label: "About us", path: "/about-us" },
+          { label: "Your guide", path: "/guide" },
+          { label: "Reviews", path: "/reviews" },
         ],
       },
       {
         heading: "Plan",
         links: [
-          { label: "Visa Information", path: "/plan/visa" },
-          { label: "Safety & Travel", path: "/plan/safety" },
-          { label: "When to Visit", path: "/plan/when-to-visit" },
-          { label: "Getting Around", path: "/plan/getting-around" },
-        ],
-      },
-      {
-        heading: "Information",
-        links: [
-          { label: "Contact Us", path: "/contact" },
-          { label: "Book a Trip", path: "/book" },
-          { label: "Groups & Custom Routes", path: "/contact#services" },
-          { label: "Press & Media", path: "/contact#press" },
-          { label: "Privacy Policy", path: "/privacy" },
+          { label: "Before you go", path: "/plan" },
+          { label: "Visa", path: "/plan/visa" },
+          { label: "Safety", path: "/plan/safety" },
+          { label: "When to visit", path: "/plan/when-to-visit" },
+          { label: "Getting around", path: "/plan/getting-around" },
         ],
       },
     ],
-    newsletter: {
-      heading: "Journal",
-      blurb: "Dispatches from the cradle of civilization.",
-      emailLabel: "Email address",
-      placeholder: "you@example.com",
-      submit: "Subscribe",
-      message: "Hello! Please add me to the Journal mailing list. My email:",
-    },
-    // Restore Facebook / Instagram / X here the day real profile URLs exist —
-    // the footer renders whatever this lists, after the WhatsApp channel.
-    social: [],
+    contactHeading: "Contact",
+    whatsappLabel: "WhatsApp {number}",
+    tripadvisorLabel: "Iraq Journey on Tripadvisor",
+    privacyLabel: "Privacy policy",
     owner: "Iraq Journey",
     rights: "All rights reserved.",
     imageCredit:
@@ -327,178 +358,417 @@ export const en = {
 
   home: {
     meta: {
-      title: "Guided Journeys Through Iraq",
-      seoTitle: "Private Iraq Tours with a Local Tour Guide",
+      title: "Iraq Journey",
+      seoTitle: "Iraq Journey – Private Tours & Local Guides in Iraq",
       description:
-        "Private guided tours of Iraq with a local guide: Baghdad, Babylon, Ur, Samarra, Erbil and the Marshes. Itineraries, permits and drivers arranged on WhatsApp.",
+        "Iraq Journey offers private tours across Iraq with experienced local guides. Explore Baghdad, Babylon, Kurdistan and the Mesopotamian Marshes.",
     },
     hero: {
-      overline: "The Cradle of Civilization",
-      title: "Discover the Cradle of Civilization",
-      lead: "Journey through 7,000 years of human history, from the legendary ziggurats of Sumer to the vibrant streets of modern Baghdad. Experience a land where time began.",
-      primaryCta: "Explore Iraq",
-      secondaryCta: "Plan Your Journey",
-      scrollLabel: "Scroll",
-      alt: "The Great Ziggurat of Ur seen head-on, its triple ceremonial staircase climbing the buttressed mudbrick terraces from the desert floor.",
+      tagline: "Discover the Cradle of Civilization",
+      title: "Explore Iraq",
+      titleMuted: "with Iraq Journey.",
+      lead: "Iraq Journey is a local tour company running private guided tours across Iraq, from the historic streets of Baghdad and the ancient city of Babylon to the mountains of Kurdistan and the Mesopotamian Marshes. Every trip is planned with you on WhatsApp.",
+      primaryCta: "Plan my trip on WhatsApp",
+      secondaryCta: "See sample trips",
+      alt: "Ibrahim with a group of travellers in front of the blue-glazed Ishtar Gate at Babylon.",
+      caption: "The Ishtar Gate, Babylon",
+      stats: [
+        { value: "{rating}", label: "Our guide Ibrahim on Tripadvisor", source: "tripadvisor" },
+        { value: "EN · عربي", label: "Guided in English and Arabic" },
+        { value: "1:1", label: "Every trip planned with you" },
+      ],
     },
-    search: {
-      region: {
-        label: "Destination",
-        options: [
-          { value: "all", label: "All regions" },
-          { value: "central", label: "Central Iraq" },
-          { value: "kurdistan", label: "Kurdistan" },
-          { value: "south", label: "South Iraq" },
-          { value: "north", label: "North Iraq" },
-        ],
-      },
-      interest: {
-        label: "Experience",
-        options: [
-          { value: "all", label: "All interests" },
-          { value: "history", label: "History" },
-          { value: "nature", label: "Nature" },
-          { value: "culinary", label: "Culinary" },
-          { value: "religious", label: "Religious" },
-        ],
-      },
-      climate: {
-        label: "Climate",
-        options: [
-          { value: "all", label: "Any climate" },
-          { value: "desert", label: "Desert" },
-          { value: "highland", label: "Highland" },
-          { value: "wetland", label: "Wetland" },
-        ],
-      },
-      submit: "Search destinations",
+    trips: {
+      overline: "Sample trips",
+      title: "Start from a route. Make it yours.",
+      lead: "Every trip is private. These are starting points, not packages: change the days, the pace and the stops in the chat.",
+      featured: ["mesopotamia-essentials", "erbil-mountains", "ur-marshes"],
+      customTitle: "None of these quite right?",
+      customLead: "Tell us what you like and we'll build a route from scratch.",
+      allCta: "See all trips",
+      customCta: "Build my own trip",
     },
-    featured: {
-      overline: "Our destinations",
-      title: "Icons of the Mesopotamian Horizon",
-      viewAll: "View all destinations",
-      cards: [
+    photos: {
+      overline: "From our own trips",
+      title: "Travellers we've guided",
+      allCta: "See all 29 photos",
+    },
+    guide: {
+      overline: "Your guide",
+      title: "Meet Ibrahim",
+      facts: [
+        { label: "Languages", value: "English, Arabic" },
+        { label: "Based in", value: "Baghdad" },
+      ],
+      primaryCta: "Message Ibrahim",
+      secondaryCta: "More about Ibrahim",
+      alt: "Ibrahim, your guide, smiling at a café table in Baghdad.",
+    },
+    destinations: {
+      overline: "Destinations",
+      title: "Where we go",
+      lead: "Iraq has six UNESCO World Heritage sites, from Babylon to the southern marshes. Ask which fit your route.",
+      items: [
         {
           slug: "baghdad",
-          image: "baghdadStreet",
-          alt: "Mutanabbi Street in Baghdad in the afternoon, colonnaded brick arcades lining the book market as people walk the paved street.",
           name: "Baghdad",
-          overline: "The Heart of Iraq",
           region: "Central Iraq",
-          regionKey: "central",
-          interestKeys: ["history", "culinary"],
-          climateKey: "desert",
-          excerpt:
-            "The legendary City of Peace, where ancient history meets the pulse of modern Arab culture.",
-          meta: { label: "Current weather", value: "24° Sunny" },
-          cta: "Explore city guide",
+          blurb: "The City of Peace, where ancient history meets modern Arab culture.",
+          image: "baghdadStreet",
+          alt: "Booksellers and browsers on Al-Mutanabbi Street, Baghdad.",
         },
         {
           slug: "erbil",
-          image: "erbilCitadel",
-          alt: "The Citadel of Erbil rising on its tell above the modern city, golden brickwork lit by low sun under a clear Kurdistan sky.",
           name: "Erbil",
-          overline: "The Ancient Citadel",
           region: "Kurdistan",
-          regionKey: "kurdistan",
-          interestKeys: ["history", "nature"],
-          climateKey: "highland",
-          excerpt: "The world's oldest continuously inhabited city, crowned by the majestic Citadel.",
-          meta: { label: "Altitude", value: "412m above sea level" },
-          cta: "Explore the Citadel",
+          blurb: "One of the oldest continuously inhabited cities, crowned by its Citadel.",
+          image: "erbilCitadel",
+          alt: "The walls of the Erbil Citadel above the city.",
         },
         {
           slug: "the-marshes",
-          image: "mesopotamianMarshes",
-          alt: "A meal laid out on a woven mat inside a traditional reed mudhif in the Mesopotamian Marshes, arched bundles of qasab reed rising overhead.",
           name: "The Marshes",
-          overline: "The Garden of Eden",
           region: "South Iraq",
-          regionKey: "south",
-          interestKeys: ["nature"],
-          climateKey: "wetland",
-          excerpt:
-            "A labyrinth of waterways and reed islands teeming with life, and the ancestral home of the Marsh Arabs.",
-          meta: { label: "Status", value: "UNESCO Heritage" },
-          cta: "Experience the wild",
+          blurb: "Waterways and reed islands, the ancestral home of the Marsh Arabs.",
+          image: "ahwarMarshes",
+          alt: "Water buffalo wading through the reed channels of the southern marshes.",
+        },
+        {
+          slug: "babylon",
+          name: "Babylon",
+          region: "Central Iraq",
+          blurb: "The heart of ancient empires, and its rebuilt Ishtar Gate.",
+          image: "babylonWalls",
+          alt: "The rebuilt brick walls of Babylon.",
+        },
+        {
+          slug: "samarra",
+          name: "Samarra",
+          region: "Central Iraq",
+          blurb: "The spiral minaret of the Great Mosque, the Malwiya.",
+          image: "samarraMalwiya",
+          alt: "The spiral Malwiya minaret of Samarra against a clear sky.",
         },
       ],
+      cta: "Ask which places fit your dates",
+      ctaNote: "We'll suggest a route on WhatsApp.",
     },
-    experiences: {
-      overline: "Curated journeys",
-      title: "Beyond the Ordinary",
-      lead: {
-        category: "History",
-        title: "Guardians of the Dawn",
-        blurb:
-          "Walk among the ruins where writing was born and kings ruled the first empires of man.",
-        cta: "Discover heritage",
-        alt: "The Assyrian gallery of the Iraq Museum in Baghdad, winged lamassu bulls and carved stone reliefs flanking the hall as visitors look down it.",
-      },
-      cuisine: {
-        category: "Gastronomy",
-        title: "Savoring Sumer",
-        alt: "A whole masgouf fish split and grilled over wood, served on a bed of fresh herbs with flatbread and lemon.",
-      },
-      adventure: {
-        category: "Adventure",
-        title: "Peaks of Kurdistan",
-        alt: "A domed hilltop shrine in northern Iraq at golden hour, bare mountain ridges rising behind its stone balustrade.",
-      },
+    how: {
+      overline: "How it works",
+      title: "Three minutes of questions, then a conversation.",
+      primaryCta: "Start my trip request",
+      secondaryCta: "Or just say hello on WhatsApp",
     },
-    unesco: {
-      overline: "UNESCO World Heritage",
-      title: "Preserving the Soul of Humanity",
-      body: "Iraq is home to some of the world's most significant cultural treasures. From the spiral minaret of Samarra to the massive walls of Babylon, these sites are not just Iraqi heritage — they belong to the world.",
-      cards: [
-        { title: "Babylon", blurb: "The heart of ancient empires" },
-        { title: "Samarra", blurb: "Architectural wonder of the East" },
-      ],
-      cta: "Explore heritage map",
-      quote: "A journey into the past that feels like the future.",
-      quoteSource: "— National Geographic Traveler",
-      alt: "The spiral Malwiya minaret of Samarra framed through a ruined brick arch of the Great Mosque's enclosure wall.",
+    reviews: {
+      ratingNote: "Our guide Ibrahim's rating on Tripadvisor, with five bubbles in every review",
+      cta: "Read every review of Ibrahim on Tripadvisor",
     },
-    stats: [
-      { value: "7,000+", label: "Years of history" },
-      { value: "6", label: "UNESCO sites" },
-      { value: "10k+", label: "Ancient sites" },
-      { value: "365", label: "Days of discovery" },
-    ],
-    plan: {
+    before: {
       overline: "Before you go",
-      title: "Plan Your Journey",
-      lead: "Everything you need to know for an effortless and unforgettable expedition across the cradle of civilization.",
-      cards: [
+      title: "What everyone asks first",
+      lead: "Something else on your mind?",
+      leadLink: "Ask us on WhatsApp",
+      cta: "Read the full travel guide",
+      items: [
         {
-          id: "plan-visa",
+          question: "Do I need a visa?",
+          answer:
+            "Most visitors get one on landing: citizens of the EU, the UK, the US, Canada, Australia and others are issued a visa on arrival at Baghdad, Erbil, Basra or Najaf, currently around $75 in cash dollars. One federal visa covers the whole country, Kurdistan included.",
           path: "/plan/visa",
-          icon: "visa",
-          title: "Visa Assistance",
-          blurb: "Simple e-visa applications and entry requirements for all nationalities.",
         },
         {
-          id: "plan-safety",
+          question: "Is it safe to travel?",
+          answer:
+            "The Kurdistan Region has been stable for years. Baghdad, Babylon, Najaf, Ur and the marshes are visited regularly, best with a local guide who handles permits and checkpoints. Read your own government's advisory before you commit.",
           path: "/plan/safety",
-          icon: "safety",
-          title: "Safety & Travel",
-          blurb: "Real-time advisories and local tips for a secure and smooth travel experience.",
         },
         {
-          id: "plan-when",
+          question: "When should I come?",
+          answer:
+            "Spring (March to May) and autumn (October and November). Summer passes 45°C in the centre and south, so summer trips stay north; winter is the season for the marshes.",
           path: "/plan/when-to-visit",
-          icon: "calendar",
-          title: "When to Visit",
-          blurb: "Season guides to help you experience Iraq's festivals and climate at its best.",
         },
         {
-          id: "plan-transport",
+          question: "How do we get around?",
+          answer:
+            "By private car and driver between stops, with a domestic flight when the distances are long. The overnight Baghdad–Basra sleeper is there if you want the journey to be part of the trip.",
           path: "/plan/getting-around",
-          icon: "transport",
-          title: "Getting Around",
-          blurb: "From intercity rail to local taxis, navigate the country with ease.",
         },
       ],
+    },
+    closing: {
+      title: "Tell us your dates. We'll send back a plan.",
+      primaryCta: "Plan my trip on WhatsApp",
+      secondaryCta: "Or fill in the trip form",
+      note: "Nothing is booked until you confirm",
+    },
+  },
+
+  guide: {
+    meta: {
+      title: "Your Guide",
+      seoTitle: "Ibrahim, Private Tour Guide in Baghdad, Iraq",
+      description:
+        "Meet Ibrahim, the Baghdad-based guide behind Iraq Journey's private tours, rated {rating} on Tripadvisor by the travellers he has guided.",
+    },
+    hero: {
+      overline: "Your guide",
+      title: "Meet Ibrahim.",
+      lead: "Based in Baghdad, guiding across Iraq from the capital to Kurdistan and the south. The reviews mention him by name for a reason.",
+    },
+    glance: {
+      overline: "At a glance",
+      title: "The person who answers your WhatsApp.",
+      facts: [
+        { label: "Languages", value: "English, Arabic" },
+        { label: "Based in", value: "Baghdad" },
+        { label: "Regions", value: "Central Iraq, Kurdistan and the south" },
+      ],
+      cta: "Message Ibrahim",
+    },
+    reviews: {
+      overline: "From Tripadvisor",
+      title: "What travellers say about him",
+      cta: "Read all reviews",
+    },
+    work: {
+      overline: "From our own trips",
+      title: "A few days at work",
+      photos: ["ishtarGateGroup", "malwiyaMinaretGroup", "lalishTempleVisit", "ctesiphonArchSunset"],
+      cta: "See all photos",
+    },
+    closing: {
+      title: "Plan your trip with Ibrahim.",
+      lead: "Message him directly on WhatsApp, in English or Arabic.",
+      primaryCta: "Message Ibrahim",
+      secondaryCta: "Use the trip form",
+    },
+  },
+
+  reviews: {
+    meta: {
+      title: "Reviews",
+      seoTitle: "Iraq Tour Guide Reviews: Ibrahim on Tripadvisor",
+      description:
+        "What travellers say about touring Iraq with Ibrahim, Iraq Journey's guide: reviews from his Tripadvisor listing, shown as written, and photos from our trips.",
+    },
+    hero: {
+      overline: "Reviews",
+      title: "Rated {rating} by the travellers Ibrahim has guided.",
+      lead: "Every review here was left on our guide Ibrahim's Tripadvisor listing, and is shown exactly as its author wrote it.",
+      writeCta: "Travelled with us? Leave a review on Tripadvisor",
+    },
+    featuredLabel: "Featured review",
+    allLabel: "All reviews",
+    note: "Every review is shown as its author wrote it.",
+    photos: {
+      overline: "From our own trips",
+      title: "Travellers we've guided",
+      lead: "Every photo was taken on one of our tours: the same routes, the same guides. Ask us for the itinerary behind any of them.",
+      showAll: "See all {n} photos",
+    },
+    closing: {
+      title: "Be our next review.",
+      lead: "Tell us your dates. We'll send back a plan on WhatsApp.",
+      primaryCta: "Plan on WhatsApp",
+      secondaryCta: "Use the trip form",
+    },
+  },
+
+  aboutUs: {
+    meta: {
+      title: "About Iraq Journey",
+      seoTitle: "About Iraq Journey | Our Local Tour Guides",
+      description:
+        "Iraq Journey is an independent tour company based in Baghdad, running private guided tours across Iraq in English and Arabic, planned with you on WhatsApp.",
+    },
+    hero: {
+      overline: "About us",
+      title: "A local tour company, based in Baghdad.",
+      lead: "Iraq Journey is an independent, privately run guiding company. We plan private tours across Iraq with each traveller on WhatsApp, then guide them in person, in English or Arabic.",
+    },
+    services: {
+      overline: "What we do",
+      title: "Private tours, planned with you.",
+      lead: "Every trip is private. Our sample trips are starting points, not packages: the days, the pace and the stops are yours to change.",
+      items: [
+        {
+          title: "Private guided tours",
+          blurb: "Day trips and multi-day routes across Iraq, with a guide who lives here, never a group package.",
+        },
+        {
+          title: "A day-by-day plan",
+          blurb: "Send your dates and interests and we reply with a draft itinerary: route, guide, transport and site permits.",
+        },
+        {
+          title: "English and Arabic",
+          blurb: "Planning, guiding and every message, in whichever of the two languages suits you.",
+        },
+        {
+          title: "Help before you land",
+          blurb: "Plain answers on visas, safety, seasons and getting around, and a person to ask when your case is different.",
+        },
+      ],
+    },
+    regions: {
+      overline: "Where we go",
+      title: "From Baghdad to Kurdistan and the marshes.",
+      lead: "Central Iraq and the ancient cities of Mesopotamia, the Kurdish north, Mosul and the Jazira, and the far south: Ur, Basra and the Mesopotamian Marshes.",
+      cta: "See all destinations",
+    },
+    guide: {
+      overline: "Who guides you",
+      title: "Meet Ibrahim, your guide.",
+      body: "Ibrahim is based in Baghdad and guides in English and Arabic. Every review quoted on this site was left for him by a traveller he guided.",
+      cta: "More about Ibrahim",
+    },
+    booking: {
+      overline: "How booking works",
+      title: "No forms to pay through. A conversation.",
+      cta: "Start a trip request",
+    },
+    facts: {
+      overline: "In brief",
+      title: "Iraq Journey at a glance",
+      items: [
+        { label: "Company", value: "Iraq Journey, an independent private tour company (not a government body)" },
+        { label: "Based in", value: "Baghdad, Iraq" },
+        { label: "Area served", value: "All of Iraq, including the Kurdistan Region" },
+        { label: "Languages", value: "English, Arabic" },
+        { label: "Phone & WhatsApp", value: "+964 770 897 5788" },
+      ],
+      tripadvisorGuide: "Reviews of our guide Ibrahim on Tripadvisor",
+      photosNote: "The photographs of travellers on this site were taken on our own tours.",
+      photosCta: "See the photos",
+    },
+    closing: {
+      title: "Plan your trip with Iraq Journey.",
+      lead: "Tell us your dates and interests. We'll reply on WhatsApp with a plan.",
+      primaryCta: "Plan on WhatsApp",
+      secondaryCta: "Use the trip form",
+    },
+  },
+
+  trips: {
+    meta: {
+      title: "Trips",
+      seoTitle: "Private Iraq Tour Itineraries: Babylon, Erbil, Ur",
+      description:
+        "Sample private itineraries across Iraq: Mesopotamia's sites, Baghdad in depth, Erbil and the mountains, Ur and the marshes. Shape any of them on WhatsApp.",
+    },
+    hero: {
+      overline: "Trips",
+      title: "Private trips, built around you.",
+      lead: "Every trip is private and planned with you. Start from one of these routes, then change the days, the pace and the stops in the chat.",
+    },
+    list: {
+      overline: "Sample trips",
+      title: "Pick a starting point",
+      filterLabel: "Filter trips by region",
+      filters: [
+        { value: "all", label: "All trips" },
+        { value: "central", label: "Central Iraq" },
+        { value: "kurdistan", label: "Kurdistan" },
+        { value: "south", label: "South Iraq" },
+        { value: "across", label: "Across Iraq" },
+      ],
+      priceLabel: "From {price} per person",
+      askCta: "Ask about this trip",
+      askMessage: "Hello! I'm interested in the {trip} trip. Could you tell me more?",
+      customTitle: "None of these quite right?",
+      customLead: "Tell us what you like and we'll build a route from scratch.",
+      customCta: "Build my own trip",
+    },
+    items: [
+      {
+        id: "mesopotamia-essentials",
+        region: "central",
+        regionLabel: "Central Iraq",
+        tag: "Good first trip",
+        title: "Mesopotamia Essentials",
+        route: "Baghdad → Ctesiphon → Babylon → Samarra",
+        highlights: [
+          "The Ishtar Gate and the ruins of Babylon",
+          "The spiral Malwiya minaret at Samarra",
+          "Taq Kasra, the great arch of Ctesiphon",
+        ],
+        image: "samarraMalwiyaArch",
+        alt: "The Malwiya minaret seen through a brick arch at Samarra.",
+      },
+      {
+        id: "baghdad-in-depth",
+        region: "central",
+        regionLabel: "Central Iraq",
+        tag: "Short trip",
+        title: "Baghdad in Depth",
+        route: "Al-Mutanabbi Street · Al-Mustansiriya · the Tigris",
+        highlights: [
+          "The Friday book market on Al-Mutanabbi Street",
+          "Al-Mustansiriya Madrasa",
+          "Tea houses and the old souks",
+        ],
+        image: "baghdadStreet",
+        alt: "Booksellers and browsers on Al-Mutanabbi Street, Baghdad.",
+      },
+      {
+        id: "babylon-day-trip",
+        region: "central",
+        regionLabel: "Central Iraq",
+        duration: "Day trip",
+        title: "Babylon Day Trip",
+        route: "Baghdad → Babylon → Baghdad",
+        highlights: ["The Ishtar Gate and the Processional Way"],
+        image: "ishtarGateGroup",
+        alt: "A group of travellers at the Ishtar Gate, Babylon.",
+      },
+      {
+        id: "erbil-mountains",
+        region: "kurdistan",
+        regionLabel: "Kurdistan",
+        title: "Erbil & the Mountains",
+        route: "Erbil · the Citadel · the mountains",
+        highlights: ["The Erbil Citadel and the bazaar below it", "Cooler weather, even in summer"],
+        image: "erbilCitadel",
+        alt: "The walls of the Erbil Citadel above the city.",
+      },
+      {
+        id: "ur-marshes",
+        region: "south",
+        regionLabel: "South Iraq",
+        title: "Ur & the Marshes",
+        route: "Nasiriyah · the Ziggurat of Ur · the Marshes",
+        highlights: ["The Ziggurat of Ur", "A boat through the reed marshes"],
+        image: "ahwarSunrise",
+        alt: "Travellers in a boat on the channels of the southern marshes.",
+      },
+      {
+        id: "north-to-south",
+        region: "across",
+        regionLabel: "Across Iraq",
+        tag: "Longest",
+        title: "North to South",
+        route: "Erbil → Baghdad → Babylon → Ur → the Marshes",
+        highlights: ["Kurdistan, Mesopotamia and the marshes in one trip"],
+        image: "urZiggurat",
+        alt: "A traveller climbing the great staircase of the Ziggurat of Ur.",
+      },
+    ],
+    included: {
+      overline: "In every trip",
+      title: "What's included",
+      lead: "From the draft itinerary: route, guides, transport and site permits.",
+      items: [
+        { title: "Your own guide", blurb: "English or Arabic, with you for the whole trip." },
+        { title: "Driver and vehicle", blurb: "Private transport between every stop." },
+        { title: "Site permits", blurb: "Arranged before you arrive, so you aren't stuck at a gate." },
+        { title: "Planning on WhatsApp", blurb: "Change the plan in the chat, before and during the trip." },
+      ],
+    },
+    closing: {
+      title: "Not sure which trip fits?",
+      lead: "Tell us your dates and what you're into. We'll suggest a route.",
+      primaryCta: "Plan on WhatsApp",
+      secondaryCta: "Use the trip form",
     },
   },
 
@@ -510,51 +780,34 @@ export const en = {
         "Where to go in Iraq: Baghdad, Erbil, Basra, Mosul, Najaf, Samarra, Babylon, Ur, Hatra, Ashur and the Mesopotamian Marshes, with private guided trips to each.",
     },
     hero: {
-      overline: "Discover the cradle",
-      title: "Timeless Destinations",
-      lead: "From the bustling arteries of Baghdad to the serene mountains of Erbil, explore a land where history breathes.",
+      overline: "Destinations",
+      title: "From the Tigris to the mountains.",
+      lead: "Baghdad and the ancient cities of Mesopotamia, the Kurdish north and the marshes of the south. Every trip mixes and matches.",
       alt: "A panorama of the Citadel of Erbil crowning its ancient tell, the unbroken ring of mudbrick facades running the length of the mound against a clear sky.",
     },
-    filters: {
-      label: "Filter by",
-      region: {
-        label: "Region",
-        options: [
-          { value: "all", label: "All regions" },
-          { value: "central", label: "Central Iraq" },
-          { value: "kurdistan", label: "Kurdistan" },
-          { value: "south", label: "South Iraq" },
-          { value: "north", label: "North Iraq" },
-        ],
+    jumpLabel: "Regions",
+    regions: [
+      {
+        key: "central",
+        title: "Central Iraq",
+        lead: "Mesopotamia's heartland: the capital, and the ancient cities along the Tigris and Euphrates.",
       },
-      interest: {
-        label: "Interest",
-        options: [
-          { value: "all", label: "All interests" },
-          { value: "history", label: "History" },
-          { value: "nature", label: "Nature" },
-          { value: "culinary", label: "Culinary" },
-          { value: "religious", label: "Religious" },
-        ],
+      {
+        key: "kurdistan",
+        title: "Kurdistan",
+        lead: "The north-east: an ancient citadel city, mountain roads and cooler summers.",
       },
-      climate: {
-        label: "Climate",
-        options: [
-          { value: "all", label: "Any climate" },
-          { value: "desert", label: "Desert" },
-          { value: "highland", label: "Highland" },
-          { value: "wetland", label: "Wetland" },
-        ],
+      {
+        key: "north",
+        title: "North Iraq",
+        lead: "Mosul's rebuilt old city, and the caravan and royal cities of the Jazira around it.",
       },
-      count: {
-        zero: "No destinations",
-        one: "1 destination",
-        two: "2 destinations",
-        few: "{n} destinations",
-        many: "{n} destinations",
+      {
+        key: "south",
+        title: "South Iraq",
+        lead: "Where writing began: Sumerian cities, the marshes and the port of Basra.",
       },
-    },
-    emptyState: "No destinations match those filters yet. Try widening your search.",
+    ],
     list: [
       {
         slug: "baghdad",
@@ -723,51 +976,48 @@ export const en = {
         cta: "Explore Ashur",
       },
     ],
-    insights: {
-      overline: "Heritage insights",
-      title: "A Journey Through the Cradle of Civilization",
-      lead: "Iraq is not just a destination; it's a profound encounter with humanity's earliest chapters. Every city in our gallery represents a unique thread in a tapestry that stretches back 7,000 years.",
-      items: [
-        {
-          icon: "book",
-          title: "Cultural Etiquette",
-          blurb:
-            "Respect for local traditions and dress codes ensures a deeper connection with the Iraqi community.",
-        },
-        {
-          icon: "restaurant",
-          title: "Culinary Heritage",
-          blurb: "From masgouf by the Tigris to dolma in Mosul, our cuisine is a feast for the senses.",
-        },
-      ],
+    unesco: {
+      overline: "UNESCO World Heritage",
+      title: "Six World Heritage sites",
+      lead: "Ask which ones fit your route.",
+      chip: "UNESCO sites",
     },
-    tours: {
-      overline: "Curated tours",
-      title: "Travel with our historians",
-      blurb:
-        "Join our expert historians on private excursions through the ruins of Babylon and the streets of Baghdad.",
-      cta: "View itineraries",
-      alt: "A visitor looking out through a brick archway onto the courtyard of the Al-Mustansiriya Madrasa in Baghdad, its carved iwan facing across the open paving.",
+    closing: {
+      title: "Can't decide where to go?",
+      lead: "Tell us your dates and interests. We'll suggest a route on WhatsApp.",
+      primaryCta: "Plan on WhatsApp",
+      secondaryCta: "Use the trip form",
     },
   },
 
   destinationDetails: {
     backToAll: "All destinations",
-    heroPrimaryCta: { label: "Plan your visit", path: "/#plan" },
+    heroPrimaryCta: { label: "Plan your visit", path: "/book" },
     heroSecondaryCta: { label: "See the heritage", path: "/heritage" },
     closing: {
       overline: "Keep going",
       title: "One country, seven thousand years",
       lead: "No single city tells the whole story. Follow the thread onward — through the gallery of destinations, or straight into planning the trip.",
-      primaryCta: { label: "Plan your journey", path: "/#plan" },
+      primaryCta: { label: "Plan your journey", path: "/book" },
       secondaryCta: { label: "Browse all destinations", path: "/destinations" },
+    },
+    related: {
+      title: "Keep exploring",
+      destinationsLabel: "Nearby on the same trip",
+      planLabel: "Plan your visit",
+      plan: [
+        { label: "Sample trips and itineraries", path: "/trips" },
+        { label: "Iraq's UNESCO World Heritage sites", path: "/heritage" },
+        { label: "Before you go: visas, safety, seasons", path: "/plan" },
+        { label: "Book a private tour", path: "/book" },
+      ],
     },
     entries: [
       {
         slug: "baghdad",
         meta: {
           title: "Baghdad",
-          seoTitle: "Baghdad Travel Guide & Private City Tours",
+          seoTitle: "Baghdad Private Tours & Local Guides",
           description:
             "Visit Baghdad with a local guide: Al-Mutanabbi Street's book market, the Iraq Museum, masgouf on the Tigris and the city of the House of Wisdom.",
         },
@@ -887,7 +1137,7 @@ export const en = {
         slug: "the-marshes",
         meta: {
           title: "The Mesopotamian Marshes",
-          seoTitle: "Mesopotamian Marshes Tours: Visit the Ahwar",
+          seoTitle: "Mesopotamian Marshes Tours",
           description:
             "Tour the Mesopotamian Marshes of southern Iraq: mashoof canoe trips, water buffalo, reed mudhif guest halls and the Ma'dan way of life in a UNESCO site.",
         },
@@ -1191,7 +1441,7 @@ export const en = {
         slug: "babylon",
         meta: {
           title: "Babylon",
-          seoTitle: "Visit Babylon: Ishtar Gate & Ancient Ruins Tour",
+          seoTitle: "Babylon Tours & Ancient Mesopotamia",
           description:
             "Visit Babylon, Hammurabi's capital and a UNESCO World Heritage site: the processional way, the Ishtar Gate replica, what is original and how to get there.",
         },
@@ -1533,32 +1783,42 @@ export const en = {
   contact: {
     meta: {
       title: "Contact",
-      seoTitle: "Contact an Iraq Tour Guide on WhatsApp",
+      seoTitle: "Contact Iraq Journey | Plan Your Iraq Tour",
       description:
         "Ask a local Iraq tour guide about a trip, a route, visas or working together. Every question reaches the same guide directly on WhatsApp.",
     },
     hero: {
-      overline: "Get in touch",
-      title: "Contact",
-      lead: "Questions about a trip, entry requirements, media work or a partnership. Tell us which and we will come back to you the same day.",
+      overline: "Contact",
+      title: "Talk to a real person.",
+      lead: "A question about a trip, a group booking or a press request? Same people, same number, in English or Arabic.",
+    },
+    quick: {
+      whatsapp: {
+        label: "WhatsApp",
+        chip: "Fastest",
+        note: "Chat, voice notes, photos. Around the clock, no fixed office hours.",
+      },
+      call: { label: "Call", note: "The same number as WhatsApp." },
     },
     form: {
       title: "Send us a message",
-      lead: "Tell us what you need and which part of the country it concerns. The more specific the question, the more useful the answer.",
+      lead: "We'll answer on WhatsApp.",
+      leadLink: "For trip planning, the trip form gets you a plan faster.",
+      privacyLink: "Privacy policy",
       nameLabel: "Your name",
       emailLabel: "Email address",
       topicLabel: "What is it about?",
       messageLabel: "Message",
       submit: "Send message",
       topics: [
-        { value: "visit", label: "Planning a trip" },
+        { value: "visit", label: "A question about a trip" },
         { value: "visa", label: "Visas and entry" },
         { value: "press", label: "Press and media" },
         { value: "groups", label: "Groups and custom routes" },
         { value: "partner", label: "Working together" },
       ],
       messageIntro: "Hello! A message from the website contact page:",
-      note: "Sending opens WhatsApp with your message written out — nothing leaves this page, and nothing is sent until you press send yourself.",
+      note: "Opens WhatsApp with your message written out. Nothing is sent until you press send.",
     },
     channels: {
       title: "Or write directly",
@@ -1597,6 +1857,17 @@ export const en = {
         { icon: "calendar", label: "Hours", value: "24/7 on WhatsApp — no fixed office hours" },
         { icon: "whatsapp", label: "Phone & WhatsApp", value: "+964 770 897 5788" },
       ],
+      alt: "The Tigris at Baghdad, gulls wheeling over the water.",
+    },
+    planning: {
+      overline: "Planning a trip?",
+      title: "Use the trip form and get a draft itinerary back.",
+      cta: "Start my request",
+    },
+    closing: {
+      title: "Ready when you are.",
+      primaryCta: "Chat on WhatsApp",
+      secondaryCta: "Use the trip form",
     },
   },
 
@@ -1749,6 +2020,160 @@ export const en = {
   },
 
   plan: {
+    hub: {
+      meta: {
+        title: "Before you go",
+        seoTitle: "Travelling to Iraq: Visa, Safety, Seasons, Transport",
+        description:
+          "What to know before you travel to Iraq: who gets a visa on arrival, how safety and checkpoints work, the best months to come and how to get around.",
+      },
+      hero: {
+        overline: "Before you go",
+        title: "Everything to know before you land.",
+        lead: "Visas, safety, seasons and getting around, answered by people who live here.",
+      },
+      tocLabel: "On this page",
+      askCta: "Ask a question",
+      readMore: "Read the full guide",
+      sections: [
+        {
+          id: "visa",
+          title: "Visa",
+          intro:
+            "Most visitors get a visa on landing. Some nationalities can apply online before they fly, and everyone else applies through an Iraqi embassy or consulate.",
+          path: "/plan/visa",
+          items: [
+            {
+              question: "Who can get a visa on arrival?",
+              answer:
+                "Citizens of a long list of countries, including the EU states, the UK, the US, Canada and Australia, are issued a visa at the counter at Baghdad, Erbil, Basra or Najaf airports. Selected nationalities can also apply online for an e-visa.",
+            },
+            {
+              question: "How do I apply?",
+              answer:
+                "On arrival, bring a passport with at least six months left on it, proof of onward or return travel, and the fee in cash. For an e-visa, apply through the Ministry of Foreign Affairs portal (evisa.mofa.gov.iq) before you fly.",
+            },
+            {
+              question: "What does it cost, and how long does it take?",
+              answer:
+                "The visa on arrival is currently around $75, paid in clean US dollar notes. Allow thirty to sixty minutes at the counter, longer when several flights land together.",
+            },
+            {
+              question: "Is Kurdistan different?",
+              answer:
+                "A federal visa, including one issued on arrival, is valid across the whole country. A visa issued by the Kurdistan Regional Government covers the Region only.",
+            },
+          ],
+          callout: {
+            title: "Not sure which applies to you?",
+            lead: "Send us your nationality and dates.",
+            cta: "Ask about visas",
+            target: "whatsapp",
+          },
+        },
+        {
+          id: "safety",
+          title: "Safety",
+          intro:
+            "Iraq is not one security environment but several. The Kurdistan Region has been stable for years; federal Iraq is visited routinely now, with more structure. Read your own government's advisory before you commit, and again the week you leave.",
+          path: "/plan/safety",
+          items: [
+            {
+              question: "Which areas do you travel to?",
+              answer:
+                "Baghdad, Babylon, Samarra, Najaf, Ur and the southern marshes in federal Iraq, and Erbil and the mountains in the Kurdistan Region.",
+            },
+            {
+              question: "How are permits and checkpoints handled?",
+              answer:
+                "Site permits are arranged before you arrive, and your driver knows the routes. Checkpoints are frequent and routine: carry your original passport and visa, not a photocopy.",
+            },
+            {
+              question: "What happens if something goes wrong?",
+              answer:
+                "Your guide is with you through the trip. Keep the emergency numbers: police 104, ambulance 122, civil defence 115. Register with your embassy when you arrive, and check that your insurance names Iraq and covers medical evacuation.",
+            },
+          ],
+          quote: true,
+          callout: {
+            title: "Travelling solo?",
+            lead: "Tell us about your trip and we'll talk it through.",
+            cta: "Ask about safety",
+            target: "whatsapp",
+          },
+        },
+        {
+          id: "when",
+          title: "When to visit",
+          intro: "Spring and autumn are the most comfortable. Summer is possible, but plan around the heat.",
+          path: "/plan/when-to-visit",
+          items: [
+            {
+              question: "Festivals worth planning around",
+              answer:
+                "Newroz on 21 March, the new year celebrated across Kurdistan with bonfires on the hillsides. In autumn the date harvest comes in across the south.",
+            },
+          ],
+          seasons: [
+            { months: "Mar to May", name: "Spring", blurb: "Mild and green. The best window of the year." },
+            { months: "Oct to Nov", name: "Autumn", blurb: "Warm days and crisp evenings. The other best window." },
+            {
+              months: "Dec to Feb",
+              name: "Winter",
+              blurb: "Cool in the south, cold in the north, with snow on the mountains. The marshes are at their best.",
+            },
+            {
+              months: "Jun to Sep",
+              name: "Summer",
+              blurb: "Often above 45°C in Baghdad and the south. The Kurdish highlands stay ten to fifteen degrees cooler.",
+            },
+          ],
+          callout: {
+            title: "Not sure about your dates?",
+            lead: "We'll tell you what to expect that month.",
+            cta: "Ask about dates",
+            target: "whatsapp",
+          },
+        },
+        {
+          id: "around",
+          title: "Getting around",
+          intro:
+            "The distances are long and the sites are scattered. Most trips fly between the hubs and drive from each one, with a private car and driver between stops.",
+          path: "/plan/getting-around",
+          items: [
+            {
+              question: "Between regions",
+              answer:
+                "Domestic flights link Baghdad, Erbil, Basra and Najaf daily: an hour in the air against five or six on the road. The overnight Baghdad–Basra sleeper train is the slow, scenic alternative.",
+            },
+            {
+              question: "In the cities",
+              answer:
+                "Careem and local apps work well in Baghdad, Erbil and Basra and settle the fare before you get in. Street taxis are everywhere; agree the price first.",
+            },
+            {
+              question: "What's included in a trip?",
+              answer:
+                "Your own guide, a private driver and vehicle between every stop, and site permits arranged before you arrive. Everything else is set out in your draft itinerary.",
+            },
+          ],
+          callout: {
+            title: "Ready to plan?",
+            lead: "We'll handle the transport in your itinerary.",
+            cta: "Start my trip request",
+            target: "book",
+          },
+        },
+      ],
+      quoteSource: "Tripadvisor review",
+      closing: {
+        title: "Still have a question?",
+        lead: "Ask us on WhatsApp. A real person answers, in English or Arabic.",
+        primaryCta: "Plan on WhatsApp",
+        secondaryCta: "Use the trip form",
+      },
+    },
     nav: {
       heading: "Journey guide",
       blurb: "Essential travel info",

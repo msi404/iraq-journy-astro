@@ -1,81 +1,94 @@
 /**
  * Structured data (schema.org JSON-LD) for search engines and AI answer engines.
  *
- * Only facts the site already states go in here: the brand, the WhatsApp number,
- * the Tripadvisor listing, the page copy. No invented address, coordinates,
- * founding date or social profiles, and no `aggregateRating`/`Review` built from
- * the testimonials: Google treats a business marking up reviews of itself on
- * its own site as self-serving and can penalise it. Never describe the business
- * as official or governmental; it is a private guiding company.
+ * One entity graph across the whole site. The organisation and the website are
+ * the same two nodes, byte for byte, on every page in both languages, under
+ * fixed identifiers (`/#organization`, `/#website`); pages point at them with
+ * `isPartOf` and `publisher` instead of redefining them.
+ *
+ * Only facts the site states go in here: the brand, the WhatsApp number, the
+ * city, the Tripadvisor listing, the page copy. No invented street address,
+ * coordinates, opening hours, founding date, prices or social profiles, and no
+ * `aggregateRating`/`Review` built from the testimonials: Google treats a
+ * business marking up reviews of itself on its own site as self-serving, and
+ * those reviews are of Ibrahim, the guide. Never describe
+ * the business as official or governmental; it is a private guiding company.
  */
-import { whatsapp, whatsappLink } from "./contact";
-import { tripadvisorProfile } from "./testimonials";
+import { business, businessProfiles, guide } from "./business";
+import { whatsappLink } from "./contact";
 import { getContent } from "../i18n";
 import { localizePath, type Locale } from "../i18n/config";
 
 export type JsonLd = Record<string, unknown>;
 
-const inLanguage = (locale: Locale) => (locale === "ar" ? "ar-IQ" : "en");
+export const inLanguage = (locale: Locale) => (locale === "ar" ? "ar-IQ" : "en");
 
-const abs = (site: URL, path: string) => new URL(path, site).href;
+const abs = (path: string) => new URL(path, business.origin).href;
 
-const orgId = (site: URL) => abs(site, "/#organization");
-const websiteId = (site: URL, locale: Locale) => abs(site, `${localizePath(locale, "/")}#website`);
+export const ids = {
+  organization: abs("/#organization"),
+  website: abs("/#website"),
+  logo: abs("/#logo"),
+  guide: abs("/#ibrahim"),
+} as const;
 
-/** The tour operator itself, referenced by every page's graph. */
-export function organization(locale: Locale, site: URL): JsonLd {
-  const t = getContent(locale);
+/**
+ * The tour operator. English is the canonical form of the entity (the Arabic
+ * name is an `alternateName`), so the node never changes between pages.
+ */
+export function organization(): JsonLd {
   return {
     "@type": "TravelAgency",
-    "@id": orgId(site),
-    name: t.common.brand,
-    alternateName: locale === "ar" ? getContent("en").common.brand : getContent("ar").common.brand,
-    url: abs(site, localizePath(locale, "/")),
-    description: t.footer.description,
-    logo: abs(site, "/favicon.svg"),
-    image: abs(site, "/og.jpg"),
-    telephone: `+${whatsapp.digits}`,
+    "@id": ids.organization,
+    name: business.name,
+    alternateName: [business.nameAr],
+    url: abs("/"),
+    description: business.description,
+    logo: { "@type": "ImageObject", "@id": ids.logo, url: abs(business.logo), width: 512, height: 512, caption: business.name },
+    image: abs(business.defaultImage),
+    telephone: business.telephone,
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
-      telephone: `+${whatsapp.digits}`,
+      telephone: business.telephone,
       url: whatsappLink(),
       availableLanguage: ["English", "Arabic"],
+      areaServed: "IQ",
     },
-    areaServed: { "@type": "Country", name: locale === "ar" ? "العراق" : "Iraq" },
-    address: { "@type": "PostalAddress", addressCountry: "IQ" },
-    knowsLanguage: ["en", "ar"],
-    sameAs: [tripadvisorProfile],
+    areaServed: { "@type": "Country", name: "Iraq" },
+    address: { "@type": "PostalAddress", addressLocality: business.locality, addressCountry: business.countryCode },
+    knowsLanguage: [...business.languages],
+    sameAs: [...businessProfiles],
   };
 }
 
-export function website(locale: Locale, site: URL): JsonLd {
-  const t = getContent(locale);
+export function website(): JsonLd {
+  const en = getContent("en");
   return {
     "@type": "WebSite",
-    "@id": websiteId(site, locale),
-    url: abs(site, localizePath(locale, "/")),
-    name: t.common.brand,
-    description: t.home.meta.description,
-    inLanguage: inLanguage(locale),
-    publisher: { "@id": orgId(site) },
+    "@id": ids.website,
+    url: abs("/"),
+    name: business.name,
+    alternateName: business.nameAr,
+    description: en.home.meta.description,
+    inLanguage: ["en", "ar-IQ"],
+    publisher: { "@id": ids.organization },
   };
 }
 
 export interface PageSchemaInput {
   locale: Locale;
-  site: URL;
   /** Absolute canonical URL of the page. */
   url: string;
   name: string;
   description: string;
-  /** Absolute URL of the page's lead image. */
+  /** Absolute URL of the page's 1200×630 link-preview image. */
   image: string;
   /** schema.org WebPage subtype, e.g. "AboutPage", "ContactPage", "FAQPage". */
   type?: string;
   /** Trail below the home crumb; omit on the home page. */
   breadcrumb?: { name: string; path: string }[];
-  /** Extra properties on the page node itself (e.g. `mainEntity`). */
+  /** Extra properties on the page node itself (e.g. `mainEntity`, `about`). */
   pageProps?: JsonLd;
   /** Extra nodes for the page graph (e.g. a destination). */
   extra?: JsonLd[];
@@ -83,12 +96,12 @@ export interface PageSchemaInput {
 
 /** One `@graph` with the organisation, the site, the page and anything page-specific. */
 export function pageGraph(input: PageSchemaInput): JsonLd {
-  const { locale, site, url, name, description, image, type = "WebPage", breadcrumb, pageProps, extra = [] } = input;
+  const { locale, url, name, description, image, type = "WebPage", breadcrumb, pageProps, extra = [] } = input;
   const t = getContent(locale);
 
   const graph: JsonLd[] = [
-    organization(locale, site),
-    website(locale, site),
+    organization(),
+    website(),
     {
       "@type": type,
       "@id": `${url}#webpage`,
@@ -96,9 +109,9 @@ export function pageGraph(input: PageSchemaInput): JsonLd {
       name,
       description,
       inLanguage: inLanguage(locale),
-      isPartOf: { "@id": websiteId(site, locale) },
-      about: { "@id": orgId(site) },
-      primaryImageOfPage: { "@type": "ImageObject", url: image },
+      isPartOf: { "@id": ids.website },
+      publisher: { "@id": ids.organization },
+      primaryImageOfPage: { "@type": "ImageObject", url: image, width: 1200, height: 630 },
       ...(breadcrumb?.length ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
       ...pageProps,
     },
@@ -113,7 +126,7 @@ export function pageGraph(input: PageSchemaInput): JsonLd {
         "@type": "ListItem",
         position: i + 1,
         name: crumb.name,
-        item: abs(site, localizePath(locale, crumb.path)),
+        item: abs(localizePath(locale, crumb.path)),
       })),
     });
   }
@@ -141,6 +154,87 @@ export function touristDestination(opts: {
   };
 }
 
+/** A heritage site as it appears in a list; `url` is its destination page when one exists. */
+export function touristAttraction(opts: { name: string; description: string; image?: string; url?: string }): JsonLd {
+  return {
+    "@type": "TouristAttraction",
+    name: opts.name,
+    description: opts.description,
+    ...(opts.image ? { image: opts.image } : {}),
+    ...(opts.url ? { url: opts.url } : {}),
+    containedInPlace: { "@type": "Country", name: "Iraq" },
+  };
+}
+
+/**
+ * A sample trip from /trips. Route stops become the itinerary. No `offers`:
+ * the site publishes no prices, and a price-less Offer would be filler.
+ */
+export function touristTrip(opts: {
+  url: string;
+  name: string;
+  description: string;
+  stops: string[];
+  image?: string;
+  locale: Locale;
+}): JsonLd {
+  return {
+    "@type": "TouristTrip",
+    "@id": opts.url,
+    name: opts.name,
+    description: opts.description,
+    url: opts.url,
+    inLanguage: inLanguage(opts.locale),
+    ...(opts.image ? { image: opts.image } : {}),
+    provider: { "@id": ids.organization },
+    itinerary: {
+      "@type": "ItemList",
+      itemListElement: opts.stops.map((stop, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: { "@type": "Place", name: stop },
+      })),
+    },
+  };
+}
+
+/** What the company sells, for the about and trips pages. */
+export function guidedTourService(locale: Locale, opts: { name: string; description: string }): JsonLd {
+  return {
+    "@type": "Service",
+    "@id": abs(`${localizePath(locale, "/about-us")}#service`),
+    serviceType: locale === "ar" ? "جولات سياحية خاصة مع مرشد" : "Private guided tours",
+    name: opts.name,
+    description: opts.description,
+    provider: { "@id": ids.organization },
+    areaServed: { "@type": "Country", name: "Iraq" },
+    availableChannel: {
+      "@type": "ServiceChannel",
+      serviceUrl: whatsappLink(),
+      servicePhone: { "@type": "ContactPoint", telephone: business.telephone },
+      availableLanguage: ["English", "Arabic"],
+    },
+  };
+}
+
+/**
+ * Ibrahim, the guide. His Tripadvisor listing is his `sameAs`, which keeps the
+ * reviews attributed to him in the graph rather than to the company.
+ */
+export function guidePerson(image?: string): JsonLd {
+  return {
+    "@type": "Person",
+    "@id": ids.guide,
+    name: guide.name,
+    jobTitle: "Tour guide",
+    worksFor: { "@id": ids.organization },
+    homeLocation: { "@type": "City", name: guide.locality },
+    knowsLanguage: [...guide.languages],
+    ...(image ? { image } : {}),
+    sameAs: [...guide.profiles],
+  };
+}
+
 /**
  * Questions and answers for an `FAQPage` node's `mainEntity`. Google only shows
  * FAQ rich results for a few site types now; AI answer engines still read it.
@@ -152,3 +246,13 @@ export function faqEntities(items: { question: string; answer: string }[]): Json
     acceptedAnswer: { "@type": "Answer", text: item.answer },
   }));
 }
+
+/**
+ * Serialise for a `<script type="application/ld+json">`: escape `<` so page
+ * copy can never close the script element, and the two JS line separators.
+ */
+export const serializeJsonLd = (data: JsonLd): string =>
+  JSON.stringify(data)
+    .replace(/</g, "\\u003c")
+    .replace(new RegExp(String.fromCharCode(0x2028), "g"), "\\u2028")
+    .replace(new RegExp(String.fromCharCode(0x2029), "g"), "\\u2029");

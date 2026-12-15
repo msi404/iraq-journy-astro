@@ -1,25 +1,28 @@
 ---
 /**
- * `/contact` — the page the footer's "Contact us", "E-services" and
- * "News & media" links all pointed at (they scrolled to the footer itself), and
- * where the visa page sends anyone whose passport needs an embassy application.
+ * `/contact` — "Talk to a real person." The two direct channels sit under the
+ * hero; below them a short form and the topic cards.
  *
  * The form has no backend, deliberately: it composes a WhatsApp message to the
  * travel desk (the number in `data/contact.ts`) and opens it unsent in the
  * visitor's own composer — the one delivery channel on this site that is real.
- * The per-topic channel cards do the same with a topic-prefilled message.
- * Point the form at a real handler when one exists and drop the note.
+ * The redesign drew an email card too; there is no address to put on it yet,
+ * so it is left out rather than shipped as a placeholder.
  */
-import BookNowButton from "../BookNowButton.astro";
-import { whatsapp, whatsappLink } from "../../data/contact";
+import { Image } from "astro:assets";
+
 import Button from "../Button.astro";
-import Hero from "../Hero.astro";
+import CtaBand from "../CtaBand.astro";
 import Icon from "../Icon.astro";
-import Section from "../Section.astro";
+import PageHero from "../PageHero.astro";
 import Layout from "../../layouts/Layout.astro";
 
+import { tripadvisor } from "../../data/business";
+import { whatsapp, whatsappLink } from "../../data/contact";
+import { images } from "../../data/images";
+import { ids } from "../../data/seo";
 import { getContent } from "../../i18n";
-import type { Locale } from "../../i18n/config";
+import { localizePath, type Locale } from "../../i18n/config";
 
 interface Props {
   locale: Locale;
@@ -29,157 +32,193 @@ const { locale } = Astro.props;
 const t = getContent(locale);
 const page = t.contact;
 
-// A bare number in an RTL paragraph gets rearranged by the bidi algorithm: the
-// leading "+" of a phone number lands at the end. Values that are nothing but
-// digits and punctuation are isolated; anything with words in it is left alone.
-const numeric = (value: string) => /^[+\d\s()./–—-]+$/.test(value);
+const chatHref = whatsappLink(t.common.whatsapp.chat.message);
+const base = page.office.items.find((item) => item.icon === "location");
 
 const field =
-  "type-body-md w-full rounded-control border border-outline-variant bg-surface-container-lowest px-4 py-3 text-on-surface placeholder:text-stone-gray focus:border-tertiary-container focus:outline-none";
+  "h-[52px] w-full rounded-control border border-line bg-card px-4 text-base text-ink placeholder:text-muted focus:border-accent focus:outline-none";
+const label = "text-[0.9375rem] leading-5 font-semibold";
 ---
 
 <Layout
   description={page.meta.description}
   locale={locale}
-  schema={{ type: "ContactPage", breadcrumb: [{ name: page.meta.title, path: "/contact" }] }}
+  schema={{
+    type: "ContactPage",
+    breadcrumb: [{ name: page.meta.title, path: "/contact" }],
+    pageProps: { about: { "@id": ids.organization } },
+  }}
   seoTitle={page.meta.seoTitle}
   title={page.meta.title}
 >
-  <Hero
-    lead={page.hero.lead}
-    overline={page.hero.overline}
-    scrollLabel={t.home.hero.scrollLabel}
-    title={page.hero.title}
-    variant="detail"
-  />
-
-  <Section>
-    <div class="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-gutter">
-      <!-- Form -->
-      <div class="lg:col-span-7">
-        <h2 class="type-headline-lg text-primary">{page.form.title}</h2>
-        <span aria-hidden="true" class="mt-6 mb-8 block h-1 w-12 bg-ancient-gold"></span>
-        <p class="type-body-lg mb-10 text-on-surface-variant">{page.form.lead}</p>
-
-        <form
-          class="flex flex-col gap-6"
-          data-contact-form
-          data-message-intro={page.form.messageIntro}
-          data-wa-digits={whatsapp.digits}
-        >
-          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-            <div>
-              <label class="type-label-lg mb-2 block text-primary" for="contact-name">
-                {page.form.nameLabel}
-              </label>
-              <input
-                autocomplete="name"
-                class={field}
-                data-message-label={page.form.nameLabel}
-                id="contact-name"
-                name="name"
-                required
-                type="text"
-              />
-            </div>
-
-            <div>
-              <label class="type-label-lg mb-2 block text-primary" for="contact-email">
-                {page.form.emailLabel}
-              </label>
-              <input
-                autocomplete="email"
-                class={field}
-                data-message-label={page.form.emailLabel}
-                dir="ltr"
-                id="contact-email"
-                name="email"
-                required
-                type="email"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label class="type-label-lg mb-2 block text-primary" for="contact-topic">
-              {page.form.topicLabel}
-            </label>
-            <select class={field} data-message-label={page.form.topicLabel} id="contact-topic" name="topic">
-              {page.form.topics.map((topic) => <option value={topic.value}>{topic.label}</option>)}
-            </select>
-          </div>
-
-          <div>
-            <label class="type-label-lg mb-2 block text-primary" for="contact-message">
-              {page.form.messageLabel}
-            </label>
-            <textarea class={field} data-message-label={page.form.messageLabel} id="contact-message" name="message" required rows="6"></textarea>
-          </div>
-
-          <div>
-            <Button icon="send" type="submit">{page.form.submit}</Button>
-            <p class="type-body-md mt-4 text-on-surface-variant">{page.form.note}</p>
-          </div>
-        </form>
-      </div>
-
-      <!-- Direct channels and the office -->
-      <div class="lg:col-span-5">
-        <h2 class="type-headline-md text-primary">{page.channels.title}</h2>
-
-        <!-- Booking leads; the topic cards below open the same WhatsApp desk
-             with the topic already written into the message. -->
-        <BookNowButton class="mt-8" fullWidth icon="whatsapp" locale={locale} variant="primary" />
-
-        <ul class="mt-4 flex flex-col gap-4">
-          {
-            page.channels.items.map((item) => (
-              <li
-                class="rounded-panel border border-outline-variant/40 bg-surface-container-lowest p-6"
-                id={item.id}
-              >
-                <div class="flex items-start gap-4">
-                  <Icon class="mt-1 shrink-0 text-ancient-gold" name={item.icon} size={24} />
-                  <div>
-                    <h3 class="type-label-lg mb-1 text-primary">{item.title}</h3>
-                    <p class="type-body-md mb-3 text-on-surface-variant">{item.blurb}</p>
-                    <a
-                      class="type-label-lg inline-flex items-center gap-2 text-primary underline underline-offset-4 transition-colors hover:text-ancient-gold"
-                      href={whatsappLink(`${page.form.messageIntro} ${item.title}`)}
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      <Icon name="whatsapp" size={18} />
-                      {page.channels.cta}
-                    </a>
-                  </div>
-                </div>
-              </li>
-            ))
-          }
-        </ul>
-
-        <section class="mt-10 rounded-panel bg-primary p-8 text-white">
-          <h2 class="type-headline-md mb-6">{page.office.title}</h2>
-          <dl class="flex flex-col gap-5">
-            {
-              page.office.items.map((item) => (
-                <div class="flex items-start gap-4">
-                  <Icon class="mt-1 shrink-0 text-ancient-gold" name={item.icon} size={22} />
-                  <div>
-                    <dt class="type-label-md mb-1 text-white/70">{item.label}</dt>
-                    <dd class:list={["type-body-md", numeric(item.value) && "bidi-ltr"]}>
-                      {item.value}
-                    </dd>
-                  </div>
-                </div>
-              ))
-            }
-          </dl>
-        </section>
-      </div>
+  <PageHero lead={page.hero.lead} overline={page.hero.overline} title={page.hero.title}>
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-4">
+      <a
+        class="flex flex-col gap-10 rounded-panel bg-accent p-7 text-white transition-colors hover:bg-accent-strong"
+        href={chatHref}
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        <span class="flex items-center justify-between gap-3">
+          <span class="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-white text-accent">
+            <Icon name="whatsapp" size={24} />
+          </span>
+          <span class="rounded-full bg-white/20 px-3 py-1 text-[0.8125rem] leading-5 font-semibold">{page.quick.whatsapp.chip}</span>
+        </span>
+        <span class="flex flex-col gap-1">
+          <span class="text-[0.9375rem] leading-[1.45] text-on-accent-soft">{page.quick.whatsapp.label}</span>
+          <span class="self-start font-display text-[1.875rem] leading-9 font-semibold tracking-[-0.02em]" dir="ltr">{whatsapp.display}</span>
+          <span class="text-[0.9375rem] leading-[1.45] text-on-accent-soft">{page.quick.whatsapp.note}</span>
+        </span>
+      </a>
+      <a class="flex flex-col gap-10 rounded-panel bg-ink-raised p-7 text-on-ink transition-colors hover:bg-primary-container" href={`tel:+${whatsapp.digits}`}>
+        <span class="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-paper text-ink">
+          <Icon name="phone" size={24} />
+        </span>
+        <span class="flex flex-col gap-1">
+          <span class="text-[0.9375rem] leading-[1.45] text-on-ink-muted">{page.quick.call.label}</span>
+          <span class="self-start font-display text-[1.875rem] leading-9 font-semibold tracking-[-0.02em]" dir="ltr">+{whatsapp.digits.replace(/^(\d{3})(\d{3})(\d{3})(\d{4})$/, "$1 $2 $3 $4")}</span>
+          <span class="text-[0.9375rem] leading-[1.45] text-on-ink-muted">{page.quick.call.note}</span>
+        </span>
+      </a>
     </div>
-  </Section>
+  </PageHero>
+
+  <section aria-label={page.form.title} class="py-20 md:py-24">
+    <div class="mx-auto flex w-full max-w-page flex-wrap items-start gap-6 px-margin-mobile md:px-margin-desktop">
+      <form
+        class="flex min-w-0 flex-[1.5_1_560px] flex-col gap-6 rounded-panel bg-card p-[clamp(1.5rem,4vw,3rem)]"
+        data-contact-form
+        data-message-intro={page.form.messageIntro}
+        data-wa-digits={whatsapp.digits}
+      >
+        <div class="flex flex-col gap-2">
+          <h2 class="font-display text-4xl leading-10 font-semibold tracking-[-0.03em]">{page.form.title}</h2>
+          <p class="text-base leading-[1.56] text-muted">
+            {page.form.lead}{" "}
+            <a class="font-semibold text-accent underline underline-offset-4 hover:text-accent-strong" href={localizePath(locale, "/book")}>
+              {page.form.leadLink}
+            </a>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-5">
+          <div class="flex flex-col gap-2">
+            <label class={label} for="contact-name">{page.form.nameLabel}</label>
+            <input autocomplete="name" class={field} data-message-label={page.form.nameLabel} id="contact-name" name="name" required type="text" />
+          </div>
+          <div class="flex flex-col gap-2">
+            <label class={label} for="contact-email">{page.form.emailLabel}</label>
+            <input
+              autocomplete="email"
+              class={field}
+              data-message-label={page.form.emailLabel}
+              dir="ltr"
+              id="contact-email"
+              name="email"
+              placeholder="you@example.com"
+              type="email"
+            />
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label class={label} for="contact-topic">{page.form.topicLabel}</label>
+          <select class:list={[field, "cursor-pointer px-3.5"]} data-message-label={page.form.topicLabel} id="contact-topic" name="topic">
+            {page.form.topics.map((topic) => <option value={topic.value}>{topic.label}</option>)}
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label class={label} for="contact-message">{page.form.messageLabel}</label>
+          <textarea
+            class:list={[field, "h-auto min-h-[160px] py-3.5"]}
+            data-message-label={page.form.messageLabel}
+            id="contact-message"
+            name="message"
+            required
+            rows="6"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <Button icon="arrow-forward" size="lg" type="submit" variant="dark">{page.form.submit}</Button>
+          <span class="text-sm leading-[1.5] text-muted">
+            {page.form.note}{" "}
+            <a class="underline underline-offset-4 hover:text-ink" href={localizePath(locale, "/privacy")}>{page.form.privacyLink}</a>
+          </span>
+        </div>
+      </form>
+
+      <aside class="flex min-w-0 flex-[1_1_360px] flex-col gap-4">
+        <a class="group flex flex-col gap-4 rounded-panel bg-ink p-7 text-on-ink" href={localizePath(locale, "/book")}>
+          <span class="type-overline text-accent-on-ink">{page.planning.overline}</span>
+          <span class="font-display text-[1.75rem] leading-[1.2] font-semibold tracking-[-0.02em]">{page.planning.title}</span>
+          <span class="inline-flex items-center gap-2 font-semibold group-hover:text-accent-on-ink">
+            {page.planning.cta}
+            <Icon class="rtl:-scale-x-100" name="arrow-forward" size={18} />
+          </span>
+        </a>
+
+        {
+          // The design keeps two topic cards; trip planning has the ink card above,
+          // and partnership questions go through the form's topic list.
+          ["services", "press"]
+            .map((id) => page.channels.items.find((item) => item.id === id))
+            .filter((item) => item !== undefined)
+            .map((item) => (
+              <div class="flex flex-col gap-2.5 rounded-panel bg-card p-7" id={item.id}>
+                <h2 class="font-display text-[1.375rem] leading-7 font-semibold tracking-[-0.015em]">{item.title}</h2>
+                <p class="text-[0.9375rem] leading-[1.55] text-muted">{item.blurb}</p>
+                <a
+                  class="inline-flex min-h-11 items-center gap-2 font-semibold text-accent hover:text-accent-strong"
+                  href={whatsappLink(`${page.form.messageIntro} ${item.title}`)}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {page.channels.cta}
+                  <Icon class="rtl:-scale-x-100" name="arrow-forward" size={18} />
+                </a>
+              </div>
+            ))
+        }
+
+        {
+          base && (
+            <div class="flex flex-col gap-1 rounded-panel bg-card p-3">
+              <Image
+                alt={page.office.alt}
+                class="aspect-video w-full rounded-card object-cover"
+                sizes="(min-width: 1024px) 460px, 100vw"
+                src={images.baghdadSkyline}
+                widths={[480, 768, 960]}
+              />
+              <div class="flex flex-col gap-0.5 px-3 pt-3.5 pb-3">
+                <span class="text-[0.8125rem] leading-[1.4] text-muted">{base.label}</span>
+                <span class="text-[1.0625rem] leading-6 font-semibold">{base.value}</span>
+                <a
+                  class="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-accent hover:text-accent-strong"
+                  href={tripadvisor.url}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {t.footer.tripadvisorLabel}
+                  <Icon class="rtl:-scale-x-100" name="arrow-up-right" size={18} />
+                </a>
+              </div>
+            </div>
+          )
+        }
+      </aside>
+    </div>
+  </section>
+
+  <CtaBand
+    locale={locale}
+    message={t.common.whatsapp.chat.message}
+    primaryCta={page.closing.primaryCta}
+    secondaryCta={page.closing.secondaryCta}
+    title={page.closing.title}
+  />
 </Layout>
 
 <script>
@@ -198,7 +237,7 @@ const field =
         element instanceof HTMLSelectElement
           ? element.selectedOptions[0]?.textContent?.trim()
           : element.value.trim();
-      if (value) lines.push(`${element.dataset.messageLabel}: ${value}`);
+      if (value) lines.push(`${(element.dataset.messageLabel ?? "").replace(/[?؟]$/, "")}: ${value}`);
     }
 
     const url = `https://wa.me/${form.dataset.waDigits}?text=${encodeURIComponent(lines.join("\n"))}`;

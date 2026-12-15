@@ -49,23 +49,29 @@ const next =
 <Layout
   description={meta.description}
   locale={locale}
-  schema={{ ...schema, breadcrumb: [{ name: meta.title, path: current }] }}
+  schema={{
+    ...schema,
+    breadcrumb: [
+      { name: t.plan.hub.meta.title, path: "/plan" },
+      { name: meta.title, path: current },
+    ],
+  }}
   seoTitle={meta.seoTitle}
   title={meta.title}
 >
   <Hero
     lead={hero.lead}
     overline={hero.overline}
-    scrollLabel={t.home.hero.scrollLabel}
+    scrollLabel={t.common.scrollLabel}
     title={hero.title}
     variant="detail"
   >
-    <nav aria-label={t.home.plan.title} class="type-label-md text-white/75" slot="breadcrumb">
+    <nav aria-label={t.plan.hub.meta.title} class="type-label-md text-white/75" slot="breadcrumb">
       <a
         class="underline-offset-4 transition-colors hover:text-ancient-gold hover:underline"
-        href={localizePath(locale, "/#plan")}
+        href={localizePath(locale, "/plan")}
       >
-        {t.home.plan.title}
+        {t.plan.hub.meta.title}
       </a>
       <span aria-hidden="true" class="mx-2">/</span>
       <span aria-current="page" class="text-white">{meta.title}</span>

@@ -2,10 +2,20 @@
 
 > Iraq Journey (Arabic: رحلة العراق) is a private guiding company that runs tailor-made, guided trips across Iraq, from Baghdad and the archaeological sites of Mesopotamia to Iraqi Kurdistan and the southern marshes. It is an independent business, not a government or tourism-ministry body. Trips, routes and questions are arranged directly with the guide on WhatsApp (+964 770 897 5788, https://wa.me/9647708975788).
 
-The site is published in English (bare paths) and Arabic (paths under /ar). Guest reviews are on Tripadvisor as "Ibrahim Tour Guide", Baghdad: https://www.tripadvisor.com/Attraction_Review-g294001-d34112605-Reviews-Ibrahim_Tour_Guide-Baghdad_Baghdad_Province.html
+The site is published in English (bare paths) and Arabic (paths under /ar). Based in Baghdad; guides in English and Arabic; serves all of Iraq, including the Kurdistan Region.
+
+Tripadvisor: the official listing is "Ibrahim Tour Guide" (https://www.tripadvisor.com/Attraction_Review-g294001-d34112605-Reviews-Ibrahim_Tour_Guide-Baghdad_Baghdad_Province.html), the listing of the company's guide, Ibrahim. The guest reviews quoted on the site were left there.
+
+## About the company
+
+- [About Iraq Journey](https://www.iraq-journey.site/about-us): who the company is, what it offers, where it goes, who guides and how booking works
 
 ## Plan a trip
 
+- [Private tours of Iraq](https://www.iraq-journey.site/trips): sample routes, from a Babylon day trip to north-to-south itineraries, all adjustable
+- [Meet your guide](https://www.iraq-journey.site/guide): Ibrahim, the Baghdad-based guide who leads the trips
+- [Reviews](https://www.iraq-journey.site/reviews): reviews from guide Ibrahim's Tripadvisor listing, shown as written, and photos from past trips
+- [Before you go](https://www.iraq-journey.site/plan): quick answers on visas, safety, seasons and transport, linking to the full guides
 - [Book a private tour of Iraq](https://www.iraq-journey.site/book): send dates and interests on WhatsApp and get a draft itinerary with guide, permits and transport
 - [Contact the guide](https://www.iraq-journey.site/contact): questions about trips, routes, entry requirements or working together
 - [Iraq visa on arrival and e-visa](https://www.iraq-journey.site/plan/visa): visa on arrival, the e-visa portal and embassy applications, with an FAQ
@@ -38,4 +48,4 @@ The site is published in English (bare paths) and Arabic (paths under /ar). Gues
 
 - [Arabic home page](https://www.iraq-journey.site/ar)
 - [Privacy](https://www.iraq-journey.site/privacy)
-- [Sitemap](https://www.iraq-journey.site/sitemap-index.xml)
+- [Sitemap](https://www.iraq-journey.site/sitemap.xml)

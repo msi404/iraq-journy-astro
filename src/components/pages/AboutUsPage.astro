@@ -1,0 +1,205 @@
+---
+/**
+ * `/about-us` — the company. `/about` is about the country; this page is what
+ * a search for the brand should find: who Iraq Journey is, what it does, where,
+ * who guides, how booking works, and where else it can be checked (the
+ * Tripadvisor listing, labelled as Ibrahim's reviews).
+ *
+ * Every statement comes from content the site already publishes. Founding
+ * year, licences, team size and a street address are deliberately absent until
+ * the business supplies them (docs/seo/SEO_EXTERNAL_ACTIONS.md).
+ */
+import { Image } from "astro:assets";
+
+import Button from "../Button.astro";
+import CtaBand from "../CtaBand.astro";
+import Icon from "../Icon.astro";
+import PageHero from "../PageHero.astro";
+import SectionHeading from "../SectionHeading.astro";
+import Layout from "../../layouts/Layout.astro";
+
+import { tripadvisor } from "../../data/business";
+import { galleryImages } from "../../data/gallery";
+import { images } from "../../data/images";
+import { guidedTourService, guidePerson, ids } from "../../data/seo";
+import { getContent } from "../../i18n";
+import { localizePath, type Locale } from "../../i18n/config";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getContent(locale);
+const page = t.aboutUs;
+const external = { rel: "noopener noreferrer", target: "_blank" } as const;
+
+const regions = t.destinations.regions.map((region) => ({
+  ...region,
+  places: t.destinations.list.filter((item) => item.regionKey === region.key),
+}));
+
+// Numbers stay left-to-right inside Arabic copy.
+const numeric = (value: string) => /^[+\d\s()./–—-]+$/.test(value);
+---
+
+<Layout
+  description={page.meta.description}
+  image={galleryImages.malwiyaMinaretGroup}
+  imageAlt={t.gallery.photos.malwiyaMinaretGroup.alt}
+  locale={locale}
+  schema={{
+    type: "AboutPage",
+    breadcrumb: [{ name: page.meta.title, path: "/about-us" }],
+    pageProps: { about: { "@id": ids.organization }, mainEntity: { "@id": ids.organization } },
+    extra: [guidedTourService(locale, { name: page.services.title, description: page.services.lead }), guidePerson()],
+  }}
+  seoTitle={page.meta.seoTitle}
+  title={page.meta.title}
+>
+  <PageHero lead={page.hero.lead} overline={page.hero.overline} title={page.hero.title}>
+    <Image
+      alt={t.gallery.photos.malwiyaMinaretGroup.alt}
+      class="aspect-[21/9] min-h-[260px] w-full rounded-panel object-cover object-[50%_35%]"
+      fetchpriority="high"
+      loading="eager"
+      sizes="(min-width: 1280px) 1216px, calc(100vw - 32px)"
+      src={galleryImages.malwiyaMinaretGroup}
+      widths={[480, 768, 1024, 1600]}
+    />
+  </PageHero>
+
+  <!-- What we do -->
+  <section aria-labelledby="services-h" class="py-20 md:py-28">
+    <div class="mx-auto flex w-full max-w-page flex-col gap-12 px-margin-mobile md:px-margin-desktop">
+      <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+        <SectionHeading class="min-w-0 flex-[1_1_520px]" id="services-h" overline={page.services.overline} title={page.services.title} />
+        <p class="max-w-[440px] text-[1.0625rem] leading-[1.6] text-muted">{page.services.lead}</p>
+      </div>
+      <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-4">
+        {
+          page.services.items.map((item) => (
+            <li class="flex flex-col gap-2.5 rounded-panel bg-card p-7">
+              <Icon class="text-accent" name="check" size={22} />
+              <h3 class="font-display text-[1.375rem] leading-7 font-semibold tracking-[-0.015em]">{item.title}</h3>
+              <p class="text-[0.9375rem] leading-[1.55] text-muted">{item.blurb}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Where we go: every region and its places, as links -->
+  <section aria-labelledby="regions-h" class="bg-ink py-20 text-on-ink md:py-28">
+    <div class="mx-auto flex w-full max-w-page flex-col gap-12 px-margin-mobile md:px-margin-desktop">
+      <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+        <SectionHeading class="min-w-0 flex-[1_1_520px]" id="regions-h" overline={page.regions.overline} title={page.regions.title} tone="dark" />
+        <p class="max-w-[440px] text-[1.0625rem] leading-[1.6] text-on-ink-soft">{page.regions.lead}</p>
+      </div>
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-4">
+        {
+          regions.map((region) => (
+            <div class="flex flex-col gap-3 rounded-panel bg-ink-raised p-7">
+              <h3 class="font-display text-[1.375rem] leading-7 font-semibold">{region.title}</h3>
+              <ul class="flex flex-wrap gap-x-3 gap-y-1">
+                {region.places.map((place) => (
+                  <li>
+                    <a class="inline-flex min-h-11 items-center text-on-ink-soft underline-offset-4 hover:text-white hover:underline" href={localizePath(locale, `/destinations/${place.slug}`)}>
+                      {place.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+      <div>
+        <Button href={localizePath(locale, "/destinations")} icon="arrow-forward" variant="light">{page.regions.cta}</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who guides you, and how booking works -->
+  <section aria-labelledby="guide-h" class="py-20 md:py-28">
+    <div class="mx-auto flex w-full max-w-page flex-wrap items-stretch gap-6 px-margin-mobile md:px-margin-desktop">
+      <Image
+        alt={t.home.guide.alt}
+        class="aspect-4/5 w-full min-w-0 flex-[1_1_340px] rounded-panel object-cover md:aspect-auto"
+        sizes="(min-width: 1024px) 420px, 100vw"
+        src={images.guidePortrait}
+        widths={[400, 640, 840]}
+      />
+      <div class="flex min-w-0 flex-[1.4_1_420px] flex-col justify-between gap-8 rounded-panel bg-card p-[clamp(1.5rem,4vw,3rem)]">
+        <SectionHeading id="guide-h" overline={page.guide.overline} title={page.guide.title} />
+        <p class="text-[1.0625rem] leading-[1.6] text-muted">{page.guide.body}</p>
+        <div>
+          <Button href={localizePath(locale, "/guide")} icon="arrow-forward" variant="dark">{page.guide.cta}</Button>
+        </div>
+      </div>
+      <div class="flex min-w-0 flex-[1_1_480px] flex-wrap items-start justify-between gap-x-12 gap-y-8 rounded-panel bg-ink p-[clamp(1.5rem,4vw,3rem)] text-on-ink">
+        <div class="flex min-w-0 flex-[1_1_320px] flex-col gap-8">
+          <SectionHeading overline={page.booking.overline} title={page.booking.title} tone="dark" />
+          <div>
+            <Button href={localizePath(locale, "/book")} icon="arrow-forward" variant="light">{page.booking.cta}</Button>
+          </div>
+        </div>
+        <ol class="flex min-w-0 flex-[1.3_1_380px] flex-col">
+          {
+            t.book.steps.items.map((step, index) => (
+              <li class="flex gap-4 border-t border-ink-line py-4">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-semibold text-white">{index + 1}</span>
+                <span class="flex flex-col">
+                  <strong class="font-semibold">{step.title}</strong>
+                  <span class="text-[0.9375rem] leading-[1.55] text-on-ink-muted">{step.blurb}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- The facts, in one extractable block -->
+  <section aria-labelledby="facts-h" class="pb-20 md:pb-28">
+    <div class="mx-auto flex w-full max-w-page flex-wrap gap-x-16 gap-y-8 px-margin-mobile md:px-margin-desktop">
+      <SectionHeading class="flex-[1_1_320px]" id="facts-h" overline={page.facts.overline} title={page.facts.title} />
+      <div class="flex min-w-0 flex-[1.6_1_520px] flex-col gap-6">
+        <dl class="flex flex-col border-b border-line">
+          {
+            page.facts.items.map((item) => (
+              <div class="flex flex-wrap justify-between gap-x-8 gap-y-1 border-t border-line py-4">
+                <dt class="text-[0.9375rem] text-muted">{item.label}</dt>
+                <dd class:list={["text-end font-semibold", numeric(item.value) && "bidi-ltr"]}>{item.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <ul class="flex flex-col gap-1">
+          <li>
+            <a class="inline-flex min-h-11 items-center gap-2 font-semibold text-accent hover:text-accent-strong" href={tripadvisor.url} {...external}>
+              {page.facts.tripadvisorGuide}
+              <Icon class="rtl:-scale-x-100" name="arrow-up-right" size={18} />
+            </a>
+          </li>
+          <li class="text-[0.9375rem] leading-[1.55] text-muted">
+            {page.facts.photosNote}{" "}
+            <a class="font-semibold text-accent underline underline-offset-4 hover:text-accent-strong" href={localizePath(locale, "/reviews#photos")}>
+              {page.facts.photosCta}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    lead={page.closing.lead}
+    locale={locale}
+    primaryCta={page.closing.primaryCta}
+    secondaryCta={page.closing.secondaryCta}
+    title={page.closing.title}
+  />
+</Layout>

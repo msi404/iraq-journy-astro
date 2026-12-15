@@ -1,0 +1,32 @@
+---
+/**
+ * The ink band every redesigned page opens with: eyebrow, a large Inter Tight
+ * headline and a lead, flush under the ink header. The `aside` slot sits beside
+ * the copy on wide screens (the booking steps); the default slot runs below it
+ * (a photo, a proof row).
+ */
+interface Props {
+  overline: string;
+  title: string;
+  lead?: string;
+  /** Narrower headline for pages with an aside. */
+  compact?: boolean;
+}
+
+const { overline, title, lead, compact = false } = Astro.props;
+---
+
+<section class="tone-ink pt-32 pb-16 md:pt-[9.5rem] md:pb-[72px]">
+  <div class="mx-auto flex w-full max-w-page flex-col gap-10 px-margin-mobile md:px-margin-desktop">
+    <div class="flex flex-wrap items-end justify-between gap-x-16 gap-y-10">
+      <div class="flex min-w-0 flex-[1_1_560px] flex-col gap-6">
+        <span class="type-overline text-accent-on-ink">{overline}</span>
+        <h1 class:list={["type-display-lg max-w-[1040px]", compact && "md:text-[clamp(3rem,6.6vw,6rem)]"]}>{title}</h1>
+        {lead && <p class="type-body-lg max-w-[580px] text-on-ink-soft">{lead}</p>}
+        <slot name="below-lead" />
+      </div>
+      <slot name="aside" />
+    </div>
+    <slot />
+  </div>
+</section>

@@ -23,7 +23,7 @@ import Layout from "../../layouts/Layout.astro";
 
 import { images } from "../../data/images";
 import { touristDestination } from "../../data/seo";
-import { getContent } from "../../i18n";
+import { getContent, getDestinationDetail } from "../../i18n";
 import { localizePath, type Locale } from "../../i18n/config";
 import type { DestinationDetail } from "../../i18n/types";
 
@@ -69,6 +69,15 @@ const schema = {
   ],
 };
 
+// Related destinations: same region first, then the rest of the list in its
+// own order, three in all. Only places with a detail page are linked.
+const here = t.destinations.list.find((item) => item.slug === slug);
+const others = t.destinations.list.filter((item) => item.slug !== slug && getDestinationDetail(locale, item.slug));
+const related = [
+  ...others.filter((item) => item.regionKey === here?.regionKey),
+  ...others.filter((item) => item.regionKey !== here?.regionKey),
+].slice(0, 3);
+
 // A landscape narrative image earns a wider column; the portrait ones leave a
 // gutter column between the copy and the frame, as the Erbil screen does. With
 // no image at all the copy takes the middle of the page instead of half of it.
@@ -98,7 +107,7 @@ const aspects = {
     image={hero.image ? images[hero.image] : undefined}
     lead={hero.lead}
     overline={hero.overline}
-    scrollLabel={t.home.hero.scrollLabel}
+    scrollLabel={t.common.scrollLabel}
     title={hero.title}
     variant="detail"
   >
@@ -238,6 +247,49 @@ const aspects = {
       </Section>
     )
   }
+
+  <!-- Related links: neighbours first (same region), then the planning pages.
+       Plain crawlable links, so every destination is reachable from every other
+       region's pages within two clicks. -->
+  <nav aria-labelledby="related-h" class="border-t border-line py-16 md:py-20">
+    <div class="mx-auto flex w-full max-w-page flex-col gap-10 px-margin-mobile md:px-margin-desktop">
+      <h2 class="type-headline-lg" id="related-h">{page.related.title}</h2>
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-2">
+        <div class="flex flex-col gap-3">
+          <h3 class="type-overline text-accent">{page.related.destinationsLabel}</h3>
+          <ul class="flex flex-col border-b border-line">
+            {
+              related.map((item) => (
+                <li class="border-t border-line">
+                  <a class="group flex min-h-14 items-center justify-between gap-4 py-3 font-semibold" href={localizePath(locale, `/destinations/${item.slug}`)}>
+                    <span>
+                      {item.name} <span class="font-normal text-muted">· {item.region}</span>
+                    </span>
+                    <Icon class="shrink-0 rtl:-scale-x-100 group-hover:text-accent" name="arrow-forward" size={18} />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="flex flex-col gap-3">
+          <h3 class="type-overline text-accent">{page.related.planLabel}</h3>
+          <ul class="flex flex-col border-b border-line">
+            {
+              page.related.plan.map((item) => (
+                <li class="border-t border-line">
+                  <a class="group flex min-h-14 items-center justify-between gap-4 py-3 font-semibold" href={localizePath(locale, item.path)}>
+                    {item.label}
+                    <Icon class="shrink-0 rtl:-scale-x-100 group-hover:text-accent" name="arrow-forward" size={18} />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
 
   <!-- Keep going: the hero photograph returns as a bookend behind the exits. -->
   <PhotoBand image={hero.image ? images[hero.image] : undefined}>

@@ -12,7 +12,9 @@ import Layout from "../../layouts/Layout.astro";
 
 import { galleryImages } from "../../data/gallery";
 import { images } from "../../data/images";
-import { getContent } from "../../i18n";
+import { business } from "../../data/business";
+import { touristAttraction } from "../../data/seo";
+import { getContent, getDestinationDetail } from "../../i18n";
 import { localizePath, type Locale } from "../../i18n/config";
 
 interface Props {
@@ -22,6 +24,19 @@ interface Props {
 const { locale } = Astro.props;
 const t = getContent(locale);
 const page = t.heritage;
+
+// The six sites as TouristAttraction entries, each linked to its destination
+// page where one exists; the list is what the page visibly shows.
+const attractions = page.sites.map((site) =>
+  touristAttraction({
+    name: site.name,
+    description: site.blurb,
+    url:
+      site.slug && getDestinationDetail(locale, site.slug)
+        ? new URL(localizePath(locale, `/destinations/${site.slug}`), business.origin).href
+        : undefined,
+  }),
+);
 ---
 
 <Layout
@@ -29,7 +44,16 @@ const page = t.heritage;
   image={images.heritageHero}
   imageAlt={page.hero.alt}
   locale={locale}
-  schema={{ type: "CollectionPage", breadcrumb: [{ name: page.meta.title, path: "/heritage" }] }}
+  schema={{
+    type: "CollectionPage",
+    breadcrumb: [{ name: page.meta.title, path: "/heritage" }],
+    pageProps: {
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: attractions.map((item, index) => ({ "@type": "ListItem", position: index + 1, item })),
+      },
+    },
+  }}
   seoTitle={page.meta.seoTitle}
   title={page.meta.title}
 >

@@ -1,0 +1,158 @@
+---
+/**
+ * `/guide` — Meet Ibrahim. The redesign leaves room for a first-person bio;
+ * until Ibrahim writes one, the page stands on what is known: his portrait and
+ * the facts beside it, what travellers wrote about him, and photographs from
+ * his tours.
+ */
+import { Image } from "astro:assets";
+
+import Button from "../Button.astro";
+import CtaBand from "../CtaBand.astro";
+import Icon from "../Icon.astro";
+import PageHero from "../PageHero.astro";
+import SectionHeading from "../SectionHeading.astro";
+import Layout from "../../layouts/Layout.astro";
+
+import { whatsappLink } from "../../data/contact";
+import { galleryImages } from "../../data/gallery";
+import { images } from "../../data/images";
+import { guidePerson, ids } from "../../data/seo";
+import { testimonials } from "../../data/testimonials";
+import { getContent } from "../../i18n";
+import { localizePath, type Locale } from "../../i18n/config";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getContent(locale);
+const page = t.guide;
+const chatHref = whatsappLink(t.common.whatsapp.chat.message);
+const highlights = testimonials.filter((item) => item.highlight);
+const hero = t.gallery.photos.hatraColonnadeGroup;
+---
+
+<Layout
+  description={page.meta.description}
+  image={images.guidePortrait}
+  imageAlt={t.home.guide.alt}
+  locale={locale}
+  schema={{
+    type: "ProfilePage",
+    breadcrumb: [{ name: page.meta.title, path: "/guide" }],
+    pageProps: { mainEntity: { "@id": ids.guide } },
+    extra: [guidePerson()],
+  }}
+  seoTitle={page.meta.seoTitle}
+  title={page.meta.title}
+>
+  <PageHero lead={page.hero.lead} overline={page.hero.overline} title={page.hero.title}>
+    <Image
+      alt={hero.alt}
+      class="aspect-[21/9] min-h-[280px] w-full rounded-panel object-cover object-[50%_45%]"
+      fetchpriority="high"
+      loading="eager"
+      sizes="(min-width: 1280px) 1216px, 100vw"
+      src={galleryImages.hatraColonnadeGroup}
+      widths={[640, 960, 1280, 1600]}
+    />
+  </PageHero>
+
+  <section aria-labelledby="glance-h" class="py-20 md:py-28">
+    <div class="mx-auto flex w-full max-w-page flex-wrap items-stretch gap-6 px-margin-mobile md:px-margin-desktop">
+      <Image
+        alt={t.home.guide.alt}
+        class="aspect-4/5 w-full min-w-0 flex-[1_1_320px] rounded-panel object-cover md:aspect-auto"
+        sizes="(min-width: 1024px) 480px, 100vw"
+        src={images.guidePortrait}
+        widths={[400, 640, 960]}
+      />
+      <div class="flex min-w-0 flex-[1.4_1_440px] flex-col justify-between gap-10 rounded-panel bg-card p-[clamp(1.5rem,4vw,3rem)]">
+        <SectionHeading id="glance-h" overline={page.glance.overline} title={page.glance.title} />
+        <dl class="flex flex-col border-b border-line">
+          {
+            page.glance.facts.map((fact) => (
+              <div class="flex flex-col gap-0.5 border-t border-line py-4">
+                <dt class="text-[0.8125rem] leading-[1.4] text-muted">{fact.label}</dt>
+                <dd class="text-[1.0625rem] leading-6 font-semibold">{fact.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <div>
+          <Button href={chatHref} iconStart="whatsapp" rel="noopener noreferrer" size="lg" target="_blank">
+            {page.glance.cta}
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="guide-reviews-h" class="bg-ink py-20 text-on-ink md:py-28">
+    <div class="mx-auto flex w-full max-w-page flex-col gap-12 px-margin-mobile md:px-margin-desktop">
+      <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+        <SectionHeading id="guide-reviews-h" overline={page.reviews.overline} title={page.reviews.title} tone="dark" />
+        <a class="inline-flex min-h-11 items-center gap-2 font-semibold hover:text-accent-on-ink" href={localizePath(locale, "/reviews")}>
+          {page.reviews.cta}
+          <Icon class="rtl:-scale-x-100" name="arrow-forward" size={18} />
+        </a>
+      </div>
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] gap-5">
+        {
+          highlights.map((item) => (
+            <figure class="flex flex-col gap-8 rounded-panel bg-ink-raised p-9">
+              <blockquote class="font-display text-[1.75rem] leading-9 font-medium tracking-[-0.02em]" dir="ltr" lang="en">
+                “{item.highlight}”
+              </blockquote>
+              <figcaption class="mt-auto text-sm leading-5 text-on-ink-muted" dir="ltr">
+                <strong class="font-semibold text-on-ink">{item.author}</strong>
+                {item.origin && ` · ${item.origin}`} · {item.date}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="work-h" class="py-20 md:py-28">
+    <div class="mx-auto flex w-full max-w-page flex-col gap-12 px-margin-mobile md:px-margin-desktop">
+      <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+        <SectionHeading id="work-h" overline={page.work.overline} title={page.work.title} />
+        <a class="inline-flex min-h-11 items-center gap-2 font-semibold text-accent hover:text-accent-strong" href={localizePath(locale, "/reviews#photos")}>
+          {page.work.cta}
+          <Icon class="rtl:-scale-x-100" name="arrow-forward" size={18} />
+        </a>
+      </div>
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-4">
+        {
+          page.work.photos.map((key) => (
+            <figure class="relative aspect-3/4 overflow-hidden rounded-[24px]">
+              <Image
+                alt={t.gallery.photos[key].alt}
+                class="absolute inset-0 h-full w-full object-cover"
+                sizes="(min-width: 1280px) 300px, (min-width: 640px) 45vw, 100vw"
+                src={galleryImages[key]}
+                widths={[400, 600, 800]}
+              />
+              <figcaption class="absolute start-3 bottom-3 rounded-full bg-ink/75 px-3 py-1.5 text-[0.8125rem] leading-[1.4] font-medium text-white backdrop-blur-sm">
+                {t.gallery.photos[key].caption}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    lead={page.closing.lead}
+    locale={locale}
+    message={t.common.whatsapp.chat.message}
+    primaryCta={page.closing.primaryCta}
+    secondaryCta={page.closing.secondaryCta}
+    title={page.closing.title}
+  />
+</Layout>

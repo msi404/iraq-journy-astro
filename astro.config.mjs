@@ -1,9 +1,32 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
 
 import sitemap from '@astrojs/sitemap';
+import { copyFile } from 'node:fs/promises';
+
+/**
+ * Serve the sitemap index at the conventional /sitemap.xml as well. The
+ * sitemap integration names its index sitemap-index.xml (already submitted in
+ * Search Console, so it stays); this copies it after the build, so both URLs
+ * return the same file with no redirect. lastmod is left out on purpose: the
+ * pages carry no reliable per-page modification date, and a build timestamp
+ * on every URL would be an invented one.
+ *
+ * @returns {import('astro').AstroIntegration}
+ */
+function sitemapAlias() {
+  return {
+    name: 'sitemap-alias',
+    hooks: {
+      'astro:build:done': async ({ dir, logger }) => {
+        await copyFile(new URL('sitemap-index.xml', dir), new URL('sitemap.xml', dir));
+        logger.info('sitemap.xml written (copy of sitemap-index.xml)');
+      },
+    },
+  };
+}
 
 // https://astro.build/config
 export default defineConfig({
@@ -25,6 +48,25 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
 
+  // Search-engine verification and analytics IDs. All optional: unset, the
+  // site renders no tag and loads no script (see .env.example and
+  // docs/seo/SEO_MAINTENANCE.md). Public by nature, they end up in the HTML.
+  env: {
+    schema: {
+      PUBLIC_GOOGLE_SITE_VERIFICATION: envField.string({ context: 'client', access: 'public', optional: true }),
+      PUBLIC_BING_SITE_VERIFICATION: envField.string({ context: 'client', access: 'public', optional: true }),
+      PUBLIC_GA4_MEASUREMENT_ID: envField.string({ context: 'client', access: 'public', optional: true, startsWith: 'G-' }),
+      PUBLIC_GTM_CONTAINER_ID: envField.string({ context: 'client', access: 'public', optional: true, startsWith: 'GTM-' }),
+    },
+  },
+
+  // Inline the one site stylesheet (about 12 KB compressed) instead of making
+  // it a render-blocking request: the first paint no longer waits on a second
+  // round trip, which is most of the lab LCP on a slow mobile connection.
+  build: {
+    inlineStylesheets: 'always',
+  },
+
   vite: {
     plugins: [tailwindcss()]
   },
@@ -38,5 +80,6 @@ export default defineConfig({
       },
       filter: (page) => !/\/404\/?$/.test(page),
     }),
+    sitemapAlias(),
   ],
 });

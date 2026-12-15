@@ -1,0 +1,145 @@
+---
+/**
+ * `/trips` — the sample itineraries, filterable by region, then what every trip
+ * includes. Without JavaScript every card shows and the filter chips stay
+ * hidden; the script below reveals them and filters in place.
+ */
+import CtaBand from "../CtaBand.astro";
+import Button from "../Button.astro";
+import PageHero from "../PageHero.astro";
+import SectionHeading from "../SectionHeading.astro";
+import TripCard from "../TripCard.astro";
+import Layout from "../../layouts/Layout.astro";
+
+import { business } from "../../data/business";
+import { picture } from "../../data/pictures";
+import { guidedTourService, touristTrip } from "../../data/seo";
+import { getContent } from "../../i18n";
+import { localizePath, type Locale } from "../../i18n/config";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getContent(locale);
+const trips = t.trips;
+const lead = trips.items[0];
+
+// Every sample trip as a TouristTrip, anchored to its card on this page. The
+// route's stops become the itinerary; no prices are marked up because none
+// are published.
+const pageUrl = new URL(localizePath(locale, "/trips"), business.origin).href;
+const tripNodes = trips.items.map((trip) =>
+  touristTrip({
+    url: `${pageUrl}#${trip.id}`,
+    name: trip.title,
+    description: [trip.route, ...trip.highlights].join(". "),
+    stops: trip.route.split(/\s*[→←·]\s*/).filter(Boolean),
+    locale,
+  }),
+);
+---
+
+<Layout
+  description={trips.meta.description}
+  image={lead ? picture(lead.image) : undefined}
+  imageAlt={lead?.alt}
+  locale={locale}
+  schema={{
+    type: "CollectionPage",
+    breadcrumb: [{ name: trips.meta.title, path: "/trips" }],
+    pageProps: {
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: tripNodes.map((node, index) => ({ "@type": "ListItem", position: index + 1, item: { "@id": node["@id"] } })),
+      },
+    },
+    extra: [...tripNodes, guidedTourService(locale, { name: trips.meta.title, description: trips.meta.description })],
+  }}
+  seoTitle={trips.meta.seoTitle}
+  title={trips.meta.title}
+>
+  <PageHero lead={trips.hero.lead} overline={trips.hero.overline} title={trips.hero.title} />
+
+  <section class="pt-20 pb-20 md:pt-24 md:pb-28" data-trip-list>
+    <div class="mx-auto flex w-full max-w-page flex-col gap-12 px-margin-mobile md:px-margin-desktop">
+      <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+        <SectionHeading overline={trips.list.overline} title={trips.list.title} />
+        <div aria-label={trips.list.filterLabel} class="hidden flex-wrap gap-2" data-trip-filters role="group">
+          {
+            trips.list.filters.map((filter, index) => (
+              <button
+                aria-pressed={index === 0 ? "true" : "false"}
+                class="min-h-12 rounded-full border border-line bg-card px-5 text-[0.9375rem] font-medium text-ink transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:font-semibold aria-pressed:text-white"
+                data-trip-filter={filter.value}
+                type="button"
+              >
+                {filter.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(360px,100%),1fr))] items-stretch gap-5">
+        {trips.items.map((trip) => <TripCard locale={locale} trip={trip} variant="full" />)}
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 rounded-panel border border-dashed border-line-strong py-5 ps-7 pe-5">
+        <p class="text-[1.0625rem] leading-[1.55]">
+          <strong class="font-semibold">{trips.list.customTitle}</strong>{" "}
+          <span class="text-muted">{trips.list.customLead}</span>
+        </p>
+        <Button href={localizePath(locale, "/book")} icon="arrow-forward" variant="dark">{trips.list.customCta}</Button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="included-h" class="tone-ink py-20 md:py-28">
+    <div class="mx-auto flex w-full max-w-page flex-col gap-12 px-margin-mobile md:px-margin-desktop">
+      <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+        <SectionHeading id="included-h" overline={trips.included.overline} title={trips.included.title} tone="dark" />
+        <p class="max-w-[420px] text-[1.0625rem] leading-[1.6] text-on-ink-soft">{trips.included.lead}</p>
+      </div>
+      <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-6">
+        {
+          trips.included.items.map((item) => (
+            <li class="flex flex-col gap-2.5 border-t border-ink-line pt-5">
+              <span class="font-display text-[1.375rem] leading-7 font-semibold tracking-[-0.02em]">{item.title}</span>
+              <span class="text-[0.9375rem] leading-[1.55] text-on-ink-muted">{item.blurb}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <div class="h-20 md:h-28"></div>
+
+  <CtaBand
+    lead={trips.closing.lead}
+    locale={locale}
+    primaryCta={trips.closing.primaryCta}
+    secondaryCta={trips.closing.secondaryCta}
+    title={trips.closing.title}
+  />
+</Layout>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-trip-list]");
+  const group = root?.querySelector<HTMLElement>("[data-trip-filters]");
+  const buttons = Array.from(root?.querySelectorAll<HTMLButtonElement>("[data-trip-filter]") ?? []);
+  const cards = Array.from(root?.querySelectorAll<HTMLElement>("[data-region]") ?? []);
+
+  if (group && buttons.length) {
+    group.classList.replace("hidden", "flex");
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        const region = button.dataset.tripFilter;
+        for (const other of buttons) other.setAttribute("aria-pressed", String(other === button));
+        for (const card of cards) card.hidden = region !== "all" && card.dataset.region !== region;
+      });
+    }
+  }
+</script>

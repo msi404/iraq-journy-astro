@@ -1,7 +1,7 @@
 ---
 // Latin faces
-import "@fontsource-variable/manrope";
-import "@fontsource-variable/playfair-display";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/inter-tight";
 // Arabic faces — the `arabic-*` entry points register only the Arabic subset, so
 // English pages ship the @font-face rules without ever fetching the files.
 import "@fontsource/tajawal/arabic-400.css";
@@ -14,12 +14,14 @@ import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
 import "../styles/global.css";
 
 import { getImage } from "astro:assets";
+import { PUBLIC_BING_SITE_VERIFICATION, PUBLIC_GOOGLE_SITE_VERIFICATION } from "astro:env/client";
 import type { ImageMetadata } from "astro";
 
+import Analytics from "../components/Analytics.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import WhatsAppCta from "../components/WhatsAppCta.astro";
-import { pageGraph, type PageSchemaInput } from "../data/seo";
+import { pageGraph, serializeJsonLd, type PageSchemaInput } from "../data/seo";
 import { getContent } from "../i18n";
 import { localeMeta, locales, localizePath, unlocalizePath, type Locale } from "../i18n/config";
 
@@ -43,7 +45,10 @@ const { locale, title, seoTitle, description, image, imageAlt, noindex = false, 
 const t = getContent(locale);
 const { dir, ogLocale } = localeMeta[locale];
 
-const pageTitle = `${seoTitle ?? title} | ${t.common.brand}`;
+// One brand mention per title: a headline that already names the brand (the
+// home page leads with it) is used as written; everything else gets the suffix.
+const headline = seoTitle ?? title;
+const pageTitle = headline.includes(t.common.brand) ? headline : `${headline} | ${t.common.brand}`;
 const pageDescription = description ?? t.footer.description;
 
 const origin = Astro.site ?? new URL(Astro.url.origin);
@@ -67,9 +72,8 @@ const jsonLd = noindex
   ? undefined
   : pageGraph({
       locale,
-      site: origin,
       url: canonical,
-      name: title,
+      name: headline,
       description: pageDescription,
       image: ogImage,
       ...schema,
@@ -82,8 +86,9 @@ const jsonLd = noindex
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+    <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
     <meta content={Astro.generator} name="generator" />
-    <meta content="#001e40" name="theme-color" />
+    <meta content="#0c0d0f" name="theme-color" />
 
     <title>{pageTitle}</title>
     <meta content={pageDescription} name="description" />
@@ -99,7 +104,10 @@ const jsonLd = noindex
         </>
       )
     }
-    <link href="/sitemap-index.xml" rel="sitemap" type="application/xml" />
+    <link href="/sitemap.xml" rel="sitemap" type="application/xml" />
+    {PUBLIC_GOOGLE_SITE_VERIFICATION && <meta content={PUBLIC_GOOGLE_SITE_VERIFICATION} name="google-site-verification" />}
+    {PUBLIC_BING_SITE_VERIFICATION && <meta content={PUBLIC_BING_SITE_VERIFICATION} name="msvalidate.01" />}
+    <Analytics />
 
     <meta content="website" property="og:type" />
     <meta content={pageTitle} property="og:title" />
@@ -122,7 +130,7 @@ const jsonLd = noindex
     <meta content={ogImage} name="twitter:image" />
     <meta content={ogImageAlt} name="twitter:image:alt" />
 
-    {jsonLd && <script is:inline set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} type="application/ld+json" />}
+    {jsonLd && <script is:inline set:html={serializeJsonLd(jsonLd)} type="application/ld+json" />}
   </head>
 
   <body>

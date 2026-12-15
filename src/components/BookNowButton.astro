@@ -14,8 +14,8 @@ import { localizePath, type Locale } from "../i18n/config";
 
 interface Props {
   locale: Locale;
-  variant?: "primary" | "gold" | "outline" | "ghost" | "light";
-  size?: "md" | "lg";
+  variant?: "primary" | "gold" | "dark" | "outline" | "ghost" | "light";
+  size?: "sm" | "md" | "lg" | "xl";
   icon?: IconName;
   fullWidth?: boolean;
   class?: string;
@@ -23,7 +23,7 @@ interface Props {
 
 const {
   locale,
-  variant = "gold",
+  variant = "primary",
   size = "md",
   icon,
   fullWidth = false,

@@ -1,0 +1,175 @@
+---
+/**
+ * `/reviews` — every testimonial, verbatim, and every photograph from our
+ * trips. Quotes render in the reviewer's own words and language in both
+ * locales (see `data/testimonials.ts`); only the framing is translated.
+ *
+ * The photo wall shows eight, then reveals the rest on request. Without
+ * JavaScript all of them simply show.
+ */
+import { Image } from "astro:assets";
+
+import CtaBand from "../CtaBand.astro";
+import Icon from "../Icon.astro";
+import PageHero from "../PageHero.astro";
+import SectionHeading from "../SectionHeading.astro";
+import Layout from "../../layouts/Layout.astro";
+
+import { galleryImages, galleryOrder } from "../../data/gallery";
+import { tripadvisor } from "../../data/business";
+import { featuredReview, testimonials, tripadvisorProfile } from "../../data/testimonials";
+import { getContent } from "../../i18n";
+import type { Locale } from "../../i18n/config";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getContent(locale);
+const page = t.reviews;
+const featured = featuredReview.testimonial!;
+const PREVIEW = 8;
+
+// The featured reviewer's full review closes the grid rather than opening it,
+// so the page doesn't lead with the same words twice.
+const ordered = [...testimonials.filter((item) => item !== featured), featured];
+---
+
+<Layout
+  description={page.meta.description}
+  image={galleryImages.ishtarGateGroup}
+  imageAlt={t.gallery.photos.ishtarGateGroup.alt}
+  locale={locale}
+  schema={{ type: "CollectionPage", breadcrumb: [{ name: page.meta.title, path: "/reviews" }] }}
+  seoTitle={page.meta.seoTitle}
+  title={page.meta.title}
+>
+  <PageHero lead={page.hero.lead} overline={page.hero.overline} title={page.hero.title}>
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-ink-line pt-6">
+      <a class="flex min-h-11 items-center gap-3.5 underline-offset-4 hover:underline" href={tripadvisor.url} rel="noopener noreferrer" target="_blank">
+        <svg aria-hidden="true" class="h-4 w-24 shrink-0" viewBox="0 0 96 16">
+          {[8, 28, 48, 68, 88].map((cx) => <circle cx={cx} cy="8" fill="var(--color-tripadvisor)" r="7.5" />)}
+        </svg>
+        <span class="font-semibold">{t.testimonials.ratingLabel}</span>
+      </a>
+      <span class="hidden flex-1 sm:block"></span>
+      <a
+        class="inline-flex min-h-[52px] items-center gap-2 rounded-full border border-ink-line px-[22px] font-semibold transition-colors hover:border-on-ink-muted hover:bg-white/5"
+        href={tripadvisor.url}
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        {page.hero.writeCta}
+        <Icon class="rtl:-scale-x-100" name="arrow-up-right" size={18} />
+      </a>
+    </div>
+  </PageHero>
+
+  <section aria-label={page.featuredLabel} class="pt-20 pb-16 md:pt-28 md:pb-[72px]">
+    <figure class="mx-auto flex w-full max-w-page flex-col gap-7 px-margin-mobile md:px-margin-desktop">
+      <span class="type-overline text-accent">{page.featuredLabel}</span>
+      <blockquote
+        class="max-w-[1080px] font-display text-[clamp(2rem,4.4vw,3.75rem)] leading-[1.1] font-semibold tracking-[-0.035em]"
+        dir="ltr"
+        lang="en"
+      >
+        “{featuredReview.text}…”
+      </blockquote>
+      <figcaption class="text-[0.9375rem] leading-[1.45] text-muted" dir="ltr">
+        <strong class="font-semibold text-ink">{featured.author}</strong>
+        {featured.origin && ` · ${featured.origin}`}
+        {featured.title && ` · “${featured.title}”`} · {featured.date}
+      </figcaption>
+    </figure>
+  </section>
+
+  <section aria-label={page.allLabel} class="pb-20 md:pb-28">
+    <div class="mx-auto flex w-full max-w-page flex-col gap-12 px-margin-mobile md:px-margin-desktop">
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(360px,100%),1fr))] gap-5">
+        {
+          ordered.map((item) => (
+            <figure class="flex flex-col gap-4 rounded-panel bg-card p-8" dir="ltr" lang="en">
+              {item.title && (
+                <span class="font-display text-[1.375rem] leading-7 font-semibold tracking-[-0.015em]">{item.title}</span>
+              )}
+              <blockquote class="text-base leading-[1.625] text-on-chip">“{item.quote}”</blockquote>
+              <figcaption class="mt-auto border-t border-line pt-4 text-sm leading-5 text-muted">
+                <strong class="font-semibold text-ink">{item.author}</strong>
+                {item.origin && ` · ${item.origin}`} · {item.date}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <p class="text-[0.9375rem] leading-[1.55] text-muted">
+        {page.note}{" "}
+        <a class="font-semibold text-accent underline underline-offset-4 hover:text-accent-strong" href={tripadvisorProfile} rel="noopener noreferrer" target="_blank">
+          {t.testimonials.profileCta}
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="photos-h" class="scroll-mt-20 bg-ink py-20 text-on-ink md:py-28" id="photos">
+    <div class="mx-auto flex w-full max-w-page flex-col gap-12 px-margin-mobile md:px-margin-desktop">
+      <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+        <SectionHeading class="min-w-0 flex-[1_1_560px]" id="photos-h" overline={page.photos.overline} title={page.photos.title} tone="dark" />
+        <p class="max-w-[420px] text-[1.0625rem] leading-[1.6] text-on-ink-soft">{page.photos.lead}</p>
+      </div>
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-4" data-photo-wall>
+        {
+          galleryOrder.map((key, index) => (
+            <figure class="relative aspect-3/4 overflow-hidden rounded-[24px]" data-extra={index >= PREVIEW ? "" : undefined}>
+              <Image
+                alt={t.gallery.photos[key].alt}
+                class="absolute inset-0 h-full w-full object-cover"
+                sizes="(min-width: 1280px) 300px, (min-width: 640px) 45vw, 100vw"
+                src={galleryImages[key]}
+                widths={[400, 600, 800]}
+              />
+              <figcaption class="absolute start-3 bottom-3 rounded-full bg-ink/75 px-3 py-1.5 text-[0.8125rem] leading-[1.4] font-medium text-white backdrop-blur-sm">
+                {t.gallery.photos[key].caption}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <button
+        class="hidden min-h-12 items-center gap-2 self-start rounded-full bg-white px-6 font-semibold text-ink transition-colors hover:bg-chip"
+        data-photo-more
+        type="button"
+      >
+        {page.photos.showAll.replace("{n}", String(galleryOrder.length))}
+        <Icon name="plus" size={18} />
+      </button>
+    </div>
+  </section>
+
+  <div class="h-20 md:h-28"></div>
+  <CtaBand
+    lead={page.closing.lead}
+    locale={locale}
+    primaryCta={page.closing.primaryCta}
+    secondaryCta={page.closing.secondaryCta}
+    title={page.closing.title}
+  />
+</Layout>
+
+<script>
+  // Fold the photo wall to its first eight, unless the visitor arrived for the
+  // photos (`#photos`), and let one button bring the rest back.
+  const wall = document.querySelector<HTMLElement>("[data-photo-wall]");
+  const more = document.querySelector<HTMLButtonElement>("[data-photo-more]");
+  const extras = wall ? Array.from(wall.querySelectorAll<HTMLElement>("[data-extra]")) : [];
+
+  if (more && extras.length && location.hash !== "#photos") {
+    for (const item of extras) item.hidden = true;
+    more.classList.replace("hidden", "inline-flex");
+    more.addEventListener("click", () => {
+      for (const item of extras) item.hidden = false;
+      more.remove();
+      extras[0]?.querySelector("img")?.scrollIntoView({ block: "nearest" });
+    });
+  }
+</script>

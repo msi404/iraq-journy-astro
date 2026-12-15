@@ -1,8 +1,8 @@
 ---
 /**
- * Gold overline + Playfair headline, the pattern that opens every section in
- * the design. Centralised so the overline colour, tracking and spacing match
- * everywhere.
+ * Accent eyebrow + Inter Tight headline, the pattern that opens every section.
+ * Centralised so the eyebrow colour and spacing match everywhere. `dark` is for
+ * ink sections.
  */
 interface Props {
   overline?: string;
@@ -11,6 +11,7 @@ interface Props {
   align?: "start" | "center";
   tone?: "light" | "dark";
   as?: "h1" | "h2" | "h3";
+  id?: string;
   class?: string;
 }
 
@@ -21,21 +22,17 @@ const {
   align = "start",
   tone = "light",
   as: Tag = "h2",
+  id,
   class: className = "",
 }: Props = Astro.props;
 
-const titleTone = tone === "dark" ? "text-white" : "text-primary";
-const leadTone = tone === "dark" ? "text-white/75" : "text-on-surface-variant";
+const overlineTone = tone === "dark" ? "text-accent-on-ink" : "text-accent";
+const titleTone = tone === "dark" ? "text-on-ink" : "text-ink";
+const leadTone = tone === "dark" ? "text-on-ink-soft" : "text-muted";
 ---
 
-<div
-  class:list={[
-    align === "center" && "mx-auto max-w-2xl text-center",
-    "max-w-2xl",
-    className,
-  ]}
->
-  {overline && <span class="type-overline mb-3 block text-ancient-gold">{overline}</span>}
-  <Tag class:list={["type-headline-lg", titleTone]}>{title}</Tag>
-  {lead && <p class:list={["type-body-md mt-5", leadTone]}>{lead}</p>}
+<div class:list={["flex max-w-3xl flex-col gap-4", align === "center" && "mx-auto items-center text-center", className]}>
+  {overline && <span class:list={["type-overline", overlineTone]}>{overline}</span>}
+  <Tag class:list={["type-headline-lg", titleTone]} id={id}>{title}</Tag>
+  {lead && <p class:list={["type-body-md max-w-xl", leadTone]}>{lead}</p>}
 </div>

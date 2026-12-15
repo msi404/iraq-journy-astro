@@ -12,6 +12,7 @@ import basraWaterway from "../assets/images/photos/marshes-mashoof-boat.jpg";
 import conservation from "../assets/images/photos/cuneiform-tablet-in-hand.jpg";
 import destinationsHero from "../assets/images/photos/erbil-citadel-hero.jpg";
 import erbilCitadel from "../assets/images/photos/erbil-citadel-hero.jpg";
+import guidePortrait from "../assets/images/Guide-Profile-Picture.jpeg";
 import erbilPortrait from "../assets/images/photos/hawler-castle-aerial.jpg";
 import hatraIwans from "../assets/images/photos/hatra-temple-facade.jpg";
 import hatraRuins from "../assets/images/photos/hatra-temple-maren.jpg";
@@ -60,6 +61,7 @@ export const images = {
   destinationsHero,
   erbilCitadel,
   erbilPortrait,
+  guidePortrait,
   hatraIwans,
   hatraRuins,
   heritageHero,

@@ -1,6 +1,7 @@
 import type { IconName } from "../components/icon-names";
 import type { GalleryKey } from "../data/gallery";
 import type { ImageKey } from "../data/images";
+import type { PictureKey } from "../data/pictures";
 
 /**
  * The full string contract for one locale. Both `en.ts` and `ar.ts` are declared
@@ -29,6 +30,7 @@ export interface Meta {
    * The search-result headline (`<title>`, og:title), before the " | brand"
    * suffix. Written around what people actually search for; keep the whole
    * thing, suffix included, near 60 characters so Google does not truncate it.
+   * A title that already names the brand is used as written, with no suffix.
    */
   seoTitle: string;
   /** Meta description: the search-result snippet, ~140–160 characters. */
@@ -168,6 +170,65 @@ export interface PlanSection {
   body: string[];
 }
 
+/**
+ * One sample itinerary. Trips are planned one-to-one on WhatsApp; these are
+ * starting points, not packages.
+ *
+ * `duration` and `priceFrom` are optional on purpose: the redesign drew them as
+ * [DAYS] and [PRICE] placeholders, and until the business confirms real figures
+ * the card simply leaves them out rather than shipping a bracket or a guess.
+ */
+export interface Trip {
+  id: string;
+  /** Locale-neutral filter key. */
+  region: "central" | "kurdistan" | "south" | "across";
+  regionLabel: string;
+  /** Extra chip, e.g. "Good first trip". */
+  tag?: string;
+  /** e.g. "5 days", "Day trip". */
+  duration?: string;
+  title: string;
+  /** "Baghdad → Babylon → Samarra" — the stops in order. */
+  route: string;
+  highlights: string[];
+  /** Starting price per person, already formatted. */
+  priceFrom?: string;
+  image: PictureKey;
+  alt: string;
+}
+
+/** Copy for the cobalt closing band every redesigned page ends on. */
+export interface CtaBandCopy {
+  title: string;
+  /** The WhatsApp button. */
+  primaryCta: string;
+  /** The link to the trip form. */
+  secondaryCta: string;
+}
+
+/** The guide's introduction, shared by the home page and `/guide`. */
+export interface GuideIntro {
+  overline: string;
+  title: string;
+  /**
+   * A few sentences in the guide's own voice. Optional until he writes them —
+   * the redesign left a placeholder here, and an invented biography is worse
+   * than none.
+   */
+  body?: string;
+  facts: { label: string; value: string }[];
+  primaryCta: string;
+  alt: string;
+}
+
+/** A question with a short, real answer and a link to the long version. */
+export interface QuickAnswer {
+  question: string;
+  answer: string;
+  /** Locale-neutral path of the page that answers it in full. */
+  path?: string;
+}
+
 export interface HeritageSite {
   name: string;
   /** Set where a `/destinations/{slug}` page exists; the tile becomes a link. */
@@ -190,6 +251,8 @@ export interface SiteContent {
     homeLabel: string;
     /** Landmark label distinguishing the main nav from the footer navs. */
     primaryNavLabel: string;
+    /** Label under the scroll indicator on photo heroes. */
+    scrollLabel: string;
     /** e.g. "اقرأ هذه الصفحة بالإنجليزية" — announced to screen readers. */
     switchLanguage: string;
     /**
@@ -270,6 +333,10 @@ export interface SiteContent {
       month: SelectGroup;
       nights: SelectGroup;
       party: SelectGroup;
+      /** Multi-select chips; each picked label joins the message. */
+      interests: SelectGroup;
+      /** Small hint after the interests legend, e.g. "Pick any". */
+      interestsHint: string;
       notesLabel: string;
       notesPlaceholder: string;
       submit: string;
@@ -280,105 +347,162 @@ export interface SiteContent {
     };
     steps: { title: string; items: { title: string; blurb: string }[] };
     aside: { title: string; blurb: string; alt: string };
+    /** The live preview of the WhatsApp message beside the form. */
+    preview: { label: string; hint: string; desk: string; send: string };
+    faq: { overline: string; title: string; items: QuickAnswer[] };
   };
 
   footer: {
     description: string;
     columns: { heading: string; links: NavLink[] }[];
-    newsletter: {
-      heading: string;
-      blurb: string;
-      emailLabel: string;
-      placeholder: string;
-      submit: string;
-      /** Prefix of the WhatsApp message that carries the subscription. */
-      message: string;
-    };
-    social: { label: string; href: string; icon: "facebook" | "instagram" | "twitter" }[];
+    /** Heading of the contact column; the WhatsApp number heads its links. */
+    contactHeading: string;
+    /** e.g. "WhatsApp {number}" — `{number}` is replaced with the display number. */
+    whatsappLabel: string;
+    /** Link text for the site's Tripadvisor listing (Ibrahim's). */
+    tripadvisorLabel: string;
+    privacyLabel: string;
     owner: string;
     rights: string;
     /** Attribution for third-party imagery. Contains anchor markup, so it is rendered with set:html. */
     imageCredit: string;
   };
 
+  /**
+   * The home page, rebuilt around one idea: a real local guide, proven by real
+   * travellers. Order follows the redesign canvas — hero and proof, sample
+   * trips, trip photos, the guide, destinations, how it works, reviews, quick
+   * answers, closing call to action.
+   */
   home: {
     meta: Meta;
     hero: {
-      overline: string;
+      /** Supporting line above the headline ("Discover the Cradle of Civilization"). */
+      tagline: string;
+      /** The headline in two parts; the second is set in a quieter grey. */
       title: string;
+      titleMuted: string;
       lead: string;
       primaryCta: string;
       secondaryCta: string;
-      scrollLabel: string;
       alt: string;
+      /** Place label pinned to the hero photo. */
+      caption: string;
+      /** The proof row under the photo. Only figures the business can stand behind. */
+      /** `source: "tripadvisor"` links the figure to Ibrahim's listing, where it comes from. */
+      stats: { value: string; label: string; source?: "tripadvisor" }[];
     };
-    search: {
-      region: SelectGroup;
-      interest: SelectGroup;
-      climate: SelectGroup;
-      submit: string;
-    };
-    /**
-     * The home trio is authored separately from the /destinations gallery: the
-     * design gives them different photography and shorter, punchier copy.
-     */
-    featured: { overline: string; title: string; viewAll: string; cards: Destination[] };
-    experiences: {
-      overline: string;
-      title: string;
-      lead: { category: string; title: string; blurb: string; cta: string; alt: string };
-      cuisine: { category: string; title: string; alt: string };
-      adventure: { category: string; title: string; alt: string };
-    };
-    unesco: {
-      overline: string;
-      title: string;
-      body: string;
-      cards: { title: string; blurb: string }[];
-      cta: string;
-      quote: string;
-      quoteSource: string;
-      alt: string;
-    };
-    stats: { value: string; label: string }[];
-    plan: {
+    trips: {
       overline: string;
       title: string;
       lead: string;
-      /** `id` is the anchor the footer used to point at; `path` is the page it opens now. */
-      cards: { id: string; path: string; icon: IconName; title: string; blurb: string }[];
+      /** Ids from `trips.items`, in display order; the first is the large card. */
+      featured: string[];
+      customTitle: string;
+      customLead: string;
+      allCta: string;
+      customCta: string;
     };
+    photos: { overline: string; title: string; allCta: string };
+    guide: GuideIntro & { secondaryCta: string };
+    destinations: {
+      overline: string;
+      title: string;
+      lead: string;
+      items: { slug: string; name: string; region: string; blurb: string; image: PictureKey; alt: string }[];
+      cta: string;
+      ctaNote: string;
+    };
+    how: {
+      overline: string;
+      title: string;
+      primaryCta: string;
+      secondaryCta: string;
+    };
+    reviews: {
+      /** Under the big 5.0 — no review count until the business confirms one. */
+      ratingNote: string;
+      cta: string;
+    };
+    before: {
+      overline: string;
+      title: string;
+      lead: string;
+      leadLink: string;
+      cta: string;
+      items: QuickAnswer[];
+    };
+    closing: CtaBandCopy & { note: string };
+  };
+
+  /** `/trips` — the sample itineraries. */
+  /** `/guide` — the page about Ibrahim. Bio copy waits on Ibrahim himself. */
+  guide: {
+    meta: Meta;
+    hero: { overline: string; title: string; lead: string };
+    glance: {
+      overline: string;
+      title: string;
+      facts: { label: string; value: string }[];
+      cta: string;
+    };
+    reviews: { overline: string; title: string; cta: string };
+    work: { overline: string; title: string; photos: GalleryKey[]; cta: string };
+    closing: CtaBandCopy & { lead: string };
+  };
+
+  /** `/reviews` — every testimonial and every trip photograph. */
+  reviews: {
+    meta: Meta;
+    hero: { overline: string; title: string; lead: string; writeCta: string };
+    featuredLabel: string;
+    allLabel: string;
+    note: string;
+    /** `showAll` takes `{n}`, the photo count. */
+    photos: { overline: string; title: string; lead: string; showAll: string };
+    closing: CtaBandCopy & { lead: string };
+  };
+
+  trips: {
+    meta: Meta;
+    hero: { overline: string; title: string; lead: string };
+    list: {
+      overline: string;
+      title: string;
+      /** Names the filter group for screen readers. */
+      filterLabel: string;
+      filters: { value: "all" | Trip["region"]; label: string }[];
+      /** "From {price} per person". */
+      priceLabel: string;
+      askCta: string;
+      /** Prefills the WhatsApp message; `{trip}` is replaced with the title. */
+      askMessage: string;
+      customTitle: string;
+      customLead: string;
+      customCta: string;
+    };
+    items: Trip[];
+    included: {
+      overline: string;
+      title: string;
+      lead: string;
+      items: { title: string; blurb: string }[];
+    };
+    closing: CtaBandCopy & { lead: string };
   };
 
   destinations: {
     meta: Meta;
+    /** `alt` describes the link-preview image; the hero itself is an ink band. */
     hero: { overline: string; title: string; lead: string; alt: string };
-    filters: {
-      label: string;
-      region: SelectGroup;
-      interest: SelectGroup;
-      climate: SelectGroup;
-      /**
-       * Result-count phrasings. Arabic needs singular, dual and two plural forms;
-       * these are handed to the browser as JSON and picked by `pluralRule`.
-       */
-      count: {
-        zero: string;
-        one: string;
-        two: string;
-        few: string;
-        many: string;
-      };
-    };
-    emptyState: string;
+    /** Names the hero's jump links for screen readers. */
+    jumpLabel: string;
+    /** Section order and copy; cards are the `list` entries with that `regionKey`. */
+    regions: { key: string; title: string; lead: string }[];
     list: Destination[];
-    insights: {
-      overline: string;
-      title: string;
-      lead: string;
-      items: { icon: IconName; title: string; blurb: string }[];
-    };
-    tours: { overline: string; title: string; blurb: string; cta: string; alt: string };
+    /** The six World Heritage sites, listed from `heritage.sites`. */
+    unesco: { overline: string; title: string; lead: string; chip: string };
+    closing: CtaBandCopy & { lead: string };
   };
 
   /** `/destinations/{slug}` — the page behind a destination card. */
@@ -395,7 +519,37 @@ export interface SiteContent {
       primaryCta: NavLink;
       secondaryCta: NavLink;
     };
+    /** Links under every destination: neighbours in the region, then planning. */
+    related: {
+      title: string;
+      destinationsLabel: string;
+      planLabel: string;
+      plan: NavLink[];
+    };
     entries: DestinationDetail[];
+  };
+
+  /**
+   * `/about-us` — the company itself (`/about` is about the country). Every
+   * statement here is one the site already makes elsewhere; nothing about
+   * founding, licences or team size until the business supplies it.
+   */
+  aboutUs: {
+    meta: Meta;
+    hero: { overline: string; title: string; lead: string };
+    services: { overline: string; title: string; lead: string; items: { title: string; blurb: string }[] };
+    regions: { overline: string; title: string; lead: string; cta: string };
+    guide: { overline: string; title: string; body: string; cta: string };
+    booking: { overline: string; title: string; cta: string };
+    facts: {
+      overline: string;
+      title: string;
+      items: { label: string; value: string }[];
+      tripadvisorGuide: string;
+      photosNote: string;
+      photosCta: string;
+    };
+    closing: CtaBandCopy & { lead: string };
   };
 
   /**
@@ -427,9 +581,17 @@ export interface SiteContent {
   contact: {
     meta: Meta;
     hero: { overline: string; title: string; lead: string };
+    /** The two channel cards under the hero. */
+    quick: {
+      whatsapp: { label: string; chip: string; note: string };
+      call: { label: string; note: string };
+    };
     form: {
       title: string;
       lead: string;
+      /** Follows the lead as a link to the trip form. */
+      leadLink: string;
+      privacyLink: string;
       nameLabel: string;
       emailLabel: string;
       topicLabel: string;
@@ -453,10 +615,15 @@ export interface SiteContent {
         blurb: string;
       }[];
     };
+    /** The ink card that sends trip planners to /book. */
+    planning: { overline: string; title: string; cta: string };
     office: {
       title: string;
       items: { icon: IconName; label: string; value: string }[];
+      /** The Tigris photo on the "based in" card. */
+      alt: string;
     };
+    closing: CtaBandCopy;
   };
 
   /**
@@ -503,6 +670,34 @@ export interface SiteContent {
 
   /** `/plan/*` — the four planning pages behind "Plan your trip". */
   plan: {
+    /**
+     * `/plan` — "Before you go": short, real answers to the four questions
+     * everyone asks, each section linking to its full article below `/plan/`.
+     */
+    hub: {
+      meta: Meta;
+      hero: { overline: string; title: string; lead: string };
+      /** Heading of the in-page table of contents. */
+      tocLabel: string;
+      askCta: string;
+      /** Link from a short answer to its full article. */
+      readMore: string;
+      sections: {
+        id: string;
+        title: string;
+        intro: string;
+        /** Locale-neutral path of the full article. */
+        path: string;
+        items: QuickAnswer[];
+        /** Season cards; the "When to visit" section only. */
+        seasons?: { months: string; name: string; blurb: string }[];
+        /** Show the solo-traveller review beside the safety answers. */
+        quote?: boolean;
+        callout: { title: string; lead: string; cta: string; target: "whatsapp" | "book" };
+      }[];
+      quoteSource: string;
+      closing: CtaBandCopy & { lead: string };
+    };
     /** The shared rail. `path` is locale-neutral and matched against the URL. */
     nav: {
       heading: string;

@@ -1,13 +1,8 @@
 ---
 /**
- * The single site header.
- *
- * Reconciles three header variants from the design: logo-plus-text vs text
- * only, `max-w-[1440px] px-6 md:px-16` vs `max-w-container-max
- * px-margin-desktop`, `lg:flex gap-8` vs `md:flex space-x-12`, and three
- * different CTA sizes. It also adds the mobile drawer that the desktop screens
- * never had — they simply hid the nav below the breakpoint, leaving no way to
- * navigate on a phone.
+ * The single site header: an ink bar that runs straight into the ink hero every
+ * page opens with. Logo, the pill nav, the language switch and the "Plan your
+ * trip" button; below `xl` the nav moves into a drawer.
  */
 import BookNowButton from "./BookNowButton.astro";
 import Icon from "./Icon.astro";
@@ -26,28 +21,29 @@ const t = getContent(locale);
 const path = unlocalizePath(Astro.url.pathname).replace(/\/+$/, "") || "/";
 
 /**
- * A link is current only when it points at this page as a whole. Anchor links
- * ("/#experiences") are sections of the home page, not destinations in their
- * own right — marking them current lit up two nav items at once on `/`.
+ * Current when the link points at this page or a page below it, so the planning
+ * articles under /plan light up "Before you go". Anchor links are sections of a
+ * page, not destinations in their own right, and never count.
  */
 const isCurrent = (target: string) => {
   if (target.includes("#")) return false;
-  return (target.replace(/\/+$/, "") || "/") === path;
+  const base = target.replace(/\/+$/, "") || "/";
+  return base === path || (base !== "/" && path.startsWith(`${base}/`));
 };
 ---
 
-<header
-  class="fixed top-0 z-50 w-full border-b border-outline-variant/20 bg-surface/80 shadow-sm backdrop-blur-xl transition-shadow duration-300"
-  data-site-header
->
+<header class="fixed top-0 z-50 w-full bg-ink/95 text-on-ink backdrop-blur-md" data-site-header>
   <div
-    class="mx-auto flex w-full max-w-page items-center justify-between gap-4 px-margin-mobile py-4 md:px-margin-desktop"
+    class="mx-auto flex w-full max-w-page items-center justify-between gap-4 px-margin-mobile py-4 md:px-margin-desktop xl:py-5"
   >
-    <a aria-label={t.common.homeLabel} class="shrink-0" href={localizePath(locale, "/")}>
+    <a aria-label={t.common.homeLabel} class="shrink-0 text-on-ink" href={localizePath(locale, "/")}>
       <Logo locale={locale} />
     </a>
 
-    <nav aria-label={t.common.primaryNavLabel} class="hidden items-center gap-8 lg:flex">
+    <nav
+      aria-label={t.common.primaryNavLabel}
+      class="hidden items-center gap-1 rounded-full border border-ink-line p-1 xl:flex"
+    >
       {
         t.nav.map((link) => {
           const current = isCurrent(link.path);
@@ -55,10 +51,8 @@ const isCurrent = (target: string) => {
             <a
               aria-current={current ? "page" : undefined}
               class:list={[
-                "type-label-lg border-b-2 pb-1 whitespace-nowrap transition-colors",
-                current
-                  ? "border-ancient-gold text-ancient-gold"
-                  : "border-transparent text-on-surface hover:text-ancient-gold",
+                "rounded-full px-4 py-3 text-[0.9375rem] leading-5 font-medium whitespace-nowrap transition-colors",
+                current ? "bg-white/10 text-white" : "text-on-ink hover:bg-white/5",
               ]}
               href={localizePath(locale, link.path)}
             >
@@ -69,26 +63,20 @@ const isCurrent = (target: string) => {
       }
     </nav>
 
-    <div class="flex items-center gap-2 sm:gap-3">
-      <!-- Kept at every width: switching language is a top-level need on a
-           national portal, not something to bury in a drawer. -->
-      <LanguageSwitcher locale={locale} />
+    <div class="flex items-center gap-2">
+      <!-- Kept at every width: switching language is a top-level need, not
+           something to bury in a drawer. -->
+      <LanguageSwitcher locale={locale} tone="ink" />
 
-      <!-- Wrapped rather than given `hidden` directly: Button's base class sets
-           `inline-flex`, and the two display utilities would fight.
-
-           This slot used to hold "Start Exploring" → /destinations, which the
-           first nav item already covers. Booking is the one action the site
-           cannot reach by navigation, so it takes the header instead. -->
       <span class="hidden sm:block">
-        <BookNowButton locale={locale} variant="primary" />
+        <BookNowButton locale={locale} size="sm" variant="light" />
       </span>
 
       <button
         aria-controls="mobile-nav"
         aria-expanded="false"
         aria-label={t.common.openMenu}
-        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-control border border-outline-variant text-primary transition-colors hover:border-ancient-gold hover:text-ancient-gold lg:hidden"
+        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink-line text-on-ink transition-colors hover:border-on-ink-muted xl:hidden"
         data-menu-toggle
         data-label-close={t.common.closeMenu}
         data-label-open={t.common.openMenu}
@@ -101,19 +89,15 @@ const isCurrent = (target: string) => {
   </div>
 
   <!-- Mobile drawer -->
-  <div
-    class="hidden border-t border-outline-variant/30 bg-surface/95 backdrop-blur-xl lg:hidden"
-    data-menu-panel
-    id="mobile-nav"
-  >
-    <nav aria-label={t.common.primaryNavLabel} class="flex flex-col px-margin-mobile py-4">
+  <div class="hidden border-t border-ink-line bg-ink xl:hidden" data-menu-panel id="mobile-nav">
+    <nav aria-label={t.common.primaryNavLabel} class="flex flex-col px-margin-mobile py-3 md:px-margin-desktop">
       {
         t.nav.map((link) => (
           <a
             aria-current={isCurrent(link.path) ? "page" : undefined}
             class:list={[
-              "type-label-lg border-b border-outline-variant/30 py-4 transition-colors last:border-0",
-              isCurrent(link.path) ? "text-ancient-gold" : "text-on-surface hover:text-ancient-gold",
+              "border-b border-ink-line py-4 text-lg font-medium transition-colors last:border-0",
+              isCurrent(link.path) ? "text-accent-on-ink" : "text-on-ink hover:text-accent-on-ink",
             ]}
             href={localizePath(locale, link.path)}
           >
@@ -121,15 +105,14 @@ const isCurrent = (target: string) => {
           </a>
         ))
       }
-      <span class="mt-4 block sm:hidden">
-        <BookNowButton fullWidth locale={locale} variant="primary" />
+      <span class="mt-4 mb-2 block sm:hidden">
+        <BookNowButton fullWidth locale={locale} variant="light" />
       </span>
     </nav>
   </div>
 </header>
 
 <script>
-  const header = document.querySelector<HTMLElement>("[data-site-header]");
   const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
   const panel = document.querySelector<HTMLElement>("[data-menu-panel]");
   const iconOpen = document.querySelector<SVGElement>("[data-menu-icon-open]");
@@ -145,9 +128,4 @@ const isCurrent = (target: string) => {
     iconOpen?.classList.toggle("hidden", !open);
     iconClose?.classList.toggle("hidden", open);
   });
-
-  // Deepen the header shadow once the page has scrolled past the hero lip.
-  const onScroll = () => header?.classList.toggle("shadow-lg", window.scrollY > 50);
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
 </script>

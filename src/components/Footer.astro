@@ -1,20 +1,13 @@
 ---
 /**
- * The single site footer.
- *
- * Replaces four divergent footers from the design:
- *   home / prototype — Explore + Information, image social icons, language row
- *   destinations     — Plan + Resources + Connect, newsletter, icon-font social
- *   heritage         — Heritage sites + Resources + Connect, different copy
- *   home (mobile)    — Quick Links + Newsletter, Terms/Press Kit links
- *
- * The union of those lives in the per-locale content: three link columns, the
- * newsletter from the destinations screen, and the language row from home.
+ * The single site footer: brand, two link columns from content, and a contact
+ * column led by the WhatsApp number. The newsletter and social row are gone —
+ * there was no mailing list behind the one and no profiles behind the other.
  */
-import Icon from "./Icon.astro";
-import { whatsapp, whatsappLink } from "../data/contact";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import Logo from "./Logo.astro";
+import { tripadvisor } from "../data/business";
+import { whatsapp, whatsappLink } from "../data/contact";
 import { getContent } from "../i18n";
 import { localizePath, type Locale } from "../i18n/config";
 
@@ -25,121 +18,59 @@ interface Props {
 const { locale } = Astro.props;
 const t = getContent(locale);
 const year = new Date().getFullYear();
+
+const link = "inline-block py-1.5 text-[0.9375rem] leading-[1.45] text-on-ink transition-colors hover:text-accent-on-ink";
 ---
 
-<footer class="border-t border-ancient-gold/30 bg-surface-container-highest" id="contact">
-  <div class="mx-auto w-full max-w-page px-margin-mobile pt-20 pb-10 md:px-margin-desktop">
-    <div class="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-gutter">
-      <!-- Brand -->
-      <div class="md:col-span-5 lg:col-span-4">
+<footer class="tone-ink" id="contact">
+  <div class="mx-auto flex w-full max-w-page flex-col gap-14 px-margin-mobile pt-[72px] pb-10 md:px-margin-desktop">
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(180px,100%),1fr))] gap-10">
+      <div class="flex flex-col gap-3.5">
         <Logo locale={locale} />
-        <p class="type-body-md mt-6 max-w-sm text-on-surface-variant">{t.footer.description}</p>
-
-        <ul class="mt-8 flex gap-4">
-          <li>
-            <a
-              aria-label={t.common.whatsapp.chat.ariaLabel}
-              class="flex h-10 w-10 items-center justify-center rounded-full border border-outline text-on-surface-variant transition-all hover:border-ancient-gold hover:bg-ancient-gold hover:text-primary"
-              href={whatsappLink(t.common.whatsapp.chat.message)}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <Icon name="whatsapp" size={18} />
-            </a>
-          </li>
-          {
-            t.footer.social.map((social) => (
-              <li>
-                <a
-                  aria-label={social.label}
-                  class="flex h-10 w-10 items-center justify-center rounded-full border border-outline text-on-surface-variant transition-all hover:border-ancient-gold hover:bg-ancient-gold hover:text-primary"
-                  href={social.href}
-                >
-                  <Icon name={social.icon} size={18} />
-                </a>
-              </li>
-            ))
-          }
-        </ul>
+        <p class="max-w-[280px] text-[0.9375rem] leading-[1.55] text-on-ink-muted">{t.footer.description}</p>
       </div>
 
-      <!-- Link columns -->
       {
         t.footer.columns.map((column) => (
-          <nav aria-label={column.heading} class="md:col-span-3 lg:col-span-2">
-            <h2 class="type-label-lg mb-6 tracking-[0.16em] text-primary uppercase">
-              {column.heading}
-            </h2>
-            <ul class="space-y-4">
-              {column.links.map((link) => (
-                <li>
-                  <a
-                    class="type-body-md inline-block text-on-surface-variant transition-all hover:translate-x-1 hover:text-ancient-gold rtl:hover:-translate-x-1"
-                    href={localizePath(locale, link.path)}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <nav aria-label={column.heading} class="flex flex-col">
+            <h2 class="mb-2.5 text-[0.8125rem] leading-[1.4] font-normal text-on-ink-muted">{column.heading}</h2>
+            {column.links.map((item) => (
+              <a class={link} href={localizePath(locale, item.path)}>
+                {item.label}
+              </a>
+            ))}
           </nav>
         ))
       }
 
-      <!-- Newsletter -->
-      <div class="md:col-span-3 lg:col-span-2">
-        <h2 class="type-label-lg mb-6 tracking-[0.16em] text-primary uppercase">
-          {t.footer.newsletter.heading}
-        </h2>
-        <p class="type-body-md mb-4 text-on-surface-variant">{t.footer.newsletter.blurb}</p>
-        <form class="flex gap-2" data-newsletter data-wa-digits={whatsapp.digits} data-message={t.footer.newsletter.message}>
-          <label class="sr-only" for="newsletter-email">{t.footer.newsletter.emailLabel}</label>
-          <input
-            autocomplete="email"
-            class="type-body-md w-full min-w-0 rounded-control border border-outline-variant bg-surface-container-lowest px-4 py-2.5 text-on-surface placeholder:text-stone-gray focus:border-tertiary-container focus:outline-none"
-            dir="ltr"
-            id="newsletter-email"
-            name="email"
-            placeholder={t.footer.newsletter.placeholder}
-            required
-            type="email"
-          />
-          <button
-            aria-label={t.footer.newsletter.submit}
-            class="flex shrink-0 items-center justify-center rounded-control bg-primary px-4 text-on-primary transition-colors hover:bg-primary-container"
-            type="submit"
-          >
-            <Icon class="rtl:-scale-x-100" name="send" size={20} />
-          </button>
-        </form>
+      <div class="flex flex-col">
+        <h2 class="mb-2.5 text-[0.8125rem] leading-[1.4] font-normal text-on-ink-muted">{t.footer.contactHeading}</h2>
+        <!-- The company's contact details, the same everywhere they appear
+             (data/business.ts); <address> marks them as the site owner's. -->
+        <address class="flex flex-col not-italic">
+          <a class={link} href={whatsappLink(t.common.whatsapp.chat.message)} rel="noopener noreferrer" target="_blank">
+            {t.footer.whatsappLabel.split("{number}")[0]}<span dir="ltr">{whatsapp.display}</span>
+          </a>
+          <a class={link} href={localizePath(locale, "/book")}>{t.common.whatsapp.book.label}</a>
+          <a class={link} href={localizePath(locale, "/contact")}>{t.nav.find((n) => n.path === "/contact")?.label}</a>
+          <a class={link} href={tripadvisor.url} rel="noopener noreferrer" target="_blank">{t.footer.tripadvisorLabel}</a>
+        </address>
       </div>
     </div>
 
-    <div
-      class="mt-20 flex flex-col items-center justify-between gap-6 border-t border-outline-variant/30 pt-10 md:flex-row"
-    >
-      <p class="type-label-md text-center text-stone-gray md:text-start">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-ink-line pt-6 text-sm leading-5 text-on-ink-muted">
+      <p class="max-w-3xl">
         © {year} {t.footer.owner}. {t.footer.rights}
-        <span class="mt-1 block text-stone-gray/70">
+        <span class="mt-1 block [&_a]:text-on-ink-muted">
           <Fragment set:html={t.footer.imageCredit} />
         </span>
       </p>
-      <LanguageSwitcher locale={locale} tone="muted" />
+      <div class="flex items-center gap-2">
+        <a class="text-on-ink-muted underline underline-offset-4 hover:text-on-ink" href={localizePath(locale, "/privacy")}>
+          {t.footer.privacyLabel}
+        </a>
+        <LanguageSwitcher locale={locale} tone="muted" />
+      </div>
     </div>
   </div>
 </footer>
-
-<script>
-  // The subscription rides a WhatsApp message to the travel desk — there is no
-  // mailing-list backend. Without JS the submit falls back to a no-op reload,
-  // so the handler is the whole feature; the form stays inert otherwise.
-  const newsletter = document.querySelector<HTMLFormElement>("[data-newsletter]");
-
-  newsletter?.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const email = newsletter.querySelector<HTMLInputElement>("input[type=email]")?.value.trim();
-    if (!email) return;
-    const text = encodeURIComponent(`${newsletter.dataset.message} ${email}`);
-    window.open(`https://wa.me/${newsletter.dataset.waDigits}?text=${text}`, "_blank", "noopener");
-  });
-</script>

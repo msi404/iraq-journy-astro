@@ -1,18 +1,48 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Mesopotamian Horizon — design tokens
-   Ported from the Stitch project "Visit Iraq: Cradle Reborn" (design.md).
+   Iraq Journey — design tokens
+   From the 2026-12 redesign canvas ("5 · New home page" onwards): ink and
+   paper grounds, one cobalt accent, Inter Tight display over Inter text, soft
+   28px cards and pill controls. Gold is gone — it failed contrast as text.
    ========================================================================== */
 
 @theme {
-  /* --- Brand accents ---------------------------------------------------- */
-  --color-ancient-gold: #d4af37;
-  --color-palm-green: #38761d;
-  --color-copper-accent: #b87333;
-  --color-date-brown: #4e3629;
-  --color-charcoal: #1a1a1a;
-  --color-stone-gray: #8e8e8e;
+  /* --- Redesign palette (use these in new code) ------------------------- */
+  --color-ink: #0c0d0f;
+  --color-ink-raised: #17191c; /* cards on ink */
+  --color-ink-line: #2a2d32; /* rules and borders on ink */
+  --color-ink-border: #3a3d43; /* outlined buttons on ink */
+  --color-paper: #f6f5f2;
+  --color-card: #ffffff;
+  --color-muted: #5a5f66; /* secondary text on paper, 6:1 */
+  --color-line: #d5d3cd;
+  --color-line-strong: #c9c6be;
+  --color-chip: #f0efeb;
+  --color-on-chip: #3e4247;
+  /* Text on ink, brightest to dimmest. All pass 4.5:1 on #0c0d0f. */
+  --color-on-ink: #f6f5f2;
+  --color-on-ink-soft: #c9ccd1;
+  --color-on-ink-muted: #a3a8af;
+  --color-on-ink-faint: #8e939b;
+
+  --color-accent: #2b4bf2;
+  --color-accent-strong: #1c34b8; /* hover, and accent text on tints */
+  --color-accent-soft: #eef1fe;
+  --color-accent-on-ink: #8ea2ff; /* eyebrows and links on ink */
+  --color-on-accent: #ffffff;
+  --color-on-accent-soft: #e3e8ff;
+
+  /* --- Legacy names, re-pointed so pages without an artboard (heritage,
+     experiences, about, plan, destination detail) pick up the new look. The
+     old gold accent now resolves to cobalt; inside ink sections it lifts to
+     the on-ink tint (see `.tone-ink` below). ----------------------------- */
+  --color-ancient-gold: var(--color-accent);
+  --color-palm-green: #2f6b3a;
+  --color-copper-accent: #9a4a00;
+  --color-date-brown: #3e4247;
+  --color-charcoal: #0c0d0f;
+  --color-stone-gray: #6b7077;
 
   /* WhatsApp's own green. Recognition is the point of the floating chat CTA, so
      this one control keeps the brand colour instead of taking a palette role. */
@@ -22,68 +52,68 @@
   --color-tripadvisor: #00aa6c;
 
   /* --- Core roles ------------------------------------------------------- */
-  --color-primary: #001e40;
+  --color-primary: #0c0d0f;
   --color-on-primary: #ffffff;
-  --color-primary-container: #003366;
-  --color-on-primary-container: #799dd6;
-  --color-primary-fixed: #d5e3ff;
-  --color-primary-fixed-dim: #a7c8ff;
+  --color-primary-container: #23262b;
+  --color-on-primary-container: #a3a8af;
+  --color-primary-fixed: #eef1fe;
+  --color-primary-fixed-dim: #c9d2fd;
 
-  --color-secondary: #745944;
-  --color-secondary-container: #fed9be;
-  --color-secondary-fixed: #ffdcc3;
-  --color-on-secondary-fixed-variant: #5a422e;
+  --color-secondary: #5a5f66;
+  --color-secondary-container: #f0efeb;
+  --color-secondary-fixed: #f0efeb;
+  --color-on-secondary-fixed-variant: #3e4247;
 
-  --color-tertiary: #002323;
-  --color-tertiary-container: #003a3a;
-  --color-on-tertiary-container: #47aaaa;
+  --color-tertiary: #0c0d0f;
+  --color-tertiary-container: #2b4bf2;
+  --color-on-tertiary-container: #8ea2ff;
 
   /* --- Surfaces --------------------------------------------------------- */
-  --color-background: #f9f9f7;
-  --color-surface: #f9f9f7;
-  --color-surface-dim: #dadad8;
+  --color-background: #f6f5f2;
+  --color-surface: #f6f5f2;
+  --color-surface-dim: #dedcd6;
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f4f4f2;
-  --color-surface-container: #eeeeec;
-  --color-surface-container-high: #e8e8e6;
-  --color-surface-container-highest: #e2e3e1;
+  --color-surface-container-low: #efeeea;
+  --color-surface-container: #eae8e3;
+  --color-surface-container-high: #e4e2dc;
+  --color-surface-container-highest: #dedcd6;
 
-  --color-on-surface: #1a1c1b;
-  --color-on-surface-variant: #43474f;
-  --color-outline: #737780;
-  --color-outline-variant: #c3c6d1;
+  --color-on-surface: #0c0d0f;
+  --color-on-surface-variant: #5a5f66;
+  --color-outline: #8a8e95;
+  --color-outline-variant: #d5d3cd;
 
-  --color-error: #ba1a1a;
+  --color-error: #b42318;
 
   /* --- Typography ------------------------------------------------------- */
-  --font-display: "Playfair Display Variable", ui-serif, Georgia, serif;
-  --font-body: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Tight Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter Variable", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
 
   /* Arabic counterparts. Tajawal carries the display voice (geometric, high
-     presence at large sizes) the way Playfair does for Latin; IBM Plex Sans
-     Arabic is the reading face, matching Manrope's neutral geometry. */
+     presence at large sizes) the way Inter Tight does for Latin; IBM Plex Sans
+     Arabic is the reading face, matching Inter's neutral geometry. */
   --font-display-ar: "Tajawal", "Noto Naskh Arabic", ui-sans-serif, sans-serif;
   --font-body-ar: "IBM Plex Sans Arabic", "Noto Naskh Arabic", ui-sans-serif, sans-serif;
 
   /* --- Layout ----------------------------------------------------------- */
   --container-page: 1280px;
 
-  --spacing-gutter: 24px;
-  --spacing-section: 120px;
-  --spacing-margin-desktop: 64px;
-  --spacing-margin-mobile: 20px;
+  --spacing-gutter: 20px;
+  --spacing-section: 112px;
+  --spacing-margin-desktop: 32px;
+  --spacing-margin-mobile: 16px;
 
-  /* Shape language: controls 8px, cards 12px, panels 16px, features 24px.
-     design.md is authoritative here — the Tailwind config Stitch exported
-     alongside it had every radius shifted one step down. */
-  --radius-control: 0.5rem;
-  --radius-card: 0.75rem;
-  --radius-panel: 1rem;
-  --radius-feature: 1.5rem;
+  /* Shape language: inputs 14px, images 20px, cards 28px, closing band 36px.
+     Buttons and chips are full pills (`rounded-full`). */
+  --radius-control: 0.875rem;
+  --radius-card: 1.25rem;
+  --radius-panel: 1.75rem;
+  --radius-feature: 1.75rem;
+  --radius-band: 2.25rem;
 
   /* --- Elevation -------------------------------------------------------- */
-  --shadow-ambient: 0 4px 24px rgb(26 26 26 / 0.06);
-  --shadow-ambient-lg: 0 12px 40px rgb(26 26 26 / 0.12);
+  --shadow-ambient: 0 4px 24px rgb(12 13 15 / 0.06);
+  --shadow-ambient-lg: 0 10px 30px rgb(12 13 15 / 0.28);
 
   /* --- Motion ----------------------------------------------------------- */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
@@ -97,7 +127,7 @@
   html {
     scroll-behavior: smooth;
     /* Keep anchor targets clear of the fixed header. */
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 7rem;
   }
 
   body {
@@ -110,8 +140,8 @@
 
   /* Brand-coloured selection — the default blue reads as another site. */
   ::selection {
-    background-color: var(--color-ancient-gold);
-    color: var(--color-primary);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
   }
 
   /* Keep multi-line headlines from ending on a single hanging word. */
@@ -122,7 +152,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-tertiary-container);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -144,86 +174,97 @@
 /* ==========================================================================
    Type scale
 
-   One class per step, family and metrics bundled together. The Stitch export
-   split these into `font-display-lg` (family) + `text-display-lg` (size),
-   which made it easy to apply one without the other.
+   One class per step, family and metrics bundled together. Display and
+   headline steps are Inter Tight, set tight and heavy-ish (600) the way the
+   redesign canvas draws them; text steps are Inter.
    ========================================================================== */
 
 @layer components {
+  /* The home hero only. */
+  .type-display-xl {
+    font-family: var(--font-display);
+    font-size: clamp(3.25rem, 8vw, 7.25rem);
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+    font-weight: 600;
+  }
+
+  /* Inner-page heroes and the closing call-to-action band. */
   .type-display-lg {
     font-family: var(--font-display);
-    font-size: clamp(2.75rem, 6vw, 4.5rem);
-    line-height: 1.16;
-    letter-spacing: -0.02em;
-    font-weight: 700;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    font-weight: 600;
   }
 
   .type-display-md {
     font-family: var(--font-display);
-    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
-    line-height: 1.14;
-    letter-spacing: -0.01em;
-    font-weight: 700;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-weight: 600;
   }
 
+  /* Section headings. */
   .type-headline-lg {
     font-family: var(--font-display);
-    font-size: clamp(2rem, 3.2vw, 2.5rem);
-    line-height: 1.2;
+    font-size: clamp(2.375rem, 4.6vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
     font-weight: 600;
   }
 
   .type-headline-md {
     font-family: var(--font-display);
-    font-size: clamp(1.5rem, 2.2vw, 1.75rem);
-    line-height: 1.29;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
     font-weight: 600;
   }
 
   .type-headline-sm {
     font-family: var(--font-display);
     font-size: 1.25rem;
-    line-height: 1.4;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
     font-weight: 600;
   }
 
   .type-body-lg {
     font-family: var(--font-body);
-    font-size: 1.125rem;
-    line-height: 1.78;
+    font-size: 1.1875rem;
+    line-height: 1.58;
     font-weight: 400;
   }
 
   .type-body-md {
     font-family: var(--font-body);
     font-size: 1rem;
-    line-height: 1.75;
+    line-height: 1.5625;
     font-weight: 400;
   }
 
   .type-label-lg {
     font-family: var(--font-body);
-    font-size: 0.875rem;
-    line-height: 1.43;
-    letter-spacing: 0.05em;
-    font-weight: 700;
-  }
-
-  .type-label-md {
-    font-family: var(--font-body);
-    font-size: 0.75rem;
+    font-size: 0.9375rem;
     line-height: 1.33;
     font-weight: 600;
   }
 
-  /* Gold eyebrow that sits above nearly every headline in the design. */
+  .type-label-md {
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    line-height: 1.54;
+    font-weight: 600;
+  }
+
+  /* The eyebrow over each section heading: sentence case, accent colour. */
   .type-overline {
     font-family: var(--font-body);
     font-size: 0.875rem;
     line-height: 1.43;
-    letter-spacing: 0.16em;
-    font-weight: 700;
-    text-transform: uppercase;
+    font-weight: 600;
   }
 }
 
@@ -243,7 +284,7 @@
    - Line-height increases across the board. Arabic descenders (ج ح خ ع غ ي) and
      the low-hanging tails of final forms collide at Latin leading.
    - Display sizes come down slightly; Tajawal's glyphs read larger than
-     Playfair's at the same font-size.
+     Inter Tight's at the same font-size.
    ========================================================================== */
 
 @layer components {
@@ -251,6 +292,7 @@
     font-family: var(--font-body-ar);
   }
 
+  [lang="ar"] .type-display-xl,
   [lang="ar"] .type-display-lg,
   [lang="ar"] .type-display-md,
   [lang="ar"] .type-headline-lg,
@@ -270,8 +312,14 @@
     letter-spacing: normal;
   }
 
+  [lang="ar"] .type-display-xl {
+    font-size: clamp(2.75rem, 6.6vw, 5.75rem);
+    line-height: 1.25;
+    font-weight: 800;
+  }
+
   [lang="ar"] .type-display-lg {
-    font-size: clamp(2.5rem, 5.4vw, 4.25rem);
+    font-size: clamp(2.5rem, 5.6vw, 5rem);
     line-height: 1.35;
     font-weight: 800;
   }
@@ -283,7 +331,7 @@
   }
 
   [lang="ar"] .type-headline-lg {
-    font-size: clamp(1.875rem, 3vw, 2.375rem);
+    font-size: clamp(2rem, 3.8vw, 3.25rem);
     line-height: 1.45;
     font-weight: 700;
   }
@@ -320,7 +368,7 @@
     line-height: 1.6;
   }
 
-  /* The gold eyebrow: no uppercase, no tracking, slightly heavier so it still
+  /* The eyebrow: no uppercase, no tracking, slightly heavier so it still
      separates from the headline it introduces. */
   [lang="ar"] .type-overline {
     font-size: 0.9375rem;
@@ -358,30 +406,30 @@
   .hero-scrim {
     background: linear-gradient(
       to bottom,
-      rgb(0 30 64 / 0.55) 0%,
-      rgb(0 30 64 / 0.25) 45%,
-      rgb(0 30 64 / 0.65) 100%
+      rgb(12 13 15 / 0.55) 0%,
+      rgb(12 13 15 / 0.25) 45%,
+      rgb(12 13 15 / 0.65) 100%
     );
   }
 
   /* The detail hero anchors its copy to the floor of the frame, where the
      standard scrim is at its weakest. This one is weighted to the bottom so the
-     gold overline holds up over a sunlit image. */
+     eyebrow holds up over a sunlit image. */
   .hero-scrim-detail {
     background: linear-gradient(
       to bottom,
-      rgb(0 30 64 / 0.5) 0%,
-      rgb(0 30 64 / 0.2) 30%,
-      rgb(0 30 64 / 0.6) 65%,
-      rgb(0 30 64 / 0.85) 100%
+      rgb(12 13 15 / 0.5) 0%,
+      rgb(12 13 15 / 0.2) 30%,
+      rgb(12 13 15 / 0.6) 65%,
+      rgb(12 13 15 / 0.85) 100%
     );
   }
 
   .card-scrim {
     background: linear-gradient(
       to top,
-      rgb(0 30 64 / 0.92) 0%,
-      rgb(0 30 64 / 0.35) 45%,
+      rgb(12 13 15 / 0.92) 0%,
+      rgb(12 13 15 / 0.35) 45%,
       transparent 75%
     );
   }
@@ -392,6 +440,34 @@
   .bidi-ltr {
     direction: ltr;
     unicode-bidi: isolate;
+  }
+
+  /* Ink sections. The legacy gold token (now cobalt) is too dark to read on
+     ink, so inside one it resolves to the lighter on-ink tint instead. */
+  .tone-ink {
+    --color-ancient-gold: var(--color-accent-on-ink);
+    background-color: var(--color-ink);
+    color: var(--color-on-ink);
+  }
+
+  /* The same swap on the dark surfaces the older pages still use (raw
+     `bg-primary` panels, the photo hero's scrim, and white-text overlays on
+     photographs), and back again on any light card nested inside one, so
+     gold text always meets AA. */
+  .bg-primary,
+  .bg-primary-container,
+  .bg-charcoal,
+  .text-white,
+  .ink-scope {
+    --color-ancient-gold: var(--color-accent-on-ink);
+  }
+  .bg-surface-container-lowest,
+  .bg-surface-container-low,
+  .bg-surface,
+  .bg-card,
+  .bg-paper,
+  .bg-white {
+    --color-ancient-gold: var(--color-accent);
   }
 
   .text-shadow-sm {

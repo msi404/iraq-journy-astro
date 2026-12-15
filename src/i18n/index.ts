@@ -1,9 +1,30 @@
 import { ar } from "./ar";
 import { en } from "./en";
+import { tripadvisor } from "../data/business";
 import type { Locale } from "./config";
 import type { SiteContent } from "./types";
 
-const dictionaries: Record<Locale, SiteContent> = { en, ar };
+/**
+ * Values that live in data files rather than in the copy. Strings write the
+ * token (`{rating}`) and it is filled in once, here, so a changed rating is
+ * a one-line edit in data/business.ts.
+ */
+const tokens: Record<string, string> = {
+  "{rating}": tripadvisor.rating.value,
+};
+
+function resolveTokens<T>(value: T): T {
+  if (typeof value === "string") {
+    return Object.entries(tokens).reduce<string>((text, [token, replacement]) => text.replaceAll(token, replacement), value) as T;
+  }
+  if (Array.isArray(value)) return value.map(resolveTokens) as T;
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([key, entry]) => [key, resolveTokens(entry)])) as T;
+  }
+  return value;
+}
+
+const dictionaries: Record<Locale, SiteContent> = { en: resolveTokens(en), ar: resolveTokens(ar) };
 
 export const getContent = (locale: Locale): SiteContent => dictionaries[locale];
 

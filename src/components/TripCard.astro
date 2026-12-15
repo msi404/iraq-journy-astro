@@ -1,0 +1,189 @@
+---
+/**
+ * One sample trip, in three sizes:
+ * - `feature` — the large card that leads the home page's trip block.
+ * - `compact` — the two stacked beside it.
+ * - `full` — the `/trips` grid, with highlights and an "Ask about this trip" button.
+ *
+ * The home sizes are whole-card links into a prefilled WhatsApp chat about that
+ * trip. Duration and price render only when content supplies them (see `Trip`).
+ */
+import { Image } from "astro:assets";
+
+import Button from "./Button.astro";
+import Icon from "./Icon.astro";
+import { whatsappLink } from "../data/contact";
+import { picture } from "../data/pictures";
+import { getContent } from "../i18n";
+import type { Locale } from "../i18n/config";
+import type { Trip } from "../i18n/types";
+
+interface Props {
+  locale: Locale;
+  trip: Trip;
+  variant?: "feature" | "compact" | "full";
+  class?: string;
+}
+
+const { locale, trip, variant = "full", class: className = "" } = Astro.props;
+const t = getContent(locale).trips.list;
+
+const href = whatsappLink(t.askMessage.replace("{trip}", trip.title));
+const price = trip.priceFrom ? t.priceLabel.split("{price}") : undefined;
+const chips = [trip.duration, trip.regionLabel, trip.tag].filter(Boolean) as string[];
+---
+
+{
+  variant === "feature" && (
+    <a
+      class:list={["group flex min-w-0 flex-col gap-1 rounded-panel bg-card p-3 text-ink", className]}
+      data-track="tour_inquiry"
+      data-track-trip={trip.id}
+      href={href}
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      <Image
+        alt={trip.alt}
+        class="h-[280px] min-h-0 w-full flex-auto rounded-card object-cover md:h-[360px]"
+        quality={70}
+        sizes="(min-width: 1024px) 720px, calc(100vw - 56px)"
+        src={picture(trip.image)}
+        widths={[480, 640, 800, 1200]}
+      />
+      <div class="flex flex-col gap-3 px-4 pt-5 pb-3">
+        <div class="flex flex-wrap gap-2">
+          {chips.map((chip, i) => (
+            <span
+              class:list={[
+                "rounded-full px-3 py-1 text-[0.8125rem] leading-5 font-semibold",
+                i === 0 && trip.duration ? "bg-accent-soft text-accent-strong" : "bg-chip text-on-chip",
+              ]}
+            >
+              {chip}
+            </span>
+          ))}
+        </div>
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div class="flex flex-col gap-1.5">
+            <h3 class="font-display text-[clamp(1.75rem,2.6vw,2.125rem)] leading-[1.12] font-semibold tracking-[-0.03em]">
+              {trip.title}
+            </h3>
+            <span class="text-base leading-6 text-muted">{trip.route}</span>
+          </div>
+          <span class="flex items-center gap-3.5">
+            {price && (
+              <span class="text-[0.9375rem] leading-[1.45] text-muted">
+                {price[0]}
+                <strong class="text-ink">{trip.priceFrom}</strong>
+                {price[1]}
+              </span>
+            )}
+            <span class="flex h-12 w-12 items-center justify-center rounded-full bg-ink text-white transition-colors group-hover:bg-accent">
+              <Icon class="rtl:-scale-x-100" name="arrow-up-right" size={20} />
+            </span>
+          </span>
+        </div>
+      </div>
+    </a>
+  )
+}
+
+{
+  variant === "compact" && (
+    <a
+      class:list={["group flex flex-1 flex-col gap-1 rounded-panel bg-card p-3 text-ink", className]}
+      data-track="tour_inquiry"
+      data-track-trip={trip.id}
+      href={href}
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      <Image
+        alt={trip.alt}
+        class="h-[180px] min-h-0 w-full flex-auto rounded-card object-cover"
+        quality={70}
+        sizes="(min-width: 1024px) 480px, calc(100vw - 56px)"
+        src={picture(trip.image)}
+        widths={[400, 640, 960]}
+      />
+      <div class="flex items-end justify-between gap-3 px-3 pt-4 pb-2">
+        <div class="flex flex-col gap-1">
+          <span class="text-[0.8125rem] leading-5 font-semibold text-accent-strong">
+            {[trip.duration, trip.regionLabel].filter(Boolean).join(" · ")}
+          </span>
+          <h3 class="type-headline-md">{trip.title}</h3>
+          {price && (
+            <span class="text-[0.9375rem] leading-[1.45] text-muted">
+              {price[0]}
+              <strong class="text-ink">{trip.priceFrom}</strong>
+              {price[1]}
+            </span>
+          )}
+        </div>
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-colors group-hover:bg-accent">
+          <Icon class="rtl:-scale-x-100" name="arrow-up-right" size={18} />
+        </span>
+      </div>
+    </a>
+  )
+}
+
+{
+  variant === "full" && (
+    <article
+      class:list={["flex flex-col gap-1 rounded-panel bg-card p-3", className]}
+      data-region={trip.region}
+      id={trip.id}
+    >
+      <Image
+        alt={trip.alt}
+        class="aspect-[4/3] w-full rounded-card object-cover"
+        quality={70}
+        sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, calc(100vw - 56px)"
+        src={picture(trip.image)}
+        widths={[400, 640, 960]}
+      />
+      <div class="flex flex-1 flex-col gap-3.5 px-3.5 pt-5 pb-3">
+        <div class="flex flex-wrap gap-2">
+          {chips.map((chip, i) => (
+            <span
+              class:list={[
+                "rounded-full px-3 py-1 text-[0.8125rem] leading-5 font-semibold",
+                i === 0 && trip.duration ? "bg-accent-soft text-accent-strong" : "bg-chip text-on-chip",
+              ]}
+            >
+              {chip}
+            </span>
+          ))}
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <h3 class="font-display text-[1.75rem] leading-8 font-semibold tracking-[-0.025em]">{trip.title}</h3>
+          <span class="text-[0.9375rem] leading-[1.55] text-muted">{trip.route}</span>
+        </div>
+        <ul class="flex flex-col gap-2">
+          {trip.highlights.map((item) => (
+            <li class="flex gap-2.5 text-[0.9375rem] leading-[1.55] text-on-chip">
+              <Icon class="mt-0.5 shrink-0 text-accent" name="check" size={18} />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-surface-container pt-4">
+          {price ? (
+            <span class="text-[0.9375rem] leading-[1.45] text-muted">
+              {price[0]}
+              <strong class="text-ink">{trip.priceFrom}</strong>
+              {price[1]}
+            </span>
+          ) : (
+            <span />
+          )}
+          <Button data-track="tour_inquiry" data-track-trip={trip.id} href={href} rel="noopener noreferrer" size="sm" target="_blank" variant="dark">
+            {t.askCta}
+          </Button>
+        </div>
+      </div>
+    </article>
+  )
+}

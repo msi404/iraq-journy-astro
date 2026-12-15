@@ -1,0 +1,58 @@
+---
+/**
+ * Analytics, off unless configured.
+ *
+ * With neither `PUBLIC_GTM_CONTAINER_ID` nor `PUBLIC_GA4_MEASUREMENT_ID` set
+ * (the default) this renders nothing at all: no script, no cookie. That is
+ * what the privacy page promises today, so turning either on is a business
+ * decision that must come with a privacy-page update and, for visitors from
+ * the EU/UK, a consent banner (see docs/seo/SEO_MAINTENANCE.md).
+ *
+ * GTM wins when both are set, so GA4 is never loaded twice: configure the GA4
+ * tag inside the container instead. Every storage type, analytics included,
+ * starts denied (Google consent mode): without a consent banner that calls
+ * `gtag('consent', 'update', { analytics_storage: 'granted' })`, no analytics
+ * cookie is set and GA4 receives only cookieless pings. The site runs no
+ * advertising.
+ *
+ * Conversion events come from `src/scripts/track.ts`, included only here.
+ */
+import { PUBLIC_GA4_MEASUREMENT_ID, PUBLIC_GTM_CONTAINER_ID } from "astro:env/client";
+
+const gtm = PUBLIC_GTM_CONTAINER_ID;
+const ga4 = gtm ? undefined : PUBLIC_GA4_MEASUREMENT_ID;
+const consentDefaults = JSON.stringify({
+  ad_storage: "denied",
+  ad_user_data: "denied",
+  ad_personalization: "denied",
+  analytics_storage: "denied",
+});
+---
+
+{
+  gtm && (
+    <script
+      is:inline
+      set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',${consentDefaults});dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});`}
+    />
+  )
+}
+{gtm && <script async is:inline src={`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtm)}`} />}
+
+{ga4 && <script async is:inline src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4)}`} />}
+{
+  ga4 && (
+    <script
+      is:inline
+      set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',${consentDefaults});gtag('js',new Date());gtag('config',${JSON.stringify(ga4)});`}
+    />
+  )
+}
+
+{
+  (gtm || ga4) && (
+    <script>
+      import "../scripts/track";
+    </script>
+  )
+}

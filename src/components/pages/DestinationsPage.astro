@@ -1,18 +1,22 @@
 ---
+/**
+ * `/destinations` — the country by region. Each region is a numbered section
+ * of portrait cards; each card opens its `/destinations/{slug}` page (or its
+ * own anchor here when no detail page exists yet). The six World Heritage
+ * sites follow as an ink band, then the closing call to plan.
+ *
+ * The old faceted filter is gone: four regions read faster as sections than
+ * as a filter, and the anchors under the hero do the jumping.
+ */
 import { Image } from "astro:assets";
 
-import BookNowButton from "../BookNowButton.astro";
-import BookNowPrompt from "../BookNowPrompt.astro";
-import Button from "../Button.astro";
-import DestinationCard from "../DestinationCard.astro";
-import Hero from "../Hero.astro";
+import CtaBand from "../CtaBand.astro";
 import Icon from "../Icon.astro";
-import Section from "../Section.astro";
-import SectionHeading from "../SectionHeading.astro";
+import PageHero from "../PageHero.astro";
 import Layout from "../../layouts/Layout.astro";
 
 import { images } from "../../data/images";
-import { formatCount, getContent } from "../../i18n";
+import { getContent, getDestinationDetail } from "../../i18n";
 import { localizePath, type Locale } from "../../i18n/config";
 
 interface Props {
@@ -23,11 +27,16 @@ const { locale } = Astro.props;
 const t = getContent(locale);
 const page = t.destinations;
 
-const filterGroups = [
-  { id: "region", group: page.filters.region },
-  { id: "interest", group: page.filters.interest },
-  { id: "climate", group: page.filters.climate },
-];
+const regions = page.regions
+  .map((region) => ({ ...region, items: page.list.filter((item) => item.regionKey === region.key) }))
+  .filter((region) => region.items.length > 0);
+
+const hrefFor = (slug: string) =>
+  getDestinationDetail(locale, slug)
+    ? localizePath(locale, `/destinations/${slug}`)
+    : localizePath(locale, `/destinations#${slug}`);
+
+const pad = (n: number) => String(n).padStart(2, "0");
 ---
 
 <Layout
@@ -39,194 +48,124 @@ const filterGroups = [
   seoTitle={page.meta.seoTitle}
   title={page.meta.title}
 >
-  <Hero
-    alt={page.hero.alt}
-    image={images.destinationsHero}
-    lead={page.hero.lead}
-    overline={page.hero.overline}
-    scrollLabel={t.home.hero.scrollLabel}
-    title={page.hero.title}
-  />
-
-  <!-- Filters -->
-  <Section spacing="none">
-    <div
-      class="glass-card relative z-20 -mt-14 flex flex-col gap-6 rounded-panel border border-white/40 p-6 shadow-ambient-lg lg:flex-row lg:items-end lg:gap-8"
-    >
-      <span class="type-overline shrink-0 text-stone-gray lg:pb-3">{page.filters.label}</span>
-
-      <div class="grid flex-1 grid-cols-1 gap-4 sm:grid-cols-3">
-        {
-          filterGroups.map((entry) => (
-            <div>
-              <label
-                class="type-label-md mb-1 block text-stone-gray uppercase"
-                for={`filter-${entry.id}`}
-              >
-                {entry.group.label}
-              </label>
-              <select
-                class="type-body-md w-full cursor-pointer rounded-control border border-outline-variant/60 bg-surface-container-lowest px-3 py-2.5 text-on-surface focus:border-tertiary-container focus:outline-none"
-                data-filter={entry.id}
-                id={`filter-${entry.id}`}
-              >
-                {entry.group.options.map((option) => (
-                  <option value={option.value}>{option.label}</option>
-                ))}
-              </select>
-            </div>
-          ))
-        }
-      </div>
-
-      <p
-        aria-live="polite"
-        class="type-label-md shrink-0 text-on-surface-variant lg:pb-3"
-        data-filter-count
-        data-count-templates={JSON.stringify(page.filters.count)}
-      >
-        {formatCount(page.list.length, page.filters.count)}
-      </p>
-    </div>
-  </Section>
-
-  <!-- Gallery -->
-  <Section class="pt-16 md:pt-24" spacing="none">
-    <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3" data-gallery>
+  <PageHero lead={page.hero.lead} overline={page.hero.overline} title={page.hero.title}>
+    <nav aria-label={page.jumpLabel} class="flex flex-wrap gap-2.5" slot="below-lead">
       {
-        page.list.map((destination) => (
+        [...regions.map((region) => ({ id: region.key, label: region.title })), { id: "unesco", label: page.unesco.chip }].map(
+          (link) => (
+            <a
+              class="inline-flex min-h-11 items-center rounded-full border border-ink-line px-[18px] text-[0.9375rem] font-medium text-on-ink transition-colors hover:border-on-ink-muted hover:bg-white/5"
+              href={`#${link.id}`}
+            >
+              {link.label}
+            </a>
+          ),
+        )
+      }
+    </nav>
+  </PageHero>
+
+  {
+    regions.map((region, index) => (
+      <section aria-labelledby={`${region.key}-h`} class="scroll-mt-24 pt-20 md:pt-24" id={region.key}>
+        <div class="mx-auto flex w-full max-w-page flex-col gap-10 px-margin-mobile md:px-margin-desktop">
+          <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
+            <div class="flex items-baseline gap-4">
+              <span class="font-display text-lg font-semibold text-accent tabular-nums">{pad(index + 1)}</span>
+              <h2 class="type-headline-lg" id={`${region.key}-h`}>
+                {region.title}
+              </h2>
+            </div>
+            <p class="max-w-[480px] text-[1.0625rem] leading-[1.6] text-muted">{region.lead}</p>
+          </div>
           <div
-            class:list={[destination.featured && "lg:col-span-2"]}
-            data-climate={destination.climateKey}
-            data-destination
-            data-interests={destination.interestKeys.join("|")}
-            data-region={destination.regionKey}
-            id={destination.slug}
+            class:list={[
+              "grid gap-6",
+              region.items.length <= 2
+                ? "grid-cols-[repeat(auto-fill,minmax(min(360px,100%),1fr))]"
+                : "grid-cols-[repeat(auto-fill,minmax(min(260px,100%),1fr))]",
+            ]}
           >
-            <DestinationCard
-              destination={destination}
-              locale={locale}
-              layout={destination.featured ? "feature" : "standard"}
-            />
-          </div>
-        ))
-      }
-    </div>
-
-    <p class="type-body-md mt-12 hidden text-center text-on-surface-variant" data-empty-state>
-      {page.emptyState}
-    </p>
-  </Section>
-
-  <!-- Heritage insights -->
-  <Section tone="muted">
-    <div class="grid grid-cols-1 items-center gap-16 lg:grid-cols-12 lg:gap-20">
-      <div class="lg:col-span-7">
-        <SectionHeading
-          lead={page.insights.lead}
-          overline={page.insights.overline}
-          title={page.insights.title}
-        />
-
-        <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {
-            page.insights.items.map((insight) => (
-              <div
-                class="rounded-panel border border-outline-variant/40 bg-surface-container-lowest p-8"
-                data-reveal
-              >
-                <span class="mb-6 flex h-14 w-14 items-center justify-center rounded-card bg-secondary-fixed text-date-brown">
-                  <Icon name={insight.icon} size={26} />
+            {region.items.map((item) => (
+              <a class="group flex scroll-mt-28 flex-col gap-3.5 text-ink" data-track="select_destination" data-track-destination={item.slug} href={hrefFor(item.slug)} id={item.slug}>
+                {item.image ? (
+                  <Image
+                    alt={item.alt ?? ""}
+                    class="aspect-4/5 w-full rounded-[24px] object-cover transition-opacity group-hover:opacity-90"
+                    sizes="(min-width: 1280px) 300px, (min-width: 640px) 45vw, 100vw"
+                    src={images[item.image]}
+                    widths={[400, 600, 800]}
+                  />
+                ) : (
+                  <span class="flex aspect-4/5 w-full items-center justify-center rounded-[24px] bg-chip">
+                    <Icon class="text-muted" name="history" size={56} />
+                  </span>
+                )}
+                <span class="flex items-start justify-between gap-4">
+                  <span class="flex flex-col gap-1.5">
+                    <span class="font-display text-[1.75rem] leading-8 font-semibold tracking-[-0.025em]">{item.name}</span>
+                    <span class="text-[0.9375rem] leading-[1.55] text-muted">{item.excerpt}</span>
+                  </span>
+                  <span class="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-white">
+                    <Icon class="rtl:-scale-x-100" name="arrow-up-right" size={18} />
+                  </span>
                 </span>
-                <h3 class="type-headline-sm mb-3 text-primary">{insight.title}</h3>
-                <p class="type-body-md text-on-surface-variant">{insight.blurb}</p>
-              </div>
-            ))
-          }
-        </div>
-      </div>
-
-      <aside class="lg:col-span-5" data-reveal>
-        <div class="overflow-hidden rounded-feature shadow-ambient-lg">
-          <Image
-            alt={page.tours.alt}
-            class="aspect-4/5 w-full object-cover"
-            src={images.historicCourtyard}
-            widths={[480, 768, 1024]}
-            sizes="(min-width: 1024px) 40vw, 100vw"
-          />
-        </div>
-        <div class="-mt-1 rounded-b-feature bg-primary p-10 text-white">
-          <span class="type-overline mb-3 block text-ancient-gold">{page.tours.overline}</span>
-          <h3 class="type-headline-md mb-4">{page.tours.title}</h3>
-          <p class="type-body-md mb-8 text-white/80">{page.tours.blurb}</p>
-          <div class="flex flex-col gap-4 sm:flex-row">
-            <BookNowButton locale={locale} variant="gold" />
-            <Button href={localizePath(locale, "/#plan")} variant="light">{page.tours.cta}</Button>
+              </a>
+            ))}
           </div>
         </div>
-      </aside>
+      </section>
+    ))
+  }
+
+  <section aria-labelledby="unesco-h" class="mt-24 scroll-mt-24 bg-ink py-20 text-on-ink md:mt-28 md:py-24" id="unesco">
+    <div class="mx-auto flex w-full max-w-page flex-wrap gap-x-16 gap-y-10 px-margin-mobile md:px-margin-desktop">
+      <div class="flex flex-[1_1_320px] flex-col gap-4">
+        <span class="type-overline text-accent-on-ink">{page.unesco.overline}</span>
+        <h2 class="type-headline-lg" id="unesco-h">{page.unesco.title}</h2>
+        <p class="text-[1.0625rem] leading-[1.6] text-on-ink-soft">{page.unesco.lead}</p>
+      </div>
+      <ol class="flex min-w-0 flex-[1.6_1_520px] flex-col border-b border-ink-line">
+        {
+          [...t.heritage.sites]
+            .sort((a, b) => a.inscribed.localeCompare(b.inscribed))
+            .map((site, index) => {
+              const inner = (
+                <>
+                  <span class="flex items-baseline gap-4">
+                    <span class="text-sm font-semibold text-on-ink-muted tabular-nums">{pad(index + 1)}</span>
+                    <span class="font-display text-[1.375rem] leading-7 font-semibold tracking-[-0.015em]">{site.name}</span>
+                  </span>
+                  <span class="shrink-0 text-[0.9375rem] text-on-ink-muted">{site.inscribed}</span>
+                </>
+              );
+              return (
+                <li class="border-t border-ink-line">
+                  {site.slug ? (
+                    <a
+                      class="flex min-h-[76px] flex-wrap items-center justify-between gap-x-6 gap-y-1 py-4 transition-colors hover:text-accent-on-ink"
+                      href={hrefFor(site.slug)}
+                    >
+                      {inner}
+                    </a>
+                  ) : (
+                    <div class="flex min-h-[76px] flex-wrap items-center justify-between gap-x-6 gap-y-1 py-4">{inner}</div>
+                  )}
+                </li>
+              );
+            })
+        }
+      </ol>
     </div>
+  </section>
 
-    <BookNowPrompt class="mt-16" locale={locale} />
-  </Section>
+  <div class="h-8"></div>
+  <CtaBand
+    lead={page.closing.lead}
+    locale={locale}
+    primaryCta={page.closing.primaryCta}
+    secondaryCta={page.closing.secondaryCta}
+    title={page.closing.title}
+    variant="split"
+  />
 </Layout>
-
-<script>
-  const gallery = document.querySelector<HTMLElement>("[data-gallery]");
-  const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-destination]"));
-  const selects = Array.from(document.querySelectorAll<HTMLSelectElement>("[data-filter]"));
-  const count = document.querySelector<HTMLElement>("[data-filter-count]");
-  const emptyState = document.querySelector<HTMLElement>("[data-empty-state]");
-
-  type Templates = Record<"zero" | "one" | "two" | "few" | "many", string>;
-
-  /** Arabic counts the noun differently at 1, 2, 3–10 and 11+; English folds in. */
-  function pluralForm(n: number): keyof Templates {
-    if (n === 0) return "zero";
-    if (n === 1) return "one";
-    if (n === 2) return "two";
-    if (n % 100 >= 3 && n % 100 <= 10) return "few";
-    return "many";
-  }
-
-  if (gallery && cards.length) {
-    // Filter values are locale-neutral keys, so ?region=kurdistan survives a
-    // language switch and "all" is the pass-through option in both languages.
-    const templates: Templates | null = count?.dataset.countTemplates
-      ? JSON.parse(count.dataset.countTemplates)
-      : null;
-
-    const apply = () => {
-      const [region, interest, climate] = selects.map((select) => select.value);
-      let visible = 0;
-
-      for (const card of cards) {
-        const interests = (card.dataset.interests ?? "").split("|").filter(Boolean);
-        const matches =
-          (region === "all" || card.dataset.region === region) &&
-          (interest === "all" || interests.includes(interest)) &&
-          (climate === "all" || card.dataset.climate === climate);
-
-        card.hidden = !matches;
-        if (matches) visible += 1;
-      }
-
-      if (count && templates) {
-        count.textContent = templates[pluralForm(visible)].replace("{n}", String(visible));
-      }
-      emptyState?.classList.toggle("hidden", visible > 0);
-    };
-
-    selects.forEach((select) => select.addEventListener("change", apply));
-
-    // Honour ?region=…&interest=… handed over by the home-page search hub.
-    const params = new URLSearchParams(window.location.search);
-    for (const select of selects) {
-      const value = params.get(select.dataset.filter ?? "");
-      const match = value && Array.from(select.options).find((option) => option.value === value);
-      if (match) select.value = match.value;
-    }
-    apply();
-  }
-</script>

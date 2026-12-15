@@ -5,6 +5,9 @@
 export type IconName =
   | "arrow-forward"
   | "arrow-right"
+  | "arrow-up-right"
+  | "plus"
+  | "minus"
   | "search"
   | "location"
   | "history"
@@ -40,5 +43,6 @@ export type IconName =
 export const directionalIcons: ReadonlySet<IconName> = new Set<IconName>([
   "arrow-forward",
   "arrow-right",
+  "arrow-up-right",
   "send",
 ]);

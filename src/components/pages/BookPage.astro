@@ -1,32 +1,28 @@
 ---
 /**
- * The booking page — the end of every "Book Now" on the site.
+ * The booking page — the end of every "Plan your trip" on the site.
  *
  * There is no payment gateway or reservation backend; bookings are settled
  * person-to-person on WhatsApp, which is how tour operators in Iraq actually
  * work. So the form's job is not to submit anywhere: it composes a structured
  * trip request and opens the visitor's own WhatsApp with the message written
- * out and unsent. They read it, they press send, the travel desk answers.
- * Without JavaScript the direct-message link in the aside does the same job
- * with a plainer message.
- *
- * Redesigned: the three "how it works" steps run as a numbered strip under
- * the hero (the same stepper language as /plan), the form sits in its own
- * panel, and the direct-contact card rides sticky beside it.
+ * out and unsent. A preview beside the form shows that message as it is built.
+ * Without JavaScript the preview's send link still opens the chat with the
+ * plain booking message, and the direct number is one tap away.
  */
 import { Image } from "astro:assets";
 
 import Button from "../Button.astro";
-import Hero from "../Hero.astro";
 import Icon from "../Icon.astro";
-import Section from "../Section.astro";
-import Testimonials from "../Testimonials.astro";
+import PageHero from "../PageHero.astro";
+import SectionHeading from "../SectionHeading.astro";
 import Layout from "../../layouts/Layout.astro";
 
 import { whatsapp, whatsappLink } from "../../data/contact";
+import { faqEntities } from "../../data/seo";
 import { galleryImages } from "../../data/gallery";
 import { getContent } from "../../i18n";
-import type { Locale } from "../../i18n/config";
+import { localizePath, type Locale } from "../../i18n/config";
 
 interface Props {
   locale: Locale;
@@ -35,186 +31,273 @@ interface Props {
 const { locale } = Astro.props;
 const t = getContent(locale);
 const page = t.book;
+const fallbackHref = whatsappLink(t.common.whatsapp.book.message);
 
 const field =
-  "type-body-md w-full rounded-control border border-outline-variant bg-surface-container-lowest px-4 py-3 text-on-surface placeholder:text-stone-gray focus:border-tertiary-container focus:outline-none";
+  "h-[52px] w-full rounded-control border border-line bg-card px-4 text-base text-ink placeholder:text-muted focus:border-accent focus:outline-none";
+const label = "text-[0.9375rem] leading-5 font-semibold";
+const pill =
+  "inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-full border border-line bg-card px-5 text-[0.9375rem] font-medium text-ink transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent hover:border-ink";
 
 const selects = [
   { id: "destination", group: page.form.destination },
   { id: "month", group: page.form.month },
   { id: "nights", group: page.form.nights },
-  { id: "party", group: page.form.party },
 ] as const;
 ---
 
 <Layout
   description={page.meta.description}
   locale={locale}
-  schema={{ type: "WebPage", breadcrumb: [{ name: page.meta.title, path: "/book" }] }}
+  schema={{
+    type: "WebPage",
+    breadcrumb: [{ name: page.meta.title, path: "/book" }],
+    pageProps: { mainEntity: faqEntities(page.faq.items) },
+  }}
   seoTitle={page.meta.seoTitle}
   title={page.meta.title}
 >
-  <Hero
-    lead={page.hero.lead}
-    overline={page.hero.overline}
-    scrollLabel={t.home.hero.scrollLabel}
-    title={page.hero.title}
-    variant="detail"
-  />
-
-  <!-- How it works, as the same numbered-step language /plan speaks. -->
-  <div class="relative z-20 -mt-10 px-margin-mobile md:px-margin-desktop">
-    <h2 class="sr-only">{page.steps.title}</h2>
-    <ol class="mx-auto grid w-full max-w-page grid-cols-1 gap-4 md:grid-cols-3">
+  <PageHero compact lead={page.hero.lead} overline={page.hero.overline} title={page.hero.title}>
+    <ol aria-label={page.steps.title} class="flex max-w-[460px] flex-[1_1_360px] flex-col" slot="aside">
       {
         page.steps.items.map((step, index) => (
-          <li
-            class="flex items-start gap-5 rounded-panel border border-outline-variant/50 bg-surface-container-lowest p-6 shadow-ambient"
-            data-reveal
-          >
-            <span class="type-headline-md shrink-0 text-ancient-gold tabular-nums">
-              {String(index + 1).padStart(2, "0")}
+          <li class="flex gap-4 border-t border-ink-line py-4 last:border-b">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-semibold text-white">
+              {index + 1}
             </span>
-            <span>
-              <span class="type-label-lg block text-primary">{step.title}</span>
-              <span class="type-body-md mt-1 block text-on-surface-variant">{step.blurb}</span>
+            <span class="flex flex-col">
+              <strong class="font-semibold">{step.title}</strong>
+              <span class="text-[0.9375rem] leading-[1.55] text-on-ink-muted">{step.blurb}</span>
             </span>
           </li>
         ))
       }
     </ol>
-  </div>
+  </PageHero>
 
-  <Section spacing="tight">
-    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-gutter">
-      <!-- The request form, in its own panel: this is the desk. -->
-      <div class="rounded-feature border border-outline-variant/40 bg-surface-container-lowest p-8 md:p-12 lg:col-span-7">
-        <h2 class="type-headline-lg text-primary">{page.form.title}</h2>
-        <span aria-hidden="true" class="mt-6 mb-8 block h-1 w-12 bg-ancient-gold"></span>
-        <p class="type-body-lg mb-10 text-on-surface-variant">{page.form.lead}</p>
+  <section aria-label={page.form.title} class="pt-16 pb-20 md:pt-[72px] md:pb-24">
+    <div class="mx-auto flex w-full max-w-page flex-wrap items-start gap-6 px-margin-mobile md:px-margin-desktop">
+      <form
+        class="flex min-w-0 flex-[1.5_1_560px] flex-col gap-7 rounded-panel bg-card p-[clamp(1.5rem,4vw,3rem)]"
+        data-book-form
+        data-message-intro={page.form.messageIntro}
+        data-wa-digits={whatsapp.digits}
+      >
+        <div class="flex flex-col gap-2">
+          <h2 class="font-display text-4xl leading-10 font-semibold tracking-[-0.03em]">{page.form.title}</h2>
+          <p class="text-base leading-[1.56] text-muted">{page.form.lead}</p>
+        </div>
 
-        <form
-          class="flex flex-col gap-6"
-          data-book-form
-          data-wa-digits={whatsapp.digits}
-          data-message-intro={page.form.messageIntro}
-        >
-          <div>
-            <label class="type-label-lg mb-2 block text-primary" for="book-name">
-              {page.form.nameLabel}
-            </label>
-            <input
-              autocomplete="name"
-              class={field}
-              data-message-label={page.form.nameLabel}
-              id="book-name"
-              name="name"
-              required
-              type="text"
-            />
-          </div>
+        <div class="flex flex-col gap-2">
+          <label class={label} for="book-name">{page.form.nameLabel}</label>
+          <input autocomplete="name" class={field} data-message-label={page.form.nameLabel} id="book-name" name="name" type="text" />
+        </div>
 
-          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-5">
+          {
+            selects.map((entry) => (
+              <div class="flex flex-col gap-2">
+                <label class={label} for={`book-${entry.id}`}>
+                  {entry.group.label}
+                </label>
+                <select class:list={[field, "cursor-pointer px-3.5"]} data-message-label={entry.group.label} id={`book-${entry.id}`} name={entry.id}>
+                  {entry.group.options.map((option) => (
+                    <option value={option.value}>{option.label}</option>
+                  ))}
+                </select>
+              </div>
+            ))
+          }
+        </div>
+
+        <fieldset class="flex flex-col" data-message-label={page.form.party.label}>
+          <legend class:list={[label, "mb-3"]}>{page.form.party.label}</legend>
+          <div class="flex flex-wrap gap-2">
             {
-              selects.map((entry) => (
-                <div>
-                  <label class="type-label-lg mb-2 block text-primary" for={`book-${entry.id}`}>
-                    {entry.group.label}
-                  </label>
-                  <select
-                    class:list={[field, "cursor-pointer"]}
-                    data-message-label={entry.group.label}
-                    id={`book-${entry.id}`}
-                    name={entry.id}
-                  >
-                    {entry.group.options.map((option) => (
-                      <option value={option.value}>{option.label}</option>
-                    ))}
-                  </select>
-                </div>
+              page.form.party.options.map((option, index) => (
+                <label class="relative">
+                  <input checked={index === 0} class="peer sr-only" name="party" type="radio" value={option.value} />
+                  <span class:list={[pill, "peer-checked:border-ink peer-checked:bg-ink peer-checked:font-semibold peer-checked:text-white"]}>
+                    {option.label}
+                  </span>
+                </label>
               ))
             }
           </div>
+        </fieldset>
 
-          <div>
-            <label class="type-label-lg mb-2 block text-primary" for="book-notes">
-              {page.form.notesLabel}
-            </label>
-            <textarea
-              class={field}
-              data-message-label={page.form.notesLabel}
-              id="book-notes"
-              name="notes"
-              placeholder={page.form.notesPlaceholder}
-              rows="5"></textarea>
+        <fieldset class="flex flex-col" data-message-label={page.form.interests.label}>
+          <legend class:list={[label, "mb-3"]}>
+            {page.form.interests.label} <span class="font-normal text-muted">{page.form.interestsHint}</span>
+          </legend>
+          <div class="flex flex-wrap gap-2">
+            {
+              page.form.interests.options.map((option, index) => (
+                <label class="relative">
+                  <input checked={index === 0} class="peer sr-only" name="interests" type="checkbox" value={option.value} />
+                  <span class:list={[pill, "min-h-11 px-4 peer-checked:border-accent peer-checked:bg-accent-soft peer-checked:font-semibold peer-checked:text-accent-strong"]}>
+                    {option.label}
+                  </span>
+                </label>
+              ))
+            }
           </div>
+        </fieldset>
 
-          <div>
-            <Button icon="whatsapp" type="submit">{page.form.submit}</Button>
-            <p class="type-body-md mt-4 flex items-start gap-2 text-on-surface-variant">
-              <Icon class="mt-0.5 shrink-0 text-ancient-gold" name="lightbulb" size={20} />
-              {page.form.note}
+        <div class="flex flex-col gap-2">
+          <label class={label} for="book-notes">{page.form.notesLabel}</label>
+          <textarea
+            class:list={[field, "h-auto min-h-[120px] py-3.5"]}
+            data-message-label={page.form.notesLabel}
+            id="book-notes"
+            name="notes"
+            placeholder={page.form.notesPlaceholder}
+            rows="4"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <Button iconStart="whatsapp" size="lg" type="submit">{page.form.submit}</Button>
+          <span class="text-sm leading-[1.5] text-muted">{page.form.note}</span>
+        </div>
+      </form>
+
+      <aside class="flex min-w-0 flex-[1_1_360px] flex-col gap-6 lg:sticky lg:top-28">
+        <div class="flex flex-col gap-5 rounded-panel bg-ink p-7 text-on-ink">
+          <div class="flex items-center justify-between gap-3">
+            <span class="type-overline text-accent-on-ink">{page.preview.label}</span>
+            <span class="text-[0.8125rem] leading-[1.4] text-on-ink-muted">{page.preview.hint}</span>
+          </div>
+          <div class="flex flex-col gap-3 rounded-card bg-ink-raised p-5">
+            <div class="flex items-center gap-2.5 border-b border-ink-line pb-3">
+              <span class="flex h-9 w-9 items-center justify-center rounded-full bg-paper text-ink">
+                <Icon name="whatsapp" size={20} />
+              </span>
+              <span class="flex flex-col">
+                <strong class="text-[0.9375rem] leading-5 font-semibold">{page.preview.desk}</strong>
+                <span class="self-start text-[0.8125rem] leading-[1.4] text-on-ink-muted" dir="ltr">{whatsapp.display}</span>
+              </span>
+            </div>
+            <p
+              aria-live="polite"
+              class="max-w-[92%] self-end rounded-[18px] rounded-ee-[4px] bg-accent px-4 py-3.5 text-[0.9375rem] leading-[1.55] whitespace-pre-line text-white"
+              data-book-preview
+            >
+              {t.common.whatsapp.book.message}
             </p>
           </div>
-        </form>
-      </div>
+          <a
+            class="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-white px-6 font-semibold text-ink transition-colors hover:bg-chip"
+            data-book-send
+            href={fallbackHref}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <Icon name="whatsapp" size={20} />
+            {page.preview.send}
+          </a>
+        </div>
 
-      <!-- The direct channel, riding alongside the form. -->
-      <aside class="lg:col-span-5">
-        <div class="overflow-hidden rounded-panel bg-primary text-white lg:sticky lg:top-28">
+        <div class="flex flex-col gap-1 rounded-panel bg-card p-3">
           <Image
             alt={page.aside.alt}
-            class="aspect-16/9 w-full object-cover"
-            sizes="(min-width: 1024px) 40vw, 100vw"
+            class="aspect-video w-full rounded-card object-cover"
+            sizes="(min-width: 1024px) 460px, 100vw"
             src={galleryImages.teaHousePortraitWall}
-            widths={[480, 768, 1024]}
+            widths={[480, 768, 960]}
           />
-          <div class="p-8">
-            <h2 class="type-headline-md mb-3">{page.aside.title}</h2>
-            <p class="type-body-md mb-6 text-white/80">{page.aside.blurb}</p>
-            <a
-              class="type-label-lg inline-flex items-center gap-3 text-ancient-gold underline-offset-4 hover:underline"
-              dir="ltr"
-              href={whatsappLink(t.common.whatsapp.book.message)}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <Icon name="whatsapp" size={22} />
-              {whatsapp.display}
+          <div class="flex flex-col gap-2.5 px-3 pt-4 pb-3">
+            <span class="type-headline-md">{page.aside.title}</span>
+            <span class="text-[0.9375rem] leading-[1.55] text-muted">{page.aside.blurb}</span>
+            <a class="inline-flex min-h-11 items-center gap-2 text-[1.0625rem] font-semibold text-accent hover:text-accent-strong" href={`tel:+${whatsapp.digits}`}>
+              <Icon name="phone" size={20} />
+              <span dir="ltr">{whatsapp.display}</span>
             </a>
           </div>
         </div>
+
+        <p class="flex items-center gap-3.5 px-2 text-[0.9375rem] leading-[1.45] text-on-chip">
+          <svg aria-hidden="true" class="h-3.5 w-[84px] shrink-0" viewBox="0 0 84 14">
+            {[7, 24, 41, 58, 75].map((cx) => <circle cx={cx} cy="7" fill="var(--color-tripadvisor)" r="6.5" />)}
+          </svg>
+          <strong class="text-ink">{t.testimonials.ratingLabel}</strong>
+        </p>
       </aside>
     </div>
-  </Section>
+  </section>
 
-  <Section class="border-t border-outline-variant/30" spacing="tight" tone="muted">
-    <Testimonials locale={locale} />
-  </Section>
+  <section aria-labelledby="book-faq-h" class="pb-20 md:pb-28">
+    <div class="mx-auto flex w-full max-w-page flex-wrap gap-x-16 gap-y-8 px-margin-mobile md:px-margin-desktop">
+      <SectionHeading class="flex-[1_1_340px]" id="book-faq-h" overline={page.faq.overline} title={page.faq.title} />
+      <div class="flex min-w-0 flex-[1.6_1_520px] flex-col border-b border-line">
+        {
+          page.faq.items.map((item, index) => (
+            <details class="group border-t border-line py-1" open={index === 0}>
+              <summary class="flex min-h-[72px] cursor-pointer list-none items-center justify-between gap-4 font-display text-[1.375rem] leading-7 font-semibold tracking-[-0.02em] [&::-webkit-details-marker]:hidden">
+                {item.question}
+                <Icon class="shrink-0 group-open:hidden" name="plus" size={22} />
+                <Icon class="hidden shrink-0 group-open:block" name="minus" size={22} />
+              </summary>
+              <div class="flex max-w-[620px] flex-col items-start gap-3 pb-6">
+                <p class="text-[1.0625rem] leading-[1.6] text-muted">{item.answer}</p>
+                {item.path && (
+                  <a class="inline-flex min-h-11 items-center gap-2 font-semibold text-accent hover:text-accent-strong" href={localizePath(locale, item.path)}>
+                    {t.plan.hub.readMore}
+                    <Icon class="rtl:-scale-x-100" name="arrow-forward" size={18} />
+                  </a>
+                )}
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
 </Layout>
 
 <script>
-  // Compose the WhatsApp message from the form, in the page's language, and
-  // open the chat with it prefilled. WhatsApp never auto-sends: the visitor
+  // Compose the WhatsApp message from the form, in the page's language. The
+  // preview and its send link update as the visitor types; submitting opens the
+  // chat with the message prefilled. WhatsApp never auto-sends: the visitor
   // reviews the text in their own composer before anything leaves their phone.
   const form = document.querySelector<HTMLFormElement>("[data-book-form]");
+  const preview = document.querySelector<HTMLElement>("[data-book-preview]");
+  const send = document.querySelector<HTMLAnchorElement>("[data-book-send]");
+
+  const labelText = (input: HTMLInputElement) =>
+    input.closest("label")?.textContent?.replace(/\s+/g, " ").trim() ?? input.value;
+
+  function compose(target: HTMLFormElement): string {
+    const lines = [target.dataset.messageIntro ?? ""];
+    for (const element of target.querySelectorAll<HTMLElement>("[data-message-label]")) {
+      let value = "";
+      if (element instanceof HTMLFieldSetElement) {
+        value = Array.from(element.querySelectorAll<HTMLInputElement>("input:checked")).map(labelText).join(", ");
+      } else if (element instanceof HTMLSelectElement) {
+        value = element.selectedOptions[0]?.textContent?.trim() ?? "";
+      } else if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) {
+        value = element.value.trim();
+      }
+      if (value) lines.push(`${(element.dataset.messageLabel ?? "").replace(/[?؟]$/, "")}: ${value}`);
+    }
+    return lines.join("\n");
+  }
+
+  const hrefFor = (target: HTMLFormElement, text: string) =>
+    `https://wa.me/${target.dataset.waDigits}?text=${encodeURIComponent(text)}`;
+
+  function refresh() {
+    if (!form) return;
+    const text = compose(form);
+    if (preview) preview.textContent = text;
+    if (send) send.href = hrefFor(form, text);
+  }
+
+  form?.addEventListener("input", refresh);
+  form?.addEventListener("change", refresh);
+  refresh();
 
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
-
-    const lines = [form.dataset.messageIntro ?? ""];
-
-    for (const element of form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
-      "[data-message-label]",
-    )) {
-      const value =
-        element instanceof HTMLSelectElement
-          ? element.selectedOptions[0]?.textContent?.trim()
-          : element.value.trim();
-      if (value) lines.push(`${element.dataset.messageLabel}: ${value}`);
-    }
-
-    const url = `https://wa.me/${form.dataset.waDigits}?text=${encodeURIComponent(lines.join("\n"))}`;
-    window.open(url, "_blank", "noopener");
+    window.open(hrefFor(form, compose(form)), "_blank", "noopener");
   });
 </script>

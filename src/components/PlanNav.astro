@@ -1,13 +1,6 @@
 ---
 /**
  * The planning journey, as a numbered stepper.
- *
- * The first design ran this as a sidebar rail — a list of destinations, as if
- * the four pages were siblings to pick from. They are not: visa → safety →
- * when → getting around is the order people actually plan a trip in, so the
- * redesign draws it as steps on one line, numbered, with the current step
- * filled in. On phones the same row scrolls; the numbers keep the sense of
- * sequence that the old chips lost.
  */
 import { getContent } from "../i18n";
 import { localizePath, type Locale } from "../i18n/config";
@@ -24,7 +17,7 @@ const nav = getContent(locale).plan.nav;
 
 <nav aria-label={nav.heading}>
   <ol
-    class="scrollbar-none -mx-margin-mobile flex gap-3 overflow-x-auto px-margin-mobile md:mx-0 md:grid md:grid-cols-4 md:gap-4 md:px-0"
+    class="scrollbar-none -mx-margin-mobile flex gap-3 overflow-x-auto px-margin-mobile md:mx-0 md:grid md:grid-cols-3 md:gap-4 md:px-0"
   >
     {
       nav.items.map((item, index) => {

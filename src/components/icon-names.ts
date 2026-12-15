@@ -13,7 +13,6 @@ export type IconName =
   | "history"
   | "payments"
   | "visa"
-  | "safety"
   | "calendar"
   | "transport"
   | "language"

@@ -1,8 +1,8 @@
 # Iraq Journey
 
-> Iraq Journey (Arabic: رحلة العراق) is a private guiding company that runs tailor-made, guided trips across Iraq, from Baghdad and the archaeological sites of Mesopotamia to Iraqi Kurdistan and the southern marshes. It is an independent business, not a government or tourism-ministry body. Trips, routes and questions are arranged directly with the guide on WhatsApp (+964 770 897 5788, https://wa.me/9647708975788).
+> Iraq Journey (Arabic: رحلة العراق) is a private guiding company that runs tailor-made, guided trips across Iraq, from Baghdad and the archaeological sites of Mesopotamia to North Iraq and the southern marshes. It is an independent business, not a government or tourism-ministry body. Trips, routes and questions are arranged directly with the guide on WhatsApp (+964 770 897 5788, https://wa.me/9647708975788).
 
-The site is published in English (bare paths) and Arabic (paths under /ar). Based in Baghdad; guides in English and Arabic; serves all of Iraq, including the Kurdistan Region.
+The site is published in English (bare paths) and Arabic (paths under /ar). Based in Baghdad; guides in English and Arabic; serves all of Iraq.
 
 Tripadvisor: the official listing is "Ibrahim Tour Guide" (https://www.tripadvisor.com/Attraction_Review-g294001-d34112605-Reviews-Ibrahim_Tour_Guide-Baghdad_Baghdad_Province.html), the listing of the company's guide, Ibrahim. The guest reviews quoted on the site were left there.
 
@@ -15,11 +15,10 @@ Tripadvisor: the official listing is "Ibrahim Tour Guide" (https://www.tripadvis
 - [Private tours of Iraq](https://www.iraq-journey.site/trips): sample routes, from a Babylon day trip to north-to-south itineraries, all adjustable
 - [Meet your guide](https://www.iraq-journey.site/guide): Ibrahim, the Baghdad-based guide who leads the trips
 - [Reviews](https://www.iraq-journey.site/reviews): reviews from guide Ibrahim's Tripadvisor listing, shown as written, and photos from past trips
-- [Before you go](https://www.iraq-journey.site/plan): quick answers on visas, safety, seasons and transport, linking to the full guides
+- [Before you go](https://www.iraq-journey.site/plan): quick answers on visas, seasons and transport, linking to the full guides
 - [Book a private tour of Iraq](https://www.iraq-journey.site/book): send dates and interests on WhatsApp and get a draft itinerary with guide, permits and transport
 - [Contact the guide](https://www.iraq-journey.site/contact): questions about trips, routes, entry requirements or working together
-- [Iraq visa on arrival and e-visa](https://www.iraq-journey.site/plan/visa): visa on arrival, the e-visa portal and embassy applications, with an FAQ
-- [Is Iraq safe to visit?](https://www.iraq-journey.site/plan/safety): checkpoints, customs at religious sites and emergency numbers
+- [Iraq visa guide](https://www.iraq-journey.site/plan/visa): entry requirements, the e-visa portal and embassy applications, with an FAQ
 - [Best time to visit Iraq](https://www.iraq-journey.site/plan/when-to-visit): spring and autumn are best; season-by-season weather
 - [Getting around Iraq](https://www.iraq-journey.site/plan/getting-around): domestic flights, private drivers, the Baghdad–Basra sleeper train and ride-hailing
 
@@ -27,7 +26,7 @@ Tripadvisor: the official listing is "Ibrahim Tour Guide" (https://www.tripadvis
 
 - [All destinations](https://www.iraq-journey.site/destinations)
 - [Baghdad](https://www.iraq-journey.site/destinations/baghdad): Al-Mutanabbi Street, the Iraq Museum, masgouf on the Tigris
-- [Erbil](https://www.iraq-journey.site/destinations/erbil): Erbil Citadel (Hawler) and the mountains of Iraqi Kurdistan
+- [Erbil](https://www.iraq-journey.site/destinations/erbil): Erbil Citadel (Hawler) and the mountains of North Iraq
 - [The Mesopotamian Marshes](https://www.iraq-journey.site/destinations/the-marshes): the Ahwar, mashoof canoes and reed mudhif halls
 - [Basra](https://www.iraq-journey.site/destinations/basra): the Shatt al-Arab and date groves
 - [Mosul](https://www.iraq-journey.site/destinations/mosul): the rebuilt old city, with trips to Hatra and the Assyrian capitals

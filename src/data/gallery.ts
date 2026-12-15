@@ -21,7 +21,7 @@ import mountainViewpointSunset from "../assets/images/gallery/mountain-viewpoint
 import museumAssyrianGallery from "../assets/images/gallery/museum-assyrian-gallery.jpg";
 import paintedCeilingHall from "../assets/images/gallery/painted-ceiling-hall.jpg";
 import qishlaClockTower from "../assets/images/gallery/qishla-clock-tower.jpg";
-import robedStatueSunset from "../assets/images/gallery/robed-statue-sunset.jpg";
+import statueSunset from "../assets/images/gallery/statue-sunset.jpg";
 import rooftopBreadBreakfast from "../assets/images/gallery/rooftop-bread-breakfast.jpg";
 import shrineGatewayArcade from "../assets/images/gallery/shrine-gateway-arcade.jpg";
 import shrineInteriorVisit from "../assets/images/gallery/shrine-interior-visit.jpg";
@@ -60,7 +60,7 @@ export const galleryImages = {
   museumAssyrianGallery,
   paintedCeilingHall,
   qishlaClockTower,
-  robedStatueSunset,
+  statueSunset,
   rooftopBreadBreakfast,
   shrineGatewayArcade,
   shrineInteriorVisit,
@@ -90,7 +90,7 @@ export const galleryOrder = [
   "liberationMonumentRelief",
   "baghdadBronzeMonument",
   "bronzeMonumentSkyward",
-  "robedStatueSunset",
+  "statueSunset",
   "tigrisNightLights",
   "rooftopBreadBreakfast",
   "goldenDomePlaza",

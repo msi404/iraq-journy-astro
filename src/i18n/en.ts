@@ -90,8 +90,8 @@ export const en = {
         alt: "A bronze monument photographed from below against a pale sky, two travellers smiling in the foreground.",
         caption: "Looking up in the city",
       },
-      robedStatueSunset: {
-        alt: "Two men in front of a robed statue on a plinth, the low sun burning directly behind it.",
+      statueSunset: {
+        alt: "Two visitors in front of a statue silhouetted against the setting sun.",
         caption: "Against the evening sun",
       },
       tigrisNightLights: {
@@ -199,7 +199,7 @@ export const en = {
         options: [
           { value: "unsure", label: "Not sure yet — advise me" },
           { value: "baghdad", label: "Baghdad" },
-          { value: "erbil", label: "Erbil & Kurdistan" },
+          { value: "erbil", label: "Erbil & North Iraq" },
           { value: "the-marshes", label: "The Mesopotamian Marshes" },
           { value: "basra", label: "Basra" },
           { value: "mosul", label: "Mosul" },
@@ -254,7 +254,7 @@ export const en = {
           { value: "history", label: "History & archaeology" },
           { value: "food", label: "Food" },
           { value: "marshes", label: "Nature & the marshes" },
-          { value: "mountains", label: "Mountains & Kurdistan" },
+          { value: "mountains", label: "Mountains of North Iraq" },
           { value: "photography", label: "Photography" },
           { value: "religious", label: "Religious sites" },
         ],
@@ -306,7 +306,7 @@ export const en = {
         {
           question: "Can you help with my visa?",
           answer:
-            "Most passports get a visa on arrival at the airport, and one federal visa covers the whole country, Kurdistan included. Send us your nationality and we'll tell you which route applies.",
+            "Yes. Tell us your nationality and which cities you plan to visit. We can point you to the right visa information for your trip.",
           path: "/plan/visa",
         },
       ],
@@ -315,7 +315,7 @@ export const en = {
 
   footer: {
     description:
-      "A guiding company working across Iraq, from Baghdad to Kurdistan and the southern marshes.",
+      "A Baghdad-based team of guides offering private tours from the mountains of North Iraq to the southern marshes.",
     columns: [
       {
         heading: "Explore",
@@ -340,7 +340,6 @@ export const en = {
         links: [
           { label: "Before you go", path: "/plan" },
           { label: "Visa", path: "/plan/visa" },
-          { label: "Safety", path: "/plan/safety" },
           { label: "When to visit", path: "/plan/when-to-visit" },
           { label: "Getting around", path: "/plan/getting-around" },
         ],
@@ -353,7 +352,7 @@ export const en = {
     owner: "Iraq Journey",
     rights: "All rights reserved.",
     imageCredit:
-      'Banner photography: “Ziggurat of Ur Site in Nasiriyah” by Alli Khalil, “Panorama view of the Erbil Citadel” by Osama Shukir Muhammed Amin, and “Ruins of Hatra” by Hussein Al-Mukhtar — all resized, <a class="underline underline-offset-2 hover:text-white" href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener noreferrer" target="_blank">CC BY-SA 4.0</a>; “Hawler Castle” by jan kurdistani, <a class="underline underline-offset-2 hover:text-white" href="https://creativecommons.org/licenses/by-sa/2.0/" rel="license noopener noreferrer" target="_blank">CC BY-SA 2.0</a>.',
+      'Banner photography: “Ziggurat of Ur Site in Nasiriyah” by Alli Khalil, “Panorama view of the Erbil Citadel” by Osama Shukir Muhammed Amin, and “Ruins of Hatra” by Hussein Al-Mukhtar — all resized, <a class="underline underline-offset-2 hover:text-white" href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener noreferrer" target="_blank">CC BY-SA 4.0</a>.',
   },
 
   home: {
@@ -361,13 +360,13 @@ export const en = {
       title: "Iraq Journey",
       seoTitle: "Iraq Journey – Private Tours & Local Guides in Iraq",
       description:
-        "Iraq Journey offers private tours across Iraq with experienced local guides. Explore Baghdad, Babylon, Kurdistan and the Mesopotamian Marshes.",
+        "Explore Baghdad, Babylon, the mountains of North Iraq and the Mesopotamian Marshes on a private tour with local guides from Iraq Journey.",
     },
     hero: {
       tagline: "Discover the Cradle of Civilization",
       title: "Explore Iraq",
       titleMuted: "with Iraq Journey.",
-      lead: "Iraq Journey is a local tour company running private guided tours across Iraq, from the historic streets of Baghdad and the ancient city of Babylon to the mountains of Kurdistan and the Mesopotamian Marshes. Every trip is planned with you on WhatsApp.",
+      lead: "Iraq Journey is a local tour company running private guided tours across Iraq, from the historic streets of Baghdad and the ancient city of Babylon to the mountains of North Iraq and the Mesopotamian Marshes. Every trip is planned with you on WhatsApp.",
       primaryCta: "Plan my trip on WhatsApp",
       secondaryCta: "See sample trips",
       alt: "Ibrahim with a group of travellers in front of the blue-glazed Ishtar Gate at Babylon.",
@@ -420,7 +419,7 @@ export const en = {
         {
           slug: "erbil",
           name: "Erbil",
-          region: "Kurdistan",
+          region: "North Iraq",
           blurb: "One of the oldest continuously inhabited cities, crowned by its Citadel.",
           image: "erbilCitadel",
           alt: "The walls of the Erbil Citadel above the city.",
@@ -473,14 +472,8 @@ export const en = {
         {
           question: "Do I need a visa?",
           answer:
-            "Most visitors get one on landing: citizens of the EU, the UK, the US, Canada, Australia and others are issued a visa on arrival at Baghdad, Erbil, Basra or Najaf, currently around $75 in cash dollars. One federal visa covers the whole country, Kurdistan included.",
+            "It depends on your passport and itinerary. Check with the Iraqi visa portal or your nearest Iraqi embassy before booking, as you may need to apply in advance.",
           path: "/plan/visa",
-        },
-        {
-          question: "Is it safe to travel?",
-          answer:
-            "The Kurdistan Region has been stable for years. Baghdad, Babylon, Najaf, Ur and the marshes are visited regularly, best with a local guide who handles permits and checkpoints. Read your own government's advisory before you commit.",
-          path: "/plan/safety",
         },
         {
           question: "When should I come?",
@@ -514,7 +507,7 @@ export const en = {
     hero: {
       overline: "Your guide",
       title: "Meet Ibrahim.",
-      lead: "Based in Baghdad, guiding across Iraq from the capital to Kurdistan and the south. The reviews mention him by name for a reason.",
+      lead: "Ibrahim lives in Baghdad and leads tours from the mountains of North Iraq to the southern marshes. Read what travellers say about their time with him.",
     },
     glance: {
       overline: "At a glance",
@@ -522,7 +515,7 @@ export const en = {
       facts: [
         { label: "Languages", value: "English, Arabic" },
         { label: "Based in", value: "Baghdad" },
-        { label: "Regions", value: "Central Iraq, Kurdistan and the south" },
+        { label: "Regions", value: "North, Central and South Iraq" },
       ],
       cta: "Message Ibrahim",
     },
@@ -606,14 +599,14 @@ export const en = {
         },
         {
           title: "Help before you land",
-          blurb: "Plain answers on visas, safety, seasons and getting around, and a person to ask when your case is different.",
+          blurb: "Ask us about visas, the best time to visit and getting around Iraq.",
         },
       ],
     },
     regions: {
       overline: "Where we go",
-      title: "From Baghdad to Kurdistan and the marshes.",
-      lead: "Central Iraq and the ancient cities of Mesopotamia, the Kurdish north, Mosul and the Jazira, and the far south: Ur, Basra and the Mesopotamian Marshes.",
+      title: "From Baghdad to the mountains of North Iraq and the marshes.",
+      lead: "Explore Erbil and Mosul in the north, the ancient cities of central Iraq, and Ur, Basra and the marshes in the south.",
       cta: "See all destinations",
     },
     guide: {
@@ -633,7 +626,7 @@ export const en = {
       items: [
         { label: "Company", value: "Iraq Journey, an independent private tour company (not a government body)" },
         { label: "Based in", value: "Baghdad, Iraq" },
-        { label: "Area served", value: "All of Iraq, including the Kurdistan Region" },
+        { label: "Area served", value: "All of Iraq" },
         { label: "Languages", value: "English, Arabic" },
         { label: "Phone & WhatsApp", value: "+964 770 897 5788" },
       ],
@@ -668,7 +661,7 @@ export const en = {
       filters: [
         { value: "all", label: "All trips" },
         { value: "central", label: "Central Iraq" },
-        { value: "kurdistan", label: "Kurdistan" },
+        { value: "north", label: "North Iraq" },
         { value: "south", label: "South Iraq" },
         { value: "across", label: "Across Iraq" },
       ],
@@ -723,8 +716,8 @@ export const en = {
       },
       {
         id: "erbil-mountains",
-        region: "kurdistan",
-        regionLabel: "Kurdistan",
+        region: "north",
+        regionLabel: "North Iraq",
         title: "Erbil & the Mountains",
         route: "Erbil · the Citadel · the mountains",
         highlights: ["The Erbil Citadel and the bazaar below it", "Cooler weather, even in summer"],
@@ -748,7 +741,7 @@ export const en = {
         tag: "Longest",
         title: "North to South",
         route: "Erbil → Baghdad → Babylon → Ur → the Marshes",
-        highlights: ["Kurdistan, Mesopotamia and the marshes in one trip"],
+        highlights: ["The mountains of North Iraq, Babylon and the marshes in one trip"],
         image: "urZiggurat",
         alt: "A traveller climbing the great staircase of the Ziggurat of Ur.",
       },
@@ -782,7 +775,7 @@ export const en = {
     hero: {
       overline: "Destinations",
       title: "From the Tigris to the mountains.",
-      lead: "Baghdad and the ancient cities of Mesopotamia, the Kurdish north and the marshes of the south. Every trip mixes and matches.",
+      lead: "Combine the mountains of North Iraq with Baghdad, the ancient cities of Mesopotamia and the southern marshes on a private tour.",
       alt: "A panorama of the Citadel of Erbil crowning its ancient tell, the unbroken ring of mudbrick facades running the length of the mound against a clear sky.",
     },
     jumpLabel: "Regions",
@@ -793,14 +786,9 @@ export const en = {
         lead: "Mesopotamia's heartland: the capital, and the ancient cities along the Tigris and Euphrates.",
       },
       {
-        key: "kurdistan",
-        title: "Kurdistan",
-        lead: "The north-east: an ancient citadel city, mountain roads and cooler summers.",
-      },
-      {
         key: "north",
         title: "North Iraq",
-        lead: "Mosul's rebuilt old city, and the caravan and royal cities of the Jazira around it.",
+        lead: "Erbil Citadel and the mountain roads beyond it, Mosul’s old town and the ancient cities of Hatra and Ashur.",
       },
       {
         key: "south",
@@ -827,12 +815,12 @@ export const en = {
       },
       {
         slug: "erbil",
-        image: "erbilPortrait",
-        alt: "The Citadel of Erbil from the air — the walled oval of the old city on its tell, with the streets of modern Erbil radiating out around it.",
+        image: "erbilCitadel",
+        alt: "Sunlit brick façades along the hilltop at Erbil Citadel under a clear sky.",
         name: "Erbil",
         overline: "The Ancient Citadel",
-        region: "Kurdistan",
-        regionKey: "kurdistan",
+        region: "North Iraq",
+        regionKey: "north",
         interestKeys: ["history", "nature"],
         climateKey: "highland",
         excerpt:
@@ -971,7 +959,7 @@ export const en = {
         interestKeys: ["history"],
         climateKey: "desert",
         excerpt:
-          "The city Assyria took its name from, on a bluff above the Tigris — and on the danger list since the year it was inscribed.",
+          "Assyria took its name from this ancient capital on a bluff above the Tigris.",
         meta: { label: "Inscribed", value: "UNESCO 2003" },
         cta: "Explore Ashur",
       },
@@ -1008,7 +996,7 @@ export const en = {
       plan: [
         { label: "Sample trips and itineraries", path: "/trips" },
         { label: "Iraq's UNESCO World Heritage sites", path: "/heritage" },
-        { label: "Before you go: visas, safety, seasons", path: "/plan" },
+        { label: "Before you go: visas, seasons and transport", path: "/plan" },
         { label: "Book a private tour", path: "/book" },
       ],
     },
@@ -1077,17 +1065,17 @@ export const en = {
         slug: "erbil",
         meta: {
           title: "Erbil",
-          seoTitle: "Erbil Citadel & Kurdistan Travel Guide",
+          seoTitle: "Erbil Citadel & North Iraq Travel Guide",
           description:
-            "Visit Erbil (Hawler) in Iraqi Kurdistan: the UNESCO-listed citadel with 8,000 years of settlement, tea below its walls, mountain trails and hilltop shrines.",
+            "Visit Erbil (Hawler) in North Iraq. Explore the UNESCO-listed citadel, stop for tea in the bazaar and head into the mountains for walking trails and hilltop shrines.",
         },
         hero: {
-          chip: "Kurdistan Region",
+          chip: "North Iraq",
           overline: "The Ancient Citadel",
           title: "Erbil",
-          lead: "Where millennia of unbroken history meet the pulse of contemporary Kurdistan. Stand on the oldest continuously inhabited mound on Earth.",
+          lead: "Look out from the citadel across the old bazaar and the rings of streets that surround it, then explore the city below.",
           image: "erbilCitadel",
-          alt: "The Citadel of Erbil rising on its tell above the modern city, golden brickwork lit by low sun under a clear Kurdistan sky.",
+          alt: "The golden brickwork of Erbil Citadel catches the evening sun above the modern city.",
         },
         narrative: {
           overline: "A living monument",
@@ -1119,16 +1107,16 @@ export const en = {
               title: "The high country",
               blurb:
                 "An hour north the plain breaks into limestone ridges and green valleys — walking country from March to May, and snow by December.",
-              image: "kurdistanMountains",
-              alt: "Travellers at a railing on a high viewpoint in the Kurdistan mountains, ridgelines fading one behind another into the evening haze.",
+              image: "northIraqMountains",
+              alt: "Travellers at a mountain viewpoint in North Iraq, with ridges fading into the evening haze.",
             },
             {
               category: "Heritage",
               title: "Hilltop shrines",
               blurb:
                 "Small domed shrines crown the ridges around the city, marking pilgrim routes that predate every border drawn across this land.",
-              image: "kurdistanShrine",
-              alt: "A domed hilltop shrine in northern Iraq at golden hour, bare mountain ranges rising behind its stone enclosure.",
+              image: "northIraqShrine",
+              alt: "A domed hilltop shrine in North Iraq at golden hour, bare mountain ranges rising behind its stone enclosure.",
             },
           ],
         },
@@ -1186,7 +1174,7 @@ export const en = {
               category: "Culture",
               title: "Inside the mudhif",
               blurb:
-                "Guest halls are open to travellers by long custom. Take off your shoes, sit on the mat, and expect to be fed before you are questioned.",
+                "Guests gather on woven mats beneath the reed arches of the mudhif. Conversation often starts over a small glass of tea.",
               image: "mesopotamianMarshes",
               alt: "A meal laid out on a woven mat inside a traditional reed mudhif in the Mesopotamian Marshes, arched bundles of qasab reed rising overhead.",
             },
@@ -1214,7 +1202,7 @@ export const en = {
           title: "The River That Ends at the Sea",
           body: [
             "Above Qurna the two rivers of Mesopotamia meet and become the Shatt al-Arab, and Basra spreads along the creeks that branch off it. Medieval geographers described a city crossed by boat rather than by bridge, ringed by the largest date forest in the world — which is why Sinbad sails from here in the telling, and why the port has traded east for a thousand years.",
-            "The groves thinned in the war years and some of the creeks silted up, but the geography has not moved. This is still the only coast Iraq has, still where the fish comes from, and still the doorstep of the Ahwar an hour to the north.",
+            "The sea still shapes daily life in Basra, from the ships in its ports to the catch at the fish markets. From here, you can head north to the marshes.",
           ],
           link: { label: "Continue to the Ahwar", path: "/destinations/the-marshes" },
           // No image: every photograph we hold of the far south is a snapshot of
@@ -1257,7 +1245,7 @@ export const en = {
           title: "Mosul",
           seoTitle: "Mosul Travel Guide: Old City, Hatra & Nineveh",
           description:
-            "Visit Mosul as its old city is rebuilt stone by stone on the Tigris, with day trips to Hatra and the Assyrian capitals. Plan a guided trip to northern Iraq.",
+            "Explore Mosul’s old city on the Tigris and take day trips to Hatra and the Assyrian capitals with a local guide in North Iraq.",
         },
         hero: {
           chip: "North Iraq",
@@ -1271,7 +1259,7 @@ export const en = {
           overline: "Rebuilding",
           title: "Stone by Stone, House by House",
           body: [
-            "Mosul's old city took the worst of the fighting in 2017. What is happening now on the western bank is slower and far quieter than the destruction was: masons re-cutting Mosul marble to the original profiles, families moving back into houses rebuilt around their own courtyards, and Al-Nuri and its minaret going up again from measured drawings.",
+            "On the western bank of the Tigris, masons carve Mosul marble for doorways and arches, and families return to courtyard homes. The restored Al-Nuri Mosque and its leaning minaret rise above the old city once again.",
             "This is not a museum restoration. The alleys are lived in while the work goes on, and the murals on the standing walls were painted by the people who live behind them. Come with a local guide, ask before photographing, and buy your lunch in the market you walk through.",
           ],
           link: { label: "See the heritage", path: "/heritage" },
@@ -1303,9 +1291,9 @@ export const en = {
               category: "Nearby",
               title: "East to Erbil",
               blurb:
-                "Ninety minutes east the plain runs into the Kurdistan Region, and into a citadel that has been lived on for eight thousand years.",
-              image: "erbilPortrait",
-              alt: "The Citadel of Erbil from the air — the walled oval of the old city on its tell, with the streets of modern Erbil radiating out around it.",
+                "The drive east across the Nineveh Plain takes about ninety minutes to Erbil, where the citadel rises above the old bazaar.",
+              image: "erbilCitadel",
+              alt: "A row of brick houses along the walls of Erbil Citadel, seen from the foot of the hill.",
             },
           ],
         },
@@ -1316,7 +1304,7 @@ export const en = {
           title: "Najaf",
           seoTitle: "Najaf: Imam Ali Shrine & Wadi al-Salam Guide",
           description:
-            "Visiting Najaf: the Imam Ali Shrine, the thousand-year-old hawza and Wadi al-Salam, the world's largest cemetery. Dress code, photography and timing tips.",
+            "Visit the Imam Ali Shrine, the historic seminaries of Najaf and Wadi al-Salam. Find out when to visit and what to see in nearby Kufa.",
         },
         hero: {
           chip: "Central Iraq",
@@ -1344,16 +1332,16 @@ export const en = {
         },
         facts: {
           title: "Visiting the shrine",
-          lead: "The courtyards are open to visitors of any faith. A few things are worth knowing before you arrive.",
+          lead: "Leave time to explore the streets around the shrine, from its courtyards to the neighbouring bookshops.",
           items: [
             {
               icon: "verified",
-              title: "Dress",
+              title: "Bookshops",
               blurb:
-                "Modest dress for everyone. Women are lent an abaya at the gate if they need one, and shoes are left at the free deposits by every entrance.",
+                "Browse the history and literature shelves in the bookshops near the shrine, where students from Najaf’s seminaries come to find their books.",
             },
             {
-              icon: "safety",
+              icon: "lightbulb",
               title: "Photography",
               blurb:
                 "Phones are generally fine in the courtyard and not inside the tomb chamber. The rule shifts with the season — ask at the gate and follow the attendants.",
@@ -1426,13 +1414,13 @@ export const en = {
               icon: "location",
               title: "The Askari shrine",
               blurb:
-                "The golden-domed shrine of the tenth and eleventh Imams stands in the modern town, rebuilt after the 2006 bombing.",
+                "The golden dome of the shrine of the tenth and eleventh Imams rises above the modern city.",
             },
             {
-              icon: "safety",
+              icon: "lightbulb",
               title: "Access",
               blurb:
-                "Checkpoints are part of the road here, permissions change, and the ramp up the Malwiya is not always open. Confirm on the day.",
+                "The spiral ramp of the Malwiya is open to visitors only at certain times. Ask your guide about opening hours on the day.",
             },
           ],
         },
@@ -1521,7 +1509,7 @@ export const en = {
           title: "Where Writing Learned to Count",
           body: [
             "Ur was a harbour on the Euphrates when the water came much closer, and one of the first places anywhere that people wrote things down — receipts first, then contracts, then everything else. The ziggurat was raised by Ur-Nammu around 2100 BC as the platform of the moon god's temple, and enough of it survives that you can still climb the stair.",
-            "Woolley's excavations in the 1920s and 30s opened the royal cemetery, and what came out of it — the lyres, the standard, the headdresses of Puabi's court — is now split between London, Philadelphia and Baghdad. Jewish, Christian and Muslim tradition also places Abraham's birthplace here; the house they show visitors sits a short walk from the ziggurat's foot.",
+            "Woolley's excavations in the 1920s and 30s opened the royal cemetery, and what came out of it — the lyres, the standard, the jewellery from Puabi's court — is now split between London, Philadelphia and Baghdad. Jewish, Christian and Muslim tradition also places Abraham's birthplace here; the house they show visitors sits a short walk from the ziggurat's foot.",
           ],
           link: { label: "See the heritage", path: "/heritage" },
           image: "homeHero",
@@ -1585,7 +1573,7 @@ export const en = {
           title: "The City That Beat Rome Twice",
           body: [
             "Hatra grew rich in the first and second centuries as a caravan stop and a temple city on the border between two empires, and it fortified itself accordingly — a double wall more than two kilometres across, with a religious precinct at the centre where Aramaic, Greek and Iranian gods were worshipped side by side. Trajan besieged it and failed. Septimius Severus tried twice and failed as well.",
-            "The Sassanids finally took it in 241, and nothing was ever built over it. That is why the iwans still stand to their full height with the carving intact. The sculpture was attacked in 2015 and the site retaken two years later; it has been on the List of World Heritage in Danger ever since.",
+            "The Sassanids took Hatra in the third century. The towering iwans and intricate carvings of the temple precinct still give a sense of the city’s scale.",
           ],
           link: { label: "See the heritage", path: "/heritage" },
           image: "hatraRuins",
@@ -1608,16 +1596,16 @@ export const en = {
                 "About 110 km south-west of Mosul across open desert. Half a day from the city with a driver, and nothing to buy when you arrive.",
             },
             {
-              icon: "safety",
+              icon: "lightbulb",
               title: "Before you go",
               blurb:
-                "Hatra has been on the List of World Heritage in Danger since 2015. Access depends on permits and on the security picture — check the week you travel, not the month before.",
+                "Ask your guide about opening times and any permits you need before setting out from Mosul.",
             },
             {
               icon: "history",
               title: "What to look for",
               blurb:
-                "The great iwans of the temple precinct, the Temple of Maren, and the carved heads and masks set into the arches — some damaged in 2015 and under restoration since.",
+                "Look for the vaulted halls of the temple precinct, the Temple of Maren and the carved heads and masks set into the arches.",
             },
             {
               icon: "calendar",
@@ -1634,13 +1622,13 @@ export const en = {
           title: "Ashur",
           seoTitle: "Ashur (Qal'at Sharqat): First Assyrian Capital",
           description:
-            "Ashur at Qal'at Sharqat, the first capital of Assyria and a UNESCO site in danger: where it is, what remains, its current status and how to plan a visit.",
+            "Visit Ashur at Qal’at Sharqat, the first Assyrian capital. Explore its UNESCO-listed ruins above the Tigris and plan a trip from Mosul.",
         },
         hero: {
           chip: "North Iraq",
           overline: "The First Assyrian Capital",
           title: "Ashur",
-          lead: "The city Assyria took its name from, and the god it took the name from — on a bluff above the Tigris, with a dam project still hanging over it.",
+          lead: "On a bluff above the Tigris stands the city that gave Assyria its name and remained its religious centre for centuries.",
           // No image: there is no photograph of Ashur in the library, and every
           // stand-in would be a picture of somewhere else at full width.
         },
@@ -1649,24 +1637,24 @@ export const en = {
           title: "The Capital They Kept Coming Back To",
           body: [
             "Assyria is named for this place, and so is its god. Ashur was settled by the middle of the third millennium BC and stayed the religious centre of the empire long after the kings had moved their government north to Nimrud and then Nineveh. They still came back here to be crowned, and to be buried in vaults under the old palace.",
-            "What survives is a temple of Ashur, a ziggurat worn down to its core, royal tombs, and a double wall running along the river bluff. UNESCO inscribed the site in 2003 and placed it on the danger list the same year: a dam proposed downstream would put much of it under water, and the project has been revived more than once since.",
+            "The ruins include the temple of Ashur, the core of a ziggurat, royal tombs and a double wall along the river bluff. UNESCO added Ashur to the World Heritage List in 2003.",
           ],
           link: { label: "See the heritage", path: "/heritage" },
           badge: {
             icon: "history",
             value: "2003",
-            label: "Inscribed, and placed on the List of World Heritage in Danger the same year",
+            label: "Inscribed on the UNESCO World Heritage List",
           },
         },
         facts: {
           title: "Before you plan Ashur",
-          lead: "The least visitable of Iraq's World Heritage sites, and the one whose future is least settled.",
+          lead: "Allow time to arrange your visit before adding Ashur to your itinerary.",
           items: [
             {
-              icon: "safety",
-              title: "Status",
+              icon: "lightbulb",
+              title: "Planning your visit",
               blurb:
-                "On the List of World Heritage in Danger since the year it was inscribed. Visiting depends on permits and on conditions in Salah al-Din.",
+                "Check opening times and permit requirements with your guide before visiting the site in Salah al-Din.",
             },
             {
               icon: "transport",
@@ -1882,8 +1870,8 @@ export const en = {
       overline: "The country",
       title: "About Iraq",
       lead: "Two rivers, six thousand years of cities, four seasons and a coastline you could walk in a morning. Here is the shape of the place.",
-      image: "erbilPortrait",
-      alt: "The Citadel of Erbil from the air — the walled oval of the old city on its tell, with the streets of modern Erbil radiating out around it.",
+      image: "homeHero",
+      alt: "Three stairways rise to the first terrace of the Ziggurat of Ur near Nasiriyah.",
     },
     chapters: [
       {
@@ -1891,7 +1879,7 @@ export const en = {
         title: "Between Two Rivers",
         body: [
           "Mesopotamia means the land between the rivers, and the rivers are still the argument the country is built around. The Tigris comes down through Mosul and Baghdad; the Euphrates runs wider and slower through Ramadi and Hilla; they meet at Qurna in the south and finish as the Shatt al-Arab, which reaches the Gulf after another two hundred kilometres.",
-          "Everything else arranges itself around that. Mountains in the north-east, where the Zagros rise into the Kurdistan Region and hold snow into spring. Desert and steppe in the west, running to the Syrian and Jordanian borders. And in the south-east the Ahwar — marshes the size of a small country, drained in the 1990s and reflooded after 2003.",
+          "In the north-east, snow can linger on the peaks of the Zagros Mountains until spring. To the west, desert and steppe stretch to Syria and Jordan. In the south-east lie the Mesopotamian Marshes.",
         ],
         image: "basraWaterway",
         alt: "A long wooden boat running down a southern waterway at golden hour, reed banks on either side and the channel opening ahead.",
@@ -1910,7 +1898,7 @@ export const en = {
         overline: "The country today",
         title: "Forty-Odd Million People",
         body: [
-          "Iraq is a federal republic of eighteen governorates, one of which — the Kurdistan Region, four governorates in the north-east — has its own parliament and security forces. Arabic and Kurdish are both official; Turkmen, Syriac and Armenian are spoken and recognised too.",
+          "Iraq is a federal republic with 19 governorates. Arabic and Kurdish are the official languages. You’ll also hear Turkmen, Syriac and Armenian in towns and villages across the country.",
           "Most visitors meet the country through its hospitality before anything else. You will be offered tea within an hour of arriving, and the offer is not a formality.",
         ],
         image: "baghdadMonument",
@@ -1926,7 +1914,7 @@ export const en = {
         { icon: "language", label: "Official languages", value: "Arabic, Kurdish" },
         { icon: "payments", label: "Currency", value: "Iraqi dinar (IQD)", note: "Cash economy; bring US dollars to change" },
         { icon: "calendar", label: "Time zone", value: "UTC+3", note: "No daylight saving" },
-        { icon: "map", label: "Governorates", value: "18", note: "Including the four of the Kurdistan Region" },
+        { icon: "map", label: "Governorates", value: "19" },
         { icon: "history", label: "World Heritage sites", value: "6", note: "Hatra, Ashur, Samarra, Erbil, the Ahwar, Babylon" },
       ],
     },
@@ -1944,7 +1932,7 @@ export const en = {
       title: "Experiences",
       seoTitle: "Things to Do in Iraq: Tours & Experiences",
       description:
-        "Things to do in Iraq: ancient ruins, masgouf by the Tigris, Kurdistan mountain trails, shrines, marsh boat trips and Baghdad's book market.",
+        "Things to do in Iraq: explore ancient cities, try masgouf by the Tigris, walk the mountain trails of North Iraq and take a boat through the marshes.",
     },
     hero: {
       overline: "Ways to travel",
@@ -1981,15 +1969,15 @@ export const en = {
         category: "Outdoors",
         title: "The high country",
         blurb:
-          "Gorges, waterfalls and walking country in the Kurdistan Region, best from March to May and again through the autumn.",
-        image: "kurdistanMountains",
-        alt: "Travellers at a railing on a high viewpoint in the Kurdistan mountains, ridgelines fading one behind another into the evening haze.",
+          "Explore gorges, waterfalls and mountain trails in North Iraq from March to May or in autumn.",
+        image: "northIraqMountains",
+        alt: "Travellers at a mountain viewpoint in North Iraq, with ridges fading into the evening haze.",
       },
       {
         category: "Pilgrimage",
         title: "The shrine cities",
         blurb:
-          "Najaf, Karbala, Kadhimiya and Samarra draw millions a year. The courtyards are open to visitors of any faith, with a little care over dress.",
+          "Najaf, Karbala, Kadhimiya and Samarra welcome pilgrims throughout the year. Ask your guide about visiting hours and photography at each shrine.",
         image: "kadhimiyaShrine",
         alt: "The gilded minarets and golden dome of the Kadhimiya shrine in Baghdad, a visitor standing before them in the forecourt.",
       },
@@ -2023,14 +2011,14 @@ export const en = {
     hub: {
       meta: {
         title: "Before you go",
-        seoTitle: "Travelling to Iraq: Visa, Safety, Seasons, Transport",
+        seoTitle: "Travelling to Iraq: Visas, Seasons and Transport",
         description:
-          "What to know before you travel to Iraq: who gets a visa on arrival, how safety and checkpoints work, the best months to come and how to get around.",
+          "Plan your trip to Iraq with local advice on visa requirements, the best months to visit and how to travel between cities.",
       },
       hero: {
         overline: "Before you go",
         title: "Everything to know before you land.",
-        lead: "Visas, safety, seasons and getting around, answered by people who live here.",
+        lead: "Our local guides answer your questions about visas, when to visit and getting around Iraq.",
       },
       tocLabel: "On this page",
       askCta: "Ask a question",
@@ -2040,65 +2028,34 @@ export const en = {
           id: "visa",
           title: "Visa",
           intro:
-            "Most visitors get a visa on landing. Some nationalities can apply online before they fly, and everyone else applies through an Iraqi embassy or consulate.",
+            "Entry requirements depend on your passport, point of arrival and itinerary. Check which visa you need before booking.",
           path: "/plan/visa",
           items: [
             {
-              question: "Who can get a visa on arrival?",
+              question: "Can I get a visa on arrival?",
               answer:
-                "Citizens of a long list of countries, including the EU states, the UK, the US, Canada and Australia, are issued a visa at the counter at Baghdad, Erbil, Basra or Najaf airports. Selected nationalities can also apply online for an e-visa.",
+                "Check with the Iraqi visa portal or your nearest Iraqi embassy or consulate before you fly. You may need to obtain a visa in advance.",
             },
             {
               question: "How do I apply?",
               answer:
-                "On arrival, bring a passport with at least six months left on it, proof of onward or return travel, and the fee in cash. For an e-visa, apply through the Ministry of Foreign Affairs portal (evisa.mofa.gov.iq) before you fly.",
+                "Review the instructions at evisa.iq. If your passport is eligible, apply online before travelling. Otherwise, contact your nearest Iraqi embassy or consulate.",
             },
             {
               question: "What does it cost, and how long does it take?",
               answer:
-                "The visa on arrival is currently around $75, paid in clean US dollar notes. Allow thirty to sixty minutes at the counter, longer when several flights land together.",
+                "Fees and processing times vary by visa type and nationality. Check the current details with the office handling your application.",
             },
             {
-              question: "Is Kurdistan different?",
+              question: "Does my visa cover the whole trip?",
               answer:
-                "A federal visa, including one issued on arrival, is valid across the whole country. A visa issued by the Kurdistan Regional Government covers the Region only.",
+                "Some visas are valid only in specific governorates. If you’re arriving in Erbil and travelling on to Baghdad, check that your visa covers both cities.",
             },
           ],
           callout: {
             title: "Not sure which applies to you?",
             lead: "Send us your nationality and dates.",
             cta: "Ask about visas",
-            target: "whatsapp",
-          },
-        },
-        {
-          id: "safety",
-          title: "Safety",
-          intro:
-            "Iraq is not one security environment but several. The Kurdistan Region has been stable for years; federal Iraq is visited routinely now, with more structure. Read your own government's advisory before you commit, and again the week you leave.",
-          path: "/plan/safety",
-          items: [
-            {
-              question: "Which areas do you travel to?",
-              answer:
-                "Baghdad, Babylon, Samarra, Najaf, Ur and the southern marshes in federal Iraq, and Erbil and the mountains in the Kurdistan Region.",
-            },
-            {
-              question: "How are permits and checkpoints handled?",
-              answer:
-                "Site permits are arranged before you arrive, and your driver knows the routes. Checkpoints are frequent and routine: carry your original passport and visa, not a photocopy.",
-            },
-            {
-              question: "What happens if something goes wrong?",
-              answer:
-                "Your guide is with you through the trip. Keep the emergency numbers: police 104, ambulance 122, civil defence 115. Register with your embassy when you arrive, and check that your insurance names Iraq and covers medical evacuation.",
-            },
-          ],
-          quote: true,
-          callout: {
-            title: "Travelling solo?",
-            lead: "Tell us about your trip and we'll talk it through.",
-            cta: "Ask about safety",
             target: "whatsapp",
           },
         },
@@ -2111,7 +2068,7 @@ export const en = {
             {
               question: "Festivals worth planning around",
               answer:
-                "Newroz on 21 March, the new year celebrated across Kurdistan with bonfires on the hillsides. In autumn the date harvest comes in across the south.",
+                "On 21 March, people across North Iraq celebrate Newroz with hillside bonfires. Autumn brings the date harvest in the south.",
             },
           ],
           seasons: [
@@ -2125,7 +2082,7 @@ export const en = {
             {
               months: "Jun to Sep",
               name: "Summer",
-              blurb: "Often above 45°C in Baghdad and the south. The Kurdish highlands stay ten to fifteen degrees cooler.",
+              blurb: "Baghdad and the south often see temperatures above 45°C. The mountains of North Iraq are cooler.",
             },
           ],
           callout: {
@@ -2166,7 +2123,6 @@ export const en = {
           },
         },
       ],
-      quoteSource: "Tripadvisor review",
       closing: {
         title: "Still have a question?",
         lead: "Ask us on WhatsApp. A real person answers, in English or Arabic.",
@@ -2180,7 +2136,6 @@ export const en = {
       nextLabel: "Next step",
       items: [
         { icon: "visa", label: "Visa requirements", path: "/plan/visa" },
-        { icon: "safety", label: "Safety & security", path: "/plan/safety" },
         { icon: "sun", label: "Weather & timing", path: "/plan/when-to-visit" },
         { icon: "transport", label: "Transportation", path: "/plan/getting-around" },
       ],
@@ -2191,33 +2146,33 @@ export const en = {
     visa: {
       meta: {
         title: "Visa assistance",
-        seoTitle: "Iraq Visa on Arrival & e-Visa Guide",
+        seoTitle: "Iraq Visa Guide and Entry Requirements",
         description:
-          "How to get an Iraq visa: visa on arrival, the official e-visa portal and embassy applications, with requirements for each and answers to common questions.",
+          "Check entry requirements for your itinerary, find the official Iraqi e-visa portal and learn when to contact an embassy or consulate.",
       },
       hero: {
         overline: "Entry guide",
         title: "Visa Assistance",
-        lead: "Getting into Iraq is more straightforward than most people expect. There are three routes in, and which one applies to you depends on your passport.",
+        lead: "Your passport, point of arrival and destinations determine which entry requirements apply to your trip.",
       },
       intro: {
-        title: "Three ways in",
+        title: "Before you book",
         body: [
-          "Most visitors now arrive on a visa issued at the airport. A growing number of nationalities can apply online before they fly, and everyone else applies through an Iraqi embassy or consulate — a slower route, but a well-worn one.",
-          "One federal visa covers the whole country, including the Kurdistan Region. The reverse is not true: a visa issued by the Kurdistan Regional Government is valid only in the Region and does not admit you to federal Iraq.",
+          "Check the Iraqi visa portal to see whether you can apply online. If you cannot find the right visa for your trip, contact an Iraqi embassy or consulate.",
+          "Some visas are valid only in specific governorates. If your trip starts in North Iraq and continues to Baghdad, check federal visa requirements before you travel.",
         ],
       },
       routes: {
         voa: {
           icon: "flight",
-          chip: "Most visitors",
+          chip: "At the airport",
           title: "Visa on arrival",
           blurb:
-            "Citizens of a long list of countries — the EU states, the UK, the US, Canada, Australia and others — can be issued a visa at the counter on landing at Baghdad, Erbil, Basra or Najaf. Allow thirty to sixty minutes, longer when several flights land together.",
+            "Confirm eligibility with the Iraqi embassy or consulate before relying on a visa on arrival. Ask about the following requirements for your passport and point of entry.",
           requirements: [
-            "A passport with at least six months left on it",
-            "Proof of onward or return travel",
-            "The fee in cash US dollars — currently around $75, in clean notes",
+            "Required passport validity",
+            "Proof of return or onward travel",
+            "Fees and accepted payment methods",
           ],
         },
         evisa: {
@@ -2225,8 +2180,8 @@ export const en = {
           chip: "Before you fly",
           title: "E-visa",
           blurb:
-            "Selected nationalities can apply through the Ministry of Foreign Affairs portal and arrive with approval already in hand. Worth doing if your itinerary is tight or your carrier asks to see a visa at check-in.",
-          cta: { label: "Ministry of Foreign Affairs portal", path: "https://evisa.mofa.gov.iq" },
+            "Eligible travellers can apply online and track their applications through the Iraqi visa portal. If you need advance approval, wait for it before travelling.",
+          cta: { label: "Iraqi visa portal", path: "https://evisa.iq/" },
         },
       },
       embassy: {
@@ -2240,111 +2195,19 @@ export const en = {
         title: "Questions we get asked",
         items: [
           {
-            question: "How long does the visa on arrival take?",
+            question: "When should I apply?",
             answer:
-              "Usually between thirty and sixty minutes, depending on how many flights have just landed. Having the fee ready in exact change speeds it up more than anything else.",
+              "Check processing times with the issuing authority and leave time to supply any additional documents before departure.",
           },
           {
-            question: "Is travel insurance required?",
+            question: "Can I travel from Erbil to Baghdad on the same visa?",
             answer:
-              "It is not demanded of every nationality at the border, but travel here without it is a bad idea. Check that your policy names Iraq explicitly and that it covers medical evacuation.",
-          },
-          {
-            question: "Can I travel to the Kurdistan Region on the same visa?",
-            answer:
-              "Yes. A federal visa, including one issued on arrival, is valid across the whole country. A Kurdistan-issued visa is not — it covers the Region only.",
+              "It depends on the type of visa. Check that it covers Baghdad, as some visas are valid only in specific governorates in North Iraq.",
           },
           {
             question: "Do I need a guide or a tour operator?",
             answer:
-              "Not as a matter of law in most of the country, but outside the Kurdistan Region a reputable operator makes the practical side — checkpoints, permits at archaeological sites, drivers who know the roads — very much easier.",
-          },
-        ],
-      },
-    },
-
-    safety: {
-      meta: {
-        title: "Safety & travel",
-        seoTitle: "Is Iraq Safe to Visit? Travel Safety Tips",
-        description:
-          "Is Iraq safe for tourists? Where things stand, what to expect at checkpoints, how to behave at religious sites and the emergency numbers to keep.",
-      },
-      hero: {
-        overline: "Travel advisory",
-        title: "Safe Passages",
-        lead: "Security has improved considerably, and the practical picture varies by region. Here is what to expect, and what is expected of you.",
-      },
-      landscape: {
-        title: "The current picture",
-        body: [
-          "Iraq is not one security environment but several. The Kurdistan Region has been stable for years and is straightforward for independent travel. Federal Iraq — Baghdad, the southern shrine cities, the archaeological south — is visited routinely now, but with more structure: a local operator, a driver who knows the route, and attention to current advice.",
-          "Read your own government's travel advisory before you commit, and read it again the week you leave. Advisories move, and so do the conditions behind them.",
-        ],
-        cards: [
-          {
-            icon: "verified",
-            title: "The Kurdistan Region",
-            blurb:
-              "Erbil, Sulaymaniyah and Duhok have their own security services and a long record of hosting visitors. Independent travel here is normal.",
-          },
-          {
-            icon: "map",
-            title: "Federal Iraq",
-            blurb:
-              "Baghdad, Babylon, Najaf, Ur and the marshes are all visited regularly, and are best arranged through an operator who handles permits and checkpoints for you.",
-          },
-        ],
-      },
-      customs: {
-        title: "Respecting local custom",
-        body: [
-          "Iraqi hospitality is not a slogan — you will be fed, offered tea, and asked where you are from more times than you can count. Meeting it halfway is both good manners and the simplest security measure there is.",
-        ],
-        items: [
-          {
-            title: "Dress",
-            blurb:
-              "Cover shoulders and knees. At shrines and mosques women should carry a headscarf; an abaya is usually lent at the gate where one is required.",
-          },
-            {
-            title: "Photography",
-            blurb:
-              "Ask before photographing anyone, and take no for an answer. Never photograph checkpoints, military positions or government buildings.",
-          },
-          {
-            title: "In public",
-            blurb:
-              "Public affection is out of place. Accepting tea is not optional so much as inevitable — take it, and take your time over it.",
-          },
-        ],
-      },
-      emergency: {
-        title: "Emergency numbers",
-        note: "Register with your embassy when you arrive, and keep a paper copy of your passport and visa on you.",
-        lines: [
-          { label: "Police", number: "104" },
-          { label: "Ambulance", number: "122" },
-          { label: "Civil defence", number: "115" },
-        ],
-      },
-      tips: {
-        title: "Worth knowing",
-        items: [
-          {
-            icon: "safety",
-            title: "Insurance",
-            blurb: "Check the policy names Iraq and covers medical evacuation. Many standard policies exclude it.",
-          },
-          {
-            icon: "transport",
-            title: "Checkpoints",
-            blurb: "Frequent, routine and usually polite. Carry your original passport and visa, not a photocopy.",
-          },
-          {
-            icon: "payments",
-            title: "Cash",
-            blurb: "Cards are accepted in little beyond the big hotels. Bring clean, new US dollars to change.",
+              "A local operator can arrange transport and site permits, and your guide can explain the history of each place you visit.",
           },
         ],
       },
@@ -2375,18 +2238,18 @@ export const en = {
           chip: "Prime season",
           name: "Spring",
           months: "March to May",
-          body: "The best window of the year. Winter has let go and the summer has not arrived, and the north is transformed — the valleys of Kurdistan turn green, the wildflowers come out across the hillsides, and Newroz fills the third week of March with fires and dancing.",
+          body: "In spring, the valleys of North Iraq turn green, wildflowers cover the hillsides and Newroz brings bonfires and dancing in the third week of March.",
           climate: [
             { place: "Baghdad", range: "15–30°C" },
             { place: "Erbil", range: "10–25°C" },
           ],
-          image: "kurdistanMountains",
-          alt: "Travellers at a railing on a high viewpoint in the Kurdistan mountains, ridgelines fading one behind another into the evening haze.",
-          caption: { place: "Kurdistan Region", title: "Evening over the northern valleys" },
+          image: "northIraqMountains",
+          alt: "Travellers at a mountain viewpoint in North Iraq, with ridges fading into the evening haze.",
+          caption: { place: "North Iraq", title: "Evening over the northern valleys" },
           highlights: [
             {
               icon: "map",
-              title: "Walking in Kurdistan",
+              title: "Walking in North Iraq",
               blurb: "Rawanduz, the gorges above it and the high roads beyond are at their best before the heat.",
             },
             {
@@ -2441,7 +2304,7 @@ export const en = {
           body: "Central and southern Iraq regularly passes 45°C, and touring in it is genuinely punishing. Not impossible — just a different trip.",
           listTitle: "If you come anyway",
           items: [
-            "Stay north. The Kurdish highlands sit ten to fifteen degrees cooler than Baghdad.",
+            "Head for the mountains of North Iraq for cooler weather than in Baghdad.",
             "Move at either end of the day: out before nine, back out after five.",
             "Give the middle of the day to museums, and drink far more water than feels necessary.",
           ],
@@ -2477,7 +2340,7 @@ export const en = {
         title: "Modes of travel",
         body: [
           "Four options cover almost every itinerary: fly between the big cities, hire a car and driver for the day trips out of them, take the sleeper if you want the journey to be part of the trip, and use ride-hailing apps within cities.",
-          "Self-drive is possible in the Kurdistan Region and rare elsewhere. Most visitors to federal Iraq travel with a driver, which also smooths the checkpoints.",
+          "A local driver can help you plan stops and arrange your return trip when visiting sites outside the city.",
         ],
       },
       modes: [
@@ -2514,7 +2377,7 @@ export const en = {
       ],
       times: {
         title: "Journey times",
-        lead: "Approximate door-to-door durations between the main hubs. Road times assume daylight and normal checkpoint traffic.",
+        lead: "Approximate travel times between major cities. Allow for traffic and changes to flight and train schedules.",
         columns: { route: "Route", flight: "Flight", car: "Car", train: "Train" },
         rows: [
           { route: "Baghdad → Erbil", flight: "1h", car: "5h 30m", train: null },
@@ -2597,7 +2460,7 @@ export const en = {
         slug: "ashur",
         inscribed: "Inscribed 2003",
         blurb:
-          "The first Assyrian capital, and the city the empire took its name from. On the danger list ever since.",
+          "The first Assyrian capital and the empire’s religious centre on the banks of the Tigris.",
         span: "narrow",
       },
     ],

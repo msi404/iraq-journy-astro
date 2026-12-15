@@ -142,7 +142,7 @@ export interface DestinationDetail {
 }
 
 /**
- * The four planning screens — visa, safety, seasons, transport.
+ * The planning screens — visa, seasons, transport.
  *
  * Every one of them carried the same "Journey Guide" rail in the Stitch export
  * and then diverged completely below it, so the rail and the hero are shared
@@ -181,7 +181,7 @@ export interface PlanSection {
 export interface Trip {
   id: string;
   /** Locale-neutral filter key. */
-  region: "central" | "kurdistan" | "south" | "across";
+  region: "central" | "north" | "south" | "across";
   regionLabel: string;
   /** Extra chip, e.g. "Good first trip". */
   tag?: string;
@@ -668,10 +668,10 @@ export interface SiteContent {
     closing: { overline: string; title: string; lead: string; primaryCta: NavLink; secondaryCta: NavLink };
   };
 
-  /** `/plan/*` — the four planning pages behind "Plan your trip". */
+  /** `/plan/*` — the planning pages behind "Plan your trip". */
   plan: {
     /**
-     * `/plan` — "Before you go": short, real answers to the four questions
+     * `/plan` — "Before you go": short, real answers to the questions
      * everyone asks, each section linking to its full article below `/plan/`.
      */
     hub: {
@@ -691,11 +691,8 @@ export interface SiteContent {
         items: QuickAnswer[];
         /** Season cards; the "When to visit" section only. */
         seasons?: { months: string; name: string; blurb: string }[];
-        /** Show the solo-traveller review beside the safety answers. */
-        quote?: boolean;
         callout: { title: string; lead: string; cta: string; target: "whatsapp" | "book" };
       }[];
-      quoteSource: string;
       closing: CtaBandCopy & { lead: string };
     };
     /** The shared rail. `path` is locale-neutral and matched against the URL. */
@@ -718,14 +715,6 @@ export interface SiteContent {
       };
       embassy: PlanCard & { cta: NavLink };
       faq: { title: string; items: { question: string; answer: string }[] };
-    };
-    safety: {
-      meta: Meta;
-      hero: PlanHero;
-      landscape: PlanSection & { cards: PlanCard[] };
-      customs: PlanSection & { items: { title: string; blurb: string }[] };
-      emergency: { title: string; note: string; lines: { label: string; number: string }[] };
-      tips: { title: string; items: PlanCard[] };
     };
     when: {
       meta: Meta;

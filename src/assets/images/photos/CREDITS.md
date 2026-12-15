@@ -2,7 +2,7 @@
 
 ## Third-party / licensed
 
-**`ziggurat-of-ur-hero.jpg`** — home page banner
+**`ziggurat-of-ur-hero.jpg`** — About Iraq banner and Ur destination page
 
 - Title: _Ziggurat of Ur Site in Nasiriyah 01_
 - Author: Alli Khalil
@@ -11,7 +11,7 @@
 - License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - Modifications: resized from 7728×5152 to 3840×2560, re-encoded as JPEG q90.
 
-**`erbil-citadel-hero.jpg`** — destinations page banner
+**`erbil-citadel-hero.jpg`** — Erbil Citadel across the site, including the Erbil destination card and the Mosul page
 
 - Title: _Panorama view of the Erbil Citadel, Erbil Governorate, Iraqi Kurdistan_
 - Author: Osama Shukir Muhammed Amin FRCP(Glasg) (username Neuroforever)
@@ -50,14 +50,3 @@ All other files came from a private photo set supplied by the client
 (WhatsApp album, 4 August 2026). Provenance, photographer and subject consent are
 **unverified**. Several frames show identifiable private individuals. Confirm
 usage rights and likeness permission before these go to production.
-
-**`hawler-castle-aerial.jpg`** — Erbil card (/destinations), "East to Erbil" highlight (Mosul page), About page banner
-
-- Title: _Hawler Castle_
-- Author: jan kurdistani (Flickr user 8605011@N02)
-- Date: 17 April 2008
-- Source: <https://commons.wikimedia.org/wiki/File:Hawler_Castle.jpg>
-- License: [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
-- Modifications: none at import (2500×1750 original); Astro emits resized WebP renditions at build.
-- Note: replaced a private trip frame that showed the statue at Erbil International
-  Airport, not the citadel. The footer credit notice covers this file too.

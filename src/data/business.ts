@@ -17,7 +17,7 @@ export const business = {
   nameAr: "رحلة العراق",
   /** The one-sentence definition used for the entity (structured data). */
   description:
-    "Iraq Journey is an independent tour company based in Baghdad, offering private guided tours across Iraq, from Baghdad and Babylon to Kurdistan and the Mesopotamian Marshes, planned with each traveller on WhatsApp.",
+    "Iraq Journey is an independent tour company based in Baghdad, offering private guided tours across Iraq, from Baghdad and Babylon to the mountains of North Iraq and the Mesopotamian Marshes, planned with each traveller on WhatsApp.",
   /** The production origin. Must equal `site` in astro.config.mjs. */
   origin: "https://www.iraq-journey.site",
   /** E.164, with the plus. The same number answers calls and WhatsApp. */

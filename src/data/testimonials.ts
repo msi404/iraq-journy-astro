@@ -53,10 +53,7 @@ export const testimonials: Testimonial[] = [
     author: "Sol Kolibrí",
     date: "January 2026",
     title: "An Exceptional Guide and a Truly Trustworthy Experience in IRAQ",
-    highlight:
-      "Traveling alone as a woman with my backpack, I felt completely safe, supported, and comfortable with you at all times.",
-    quote:
-      "Traveling alone as a woman with my backpack, I felt completely safe, supported, and comfortable with you at all times… I highly recommend you to anyone visiting IRAQ, especially solo travelers who want to feel safe, respected, and well guided.",
+    quote: "… I highly recommend you to anyone visiting IRAQ…",
   },
   {
     author: "LLLondon Nomad",
@@ -70,6 +67,7 @@ export const testimonials: Testimonial[] = [
     author: "mattfrancis888",
     date: "January 2026",
     title: "Coolest and best tour guide in the world",
+    highlight: "Ibrahim took me to these amazing local spots I never would've found on my own…",
     quote:
       "Ibrahim took me to these amazing local spots I never would've found on my own… It felt less like a formal tour and more like exploring with someone who's just excited to share their country with you.",
   },

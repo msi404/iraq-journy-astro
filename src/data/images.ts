@@ -13,7 +13,6 @@ import conservation from "../assets/images/photos/cuneiform-tablet-in-hand.jpg";
 import destinationsHero from "../assets/images/photos/erbil-citadel-hero.jpg";
 import erbilCitadel from "../assets/images/photos/erbil-citadel-hero.jpg";
 import guidePortrait from "../assets/images/Guide-Profile-Picture.jpeg";
-import erbilPortrait from "../assets/images/photos/hawler-castle-aerial.jpg";
 import hatraIwans from "../assets/images/photos/hatra-temple-facade.jpg";
 import hatraRuins from "../assets/images/photos/hatra-temple-maren.jpg";
 import heritageHero from "../assets/images/photos/hatra-temple-golden.jpg";
@@ -21,9 +20,9 @@ import homeHero from "../assets/images/photos/ziggurat-of-ur-hero.jpg";
 import iraqMuseum from "../assets/images/photos/iraq-museum-lamassu-gallery.jpg";
 import iraqiTeaHouse from "../assets/images/photos/baghdad-shabandar-tea-house.jpg";
 import historicCourtyard from "../assets/images/photos/baghdad-mustansiriya-courtyard.jpg";
-import kurdistanMountains from "../assets/images/gallery/mountain-viewpoint-sunset.jpg";
+import northIraqMountains from "../assets/images/gallery/mountain-viewpoint-sunset.jpg";
 import kadhimiyaShrine from "../assets/images/photos/kadhimiya-shrine-minarets.jpg";
-import kurdistanShrine from "../assets/images/photos/kurdistan-hilltop-shrine.jpg";
+import northIraqShrine from "../assets/images/photos/north-iraq-hilltop-shrine.jpg";
 import masgoufCuisine from "../assets/images/photos/masgouf-grilled-fish.jpg";
 import mesopotamianMarshes from "../assets/images/photos/marshes-mudhif-meal.jpg";
 import mosulAlNuri from "../assets/images/photos/mosul-leaning-minaret-street.jpg";
@@ -60,7 +59,6 @@ export const images = {
   conservation,
   destinationsHero,
   erbilCitadel,
-  erbilPortrait,
   guidePortrait,
   hatraIwans,
   hatraRuins,
@@ -69,9 +67,9 @@ export const images = {
   homeHero,
   iraqMuseum,
   iraqiTeaHouse,
-  kurdistanMountains,
+  northIraqMountains,
   kadhimiyaShrine,
-  kurdistanShrine,
+  northIraqShrine,
   masgoufCuisine,
   mesopotamianMarshes,
   mosulAlNuri,

@@ -271,7 +271,8 @@ const selects = [
     for (const element of target.querySelectorAll<HTMLElement>("[data-message-label]")) {
       let value = "";
       if (element instanceof HTMLFieldSetElement) {
-        value = Array.from(element.querySelectorAll<HTMLInputElement>("input:checked")).map(labelText).join(", ");
+        const separator = document.documentElement.lang === "ar" ? "، " : ", ";
+        value = Array.from(element.querySelectorAll<HTMLInputElement>("input:checked")).map(labelText).join(separator);
       } else if (element instanceof HTMLSelectElement) {
         value = element.selectedOptions[0]?.textContent?.trim() ?? "";
       } else if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) {

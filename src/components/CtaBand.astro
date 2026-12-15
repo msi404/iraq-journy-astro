@@ -46,7 +46,7 @@ const formHref = localizePath(locale, "/book");
           </div>
           {note && (
             <p class="text-base leading-6 text-on-accent-soft">
-              {note} · <span dir="ltr">WhatsApp {whatsapp.display}</span>
+              {note} · {t.footer.whatsappLabel.split("{number}")[0]}<span dir="ltr">{whatsapp.display}</span>
             </p>
           )}
         </div>
